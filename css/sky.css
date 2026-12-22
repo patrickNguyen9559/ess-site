@@ -87,8 +87,8 @@ html[data-theme=c][data-palette=sky] body.ess-glass-site{
  & .site-header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgb(255 255 255/.84);-webkit-backdrop-filter:blur(var(--ess-blur)) saturate(155%);backdrop-filter:blur(var(--ess-blur)) saturate(155%)}
  /* While a menu is open the page under the bar turns to grey frosted glass, the same blur as the glass cards, so the panel reads on its own; it never takes the pointer, so leaving the menu closes both */
  @media (min-width:901px){
-  & .site-header::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;z-index:-2;pointer-events:none;background:rgb(34 56 74/.12);-webkit-backdrop-filter:blur(var(--ess-blur)) saturate(.9);backdrop-filter:blur(var(--ess-blur)) saturate(.9);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
-  & .site-header:has(.main-nav .nav-group:is(:hover,:focus-within,.is-open):not(.is-dismissed))::after{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}
+  & .site-header::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;z-index:-2;pointer-events:none;background:rgb(34 56 74/.12);-webkit-backdrop-filter:blur(var(--ess-blur)) saturate(.9);backdrop-filter:blur(var(--ess-blur)) saturate(.9);opacity:0;visibility:hidden;transition:opacity .28s ease .3s,visibility 0s linear .58s}
+  & .site-header:has(.main-nav .nav-group:is(:hover,:focus-within,.is-open):not(.is-dismissed))::after{opacity:1;visibility:visible;transition:opacity .28s ease .12s,visibility 0s linear .12s}
  }
  @media (prefers-reduced-motion:reduce){& .site-header::after{transition:none}}
  & .site-header .header-inner{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -546,13 +546,15 @@ html[data-theme=c][data-palette=sky] body.ess-glass-site{
  /* Desktop menu: one band across the header. The group lets go of its box (the sticky header is the containing block),
     so every panel opens at the same width under the bar, its name and View all on the left and the entries in columns.
     Easy to reach: the bridge spans the band from the trigger's foot to the panel, and leaving keeps the panel shown and
-    hoverable for 300ms, so a slip off the edge is forgiven. Moving onto another trigger closes the old band at once. */
+    hoverable for 300ms, so a slip off the edge is forgiven. Panels only fade, never slide: a panel opens after a short beat
+    (sweeping across the bar opens nothing on the way), and a panel taking over from another fades in on top while the old
+    one stays solid underneath and fades out behind it, so the band never goes see-through or jumps between menus. */
  html[data-theme=c][data-palette=sky] body.ess-glass-site{
   & .main-nav .nav-group{position:static}
-  & .nav-panel{left:50%!important;top:calc(100% + 8px)!important;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;width:min(1192px,calc(100vw - 48px))!important;max-width:none!important;min-width:0!important;padding:26px 28px!important;border-radius:22px!important;background:rgb(255 255 255/.94)!important;pointer-events:auto!important;transform:translate(-50%,-6px)!important;transition:opacity .18s ease .3s,transform .24s cubic-bezier(.22,1,.36,1) .3s,visibility 0s linear .54s!important}
-  & .main-nav .nav-group:is(:hover,:focus-within,.is-open)>.nav-panel{transform:translate(-50%,0)!important;transition:opacity .16s ease,transform .22s cubic-bezier(.22,1,.36,1),visibility 0s!important}
-  & .main-nav:has(.nav-group:is(:hover,.is-open)) .nav-group:not(:hover,.is-open)>.nav-panel,
-  & .main-nav .nav-group.is-dismissed>.nav-panel{pointer-events:none!important;transition:opacity .12s ease,transform .12s ease,visibility 0s linear .12s!important}
+  & .nav-panel{left:50%!important;top:calc(100% + 8px)!important;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;width:min(1192px,calc(100vw - 48px))!important;max-width:none!important;min-width:0!important;padding:26px 28px!important;border-radius:22px!important;background:rgb(255 255 255/.94)!important;pointer-events:auto!important;transform:translate(-50%,0)!important;transition:opacity .28s ease .3s,visibility 0s linear .58s!important}
+  & .main-nav .nav-group:is(:hover,:focus-within,.is-open)>.nav-panel{z-index:61;transition:opacity .28s cubic-bezier(.22,1,.36,1) .12s,visibility 0s linear .12s!important}
+  & .main-nav:has(.nav-group:is(:hover,.is-open)) .nav-group:not(:hover,.is-open)>.nav-panel{pointer-events:none!important;transition:opacity .2s ease .16s,visibility 0s linear .36s!important}
+  & .main-nav .nav-group.is-dismissed>.nav-panel{pointer-events:none!important;transition:opacity .16s ease,visibility 0s linear .16s!important}
   /* router.js sets --nav-panel-top to (bar bottom - group bottom + 10); the panel sits 8px under the bar */
   & .nav-panel::before{left:0;right:0;top:calc(2px - var(--nav-panel-top,36px));height:calc(var(--nav-panel-top,36px) - 2px)}
   & .nav-panel-head{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;margin:0!important;padding:4px 28px 0 0!important;border-bottom:0!important;border-right:1px solid rgb(60 60 60/.09)}
@@ -576,9 +578,6 @@ html[data-theme=c][data-palette=sky] body.ess-glass-site{
 }
 @media(min-width:901px) and (max-width:1100px){
  html[data-theme=c][data-palette=sky] body.ess-glass-site .nav-panel-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(min-width:901px) and (prefers-reduced-motion:reduce){
- html[data-theme=c][data-palette=sky] body.ess-glass-site .nav-panel{transform:translate(-50%,0)!important}
 }
 @media(max-width:1150px){
  html[data-theme=c][data-palette=sky] body.ess-glass-site{

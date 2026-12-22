@@ -911,3 +911,32 @@
 })();
 
 
+
+/* ===================================================== IMAGES ON THE WAY === */
+/* A picture still loading shows the turning ESS ring (css: img.is-loading) until
+   it arrives, including pictures a content swap or a script adds or changes later. */
+(function () {
+  'use strict';
+  function watch(img) {
+    // icons and avatars are too small for a ring; hidden ones have no box to show it in
+    if (img.complete || img.offsetWidth < 120) return;
+    img.classList.add('is-loading');
+  }
+  function done(e) {
+    if (e.target.tagName === 'IMG') e.target.classList.remove('is-loading');
+  }
+  // load and error do not bubble, so catch them on the way down
+  document.addEventListener('load', done, true);
+  document.addEventListener('error', done, true);
+  document.querySelectorAll('img').forEach(watch);
+  new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      if (m.type === 'attributes') { if (m.target.tagName === 'IMG') watch(m.target); return; }
+      m.addedNodes.forEach(function (n) {
+        if (n.nodeType !== 1) return;
+        if (n.tagName === 'IMG') watch(n);
+        else n.querySelectorAll('img').forEach(watch);
+      });
+    });
+  }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['src', 'srcset'] });
+})();
