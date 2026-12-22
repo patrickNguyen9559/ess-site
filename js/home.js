@@ -59,19 +59,19 @@
     'Technicians show the office the problem on live video.'
   ];
   // The design system's role row (design-system/js/tour.js roleData): each role opens the feature it lives in.
-  // The film has no purchasing or warehouse scene, so those two roles are left out. [key, label, feature, scale, rgb, cut]
+  // The film has no purchasing or warehouse scene, so those two roles are left out. [key, label, feature, scale, rgb]
+  // The portraits are cut-out photos, so their own transparency shapes them over the circle.
   var ROLES = [
-    ['dispatch', 'Dispatch', 0, '123%', '0 114 255', 'M1 196Q4 162 16 160L50 150L63 135L66 127L69 126L66 99L55 91L48 86Q33 79 36 64Q38 47 49 44L58 30Q61 8 70 3L86 17Q123 9 142 37L160 29Q162 48 151 64L151 72Q166 97 142 108L112 113L111 126L120 130L123 137L139 144L177 143Q191 148 195 196Z'],
-    ['field-service', 'Field Service', 6, '126%', '15 216 235', 'M1 196L6 172Q12 158 55 150L59 134L68 127L68 113L65 105L59 100L52 94L47 92L53 83L50 83L62 69L60 63Q53 50 60 35L67 8L83 24L92 17L102 14L120 18L138 6Q154 33 148 58L145 65L148 69L143 69L152 84L147 83L154 96L144 95L145 100L139 99L134 110L131 117L131 129L136 130L140 135L139 149L157 150L164 132L167 133L162 152L175 156L176 161Q193 174 194 196Z'],
-    ['accounting', 'Accounting', 3, '127%', '255 118 0', 'M2 196Q4 158 18 155L54 150L71 136L74 126L79 125L79 109L61 102L46 96L51 95L41 87L47 87L40 78L45 80L39 67L53 69L55 63Q39 40 51 11L80 36L116 35L145 11Q157 42 144 62L145 69L158 67L153 79L158 77L148 88L154 87L144 95L150 94L122 109L117 111L117 126L123 128L128 138L144 151L180 155Q190 157 194 196Z'],
-    ['sales', 'Sales', 4, '126%', '0 161 255', 'M1 196Q7 156 18 154L52 150L65 143L78 139L81 125L80 120L66 119Q48 125 51 113Q37 108 37 96Q20 80 36 64L46 56Q51 34 70 32Q77 20 96 16Q117 6 120 26Q137 30 140 57L156 64Q157 72 151 81L144 91Q156 114 129 122L124 124L121 136L131 141L131 149L172 160Q187 160 195 196Z']
+    ['dispatch', 'Dispatch', 0, '125%', '0 114 255'],
+    ['field-service', 'Field Service', 6, '125%', '15 216 235'],
+    ['accounting', 'Accounting', 3, '125%', '255 118 0'],
+    ['sales', 'Sales', 4, '125%', '0 161 255']
   ];
   var ROLE_OF = [0, 0, 0, 2, 3, 0, 1]; // feature → role
   var TOUR_CSS =
     ':host{display:contents}' +
     '.stage,.features{font-family:var(--ess-heading),sans-serif;color:var(--ess-graphite)}' +
     '.stage{grid-column:2;grid-row:1;align-self:start;min-width:0}' +
-    '.cuts{position:absolute;width:0;height:0}' +
     /* roles: design-system/css/tour.css #roles, ess-sky.css .ess-avatar, motion.css underline */
     '.roles{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:12px 3px 12px}' +
     '.role{position:relative;flex:none;display:flex;align-items:center;gap:10px;min-height:46px;margin:0;padding:0;border:0;background:none;color:#435560;font:700 clamp(.95rem,1.22vw,1.05rem)/1.2 var(--ess-heading);letter-spacing:-.035em;white-space:nowrap;cursor:pointer;transition:color .2s}' +
@@ -87,7 +87,7 @@
     '.ess-avatar img{position:absolute;inset:auto auto 0 calc((100% - var(--portrait-scale))/2);width:var(--portrait-scale);height:var(--portrait-scale);max-width:none}' +
     '.role:is(:hover,:focus-visible,[aria-pressed=true]) .ess-avatar{transform:translateY(-2px) scale(1.06)}' +
     ROLES.map(function (r) {
-      return '.ess-avatar[data-nl=' + r[0] + ']{--portrait-scale:' + r[3] + ';--avatar-rgb:' + r[4] + '}.ess-avatar[data-nl=' + r[0] + '] img{clip-path:url(#tour-cut-' + r[0] + ')}';
+      return '.ess-avatar[data-nl=' + r[0] + ']{--portrait-scale:' + r[3] + ';--avatar-rgb:' + r[4] + '}';
     }).join('') +
     /* the player */
     '.player{min-width:0}' +
@@ -191,13 +191,10 @@
       return '<button type="button" class="role" data-role="' + i + '" aria-pressed="false">' +
         '<span class="ess-avatar" data-nl="' + r[0] + '" aria-hidden="true"><span><img src="design-system/assets/NL-' + r[0] + '.webp" alt="" width="50" height="50" decoding="async"></span></span>' + r[1] + '</button>';
     }).join('');
-    var cuts = ROLES.map(function (r) {
-      return '<clipPath id="tour-cut-' + r[0] + '" clipPathUnits="objectBoundingBox"><path transform="scale(.005102040816)" d="' + r[5] + '"/></clipPath>';
-    }).join('');
 
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     root.innerHTML = '<style>' + D.css + '</style><style>' + TOUR_CSS + '</style>' +
-      '<div class="stage"><svg class="cuts" aria-hidden="true" focusable="false" width="0" height="0"><defs>' + cuts + '</defs></svg>' +
+      '<div class="stage">' +
       '<div class="roles" role="group" aria-label="Explore by role">' + roleRow + '</div>' +
       '<div class="player">' +
       '<div class="screen" id="tour-panel" role="tabpanel"><div class="body k-body"><div class="nxhelp nxtlvl-v2-font">' +

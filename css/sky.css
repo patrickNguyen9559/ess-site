@@ -85,6 +85,12 @@ html[data-theme=c][data-palette=sky] body.ess-glass-site{
  & .site-header{top:0!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:0 1px 0 #60C0E424,0 4px 28px #60c0e40b!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
  /* The frosting is a layer behind the bar, not the bar itself: a backdrop-filter on .site-header would make it the backdrop root of the menu panels inside it, and they could not blur the page. */
  & .site-header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgb(255 255 255/.84);-webkit-backdrop-filter:blur(var(--ess-blur)) saturate(155%);backdrop-filter:blur(var(--ess-blur)) saturate(155%)}
+ /* While a menu is open the page under the bar turns to grey frosted glass, the same blur as the glass cards, so the panel reads on its own; it never takes the pointer, so leaving the menu closes both */
+ @media (min-width:901px){
+  & .site-header::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;z-index:-2;pointer-events:none;background:rgb(34 56 74/.12);-webkit-backdrop-filter:blur(var(--ess-blur)) saturate(.9);backdrop-filter:blur(var(--ess-blur)) saturate(.9);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+  & .site-header:has(.main-nav .nav-group:is(:hover,:focus-within,.is-open):not(.is-dismissed))::after{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}
+ }
+ @media (prefers-reduced-motion:reduce){& .site-header::after{transition:none}}
  & .site-header .header-inner{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
  & .site-header{--bar:88px;--bar-small:64px;--logo:56px;--logo-small:40px;margin-bottom:0!important;box-shadow:0 1px 0 #60C0E41a!important;transition:margin-bottom var(--ess-page) var(--ess-ease),box-shadow var(--ess-page) var(--ess-ease)!important}
  & .site-header .header-inner{height:var(--bar)!important;min-height:0!important;padding-block:0!important;transition:height var(--ess-page) var(--ess-ease)!important}
@@ -264,6 +270,11 @@ html[data-theme=c][data-palette=sky] body.ess-glass-site{
  & .sky-trust .mq span{font:400 clamp(1.05rem,1.4vw,1.25rem)/1.3 var(--ess-heading)!important;letter-spacing:-.02em!important;color:#22384ab8!important}
 
  & .sky-tint,& .sky-why{background:var(--ess-surface)}
+ /* Voices and Affiliations are both white, so they share one gap instead of doubling it */
+ & main>#voices+#affiliations{padding-top:0!important}
+ /* on the white band the logo cards hold their own: white, a sky edge and a soft drop */
+ & #affiliations .affil-logo-card{background:#fff!important;border-color:#60c0e438!important;box-shadow:0 1px 2px #2544570f,0 18px 40px -18px #25445740!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ & #affiliations a.affil-logo-card:is(:hover,:focus-visible){border-color:var(--ess-cta)!important}
  /* Eyebrow on its own row; the text never rises above the title: a short one sits on the title's last line, a long one starts on its first. */
  & .sky-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,6vw,96px);margin-bottom:clamp(36px,4vw,56px)}
  & .sky-head:last-child{margin-bottom:0}
@@ -282,7 +293,7 @@ html[data-theme=c][data-palette=sky] body.ess-glass-site{
  & .sky-tour-fail{margin:0;padding:40px;border-radius:var(--ess-radius);background:var(--ess-surface);text-align:center}
 
  & .sky-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
- & .sky-products .product-card{display:flex!important;flex-direction:column;padding:clamp(26px,2.6vw,36px)!important}
+ & .sky-products .product-card{--pp:clamp(26px,2.6vw,36px);display:flex!important;flex-direction:column;padding:var(--pp)!important;overflow:clip}
  & .sky-products .product-card p{margin:14px 0 24px!important}
  & .sky-products .store-links-compact-badges{margin:0 0 24px!important}
  & .sky-products .product-card .arrow-link{margin-top:auto!important;align-self:flex-start}
@@ -320,6 +331,72 @@ html[data-theme=c][data-palette=sky] body.ess-glass-site{
  & .voice-lead blockquote{font-family:var(--ess-heading)!important;font-weight:400!important;letter-spacing:-.02em}
  & .voice-mark{color:var(--ess-sky)!important}
  & .voice-avatar{background:var(--ess-graphite)!important;color:#fff!important}
+
+ /* Home page photos. Each sits in a frame that crops it, and inside a card the frame runs out to the card's
+    edges (--pp is the card's padding). clip, not hidden: hidden would make the frame a scroller and stall the
+    photo's scroll animation. The stacked, pinned and split layouts in css/home-motion.css move them around. */
+ & .home-photo{position:relative;overflow:clip;background:#dcebf3}
+ & .home-photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block}
+ /* a photo edge that meets the page or the words melts in along an eased curve (smoothstep), which has no
+    visible start or end; --fe is how far the melt reaches. --melt-y melts both the top and the foot. */
+ & :is(.about-photo,.story-photo){--fe:min(12%,96px);
+  --melt-y:linear-gradient(transparent 0,rgb(0 0 0/.04) calc(var(--fe) * .125),rgb(0 0 0/.16) calc(var(--fe) * .25),rgb(0 0 0/.32) calc(var(--fe) * .375),rgb(0 0 0/.5) calc(var(--fe) * .5),rgb(0 0 0/.68) calc(var(--fe) * .625),rgb(0 0 0/.84) calc(var(--fe) * .75),rgb(0 0 0/.96) calc(var(--fe) * .875),#000 var(--fe),
+   #000 calc(100% - var(--fe)),rgb(0 0 0/.96) calc(100% - var(--fe) * .875),rgb(0 0 0/.84) calc(100% - var(--fe) * .75),rgb(0 0 0/.68) calc(100% - var(--fe) * .625),rgb(0 0 0/.5) calc(100% - var(--fe) * .5),rgb(0 0 0/.32) calc(100% - var(--fe) * .375),rgb(0 0 0/.16) calc(100% - var(--fe) * .25),rgb(0 0 0/.04) calc(100% - var(--fe) * .125),transparent)}
+ /* about: the photo runs the full width of the page, its top melting into the page and its foot into the tint of
+    the products below, and the statement sits on it in a frosted panel on the content's left edge */
+ & main>#about.sky-block{padding-block:0!important;background:linear-gradient(#fff 35%,var(--ess-surface))}
+ /* the band's melted foot is already air, so the products follow it closely */
+ & main>#about+#products.sky-block{padding-top:clamp(24px,3vw,40px)!important}
+ & .about-stage{display:grid;min-height:clamp(500px,46vw,720px);isolation:isolate}
+ & .about-stage>*{grid-area:1/1}
+ & .about-photo{background:none;-webkit-mask-image:var(--melt-y);mask-image:var(--melt-y)}
+ & .about-photo img{object-position:70% 16%}
+ & .about-stage>.wrap{align-self:center;width:100%;position:relative;z-index:1}
+ & .about-stage .sky-head{display:block;width:min(540px,100%);margin:0;padding:clamp(24px,2.6vw,36px);background:rgb(255 255 255/.8);border:1px solid rgb(255 255 255/.9);border-radius:calc(var(--ess-radius) - 6px);box-shadow:0 24px 48px -26px rgb(34 56 74/.4),0 2px 6px rgb(34 56 74/.06);-webkit-backdrop-filter:blur(var(--ess-blur)) saturate(155%);backdrop-filter:blur(var(--ess-blur)) saturate(155%)}
+ & .about-stage .sky-head h2{font-size:clamp(28px,2.6vw,40px);margin:14px 0 16px}
+ & .about-stage .sky-head>p{max-width:none}
+ /* products: the photo across the top, the icon tile sitting on its lower edge */
+ & .product-photo{flex:none;margin:calc(var(--pp) * -1) calc(var(--pp) * -1) -40px;aspect-ratio:16/10} /* the card's 16px gap plus half the 48px tile */
+ & .product-photo+.product-icon{position:relative;z-index:1}
+ /* the words start under the photo on every card of a row and the link keeps to the foot */
+ & .trade-card{--pp:26px;overflow:clip;justify-content:flex-start}
+ & .trade-go{margin-top:auto}
+ & .trade-photo{flex:none;margin:calc(var(--pp) * -1) calc(var(--pp) * -1) 0;aspect-ratio:16/9}
+ & .trade-photo img{transition:scale .5s cubic-bezier(.2,.7,.2,1)}
+ & .trade-card:hover .trade-photo img{scale:1.05}
+ /* story: the photo down the left, the words beside it and the figure under them */
+ & .story-panel{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;grid-template-areas:"photo copy" "photo fig";column-gap:clamp(32px,4.4vw,72px)!important;row-gap:28px!important;align-items:start!important;overflow:clip}
+ & .story-photo{grid-area:photo;align-self:stretch;min-height:100%;margin:calc(var(--surface-pad) * -1) 0 calc(var(--surface-pad) * -1) calc(var(--surface-pad) * -1)}
+ & .story-copy{grid-area:copy}
+ & .story-panel-figure{grid-area:fig;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"n cap" "n go";column-gap:28px;row-gap:14px;align-items:center;justify-items:start;text-align:left!important;padding-top:28px;border-top:1px solid #22384a1a}
+ & .story-figure-n{grid-area:n}
+ & .story-panel-figure p{grid-area:cap;margin:0!important}
+ & .story-panel-figure .btn{grid-area:go}
+ & .persona{--pp:26px;overflow:clip}
+ & .persona-photo{flex:none;margin:calc(var(--pp) * -1) calc(var(--pp) * -1) 20px;aspect-ratio:16/10}
+ /* where a product or story photo meets the words its edge melts in the same eased way (industry and people
+    cards keep a clean cut): --fade-dir points from the words into the photo, --fade-end is how far the melt reaches */
+ & :is(.product-photo,.story-photo){--fade-dir:to top;--fade-end:40%;
+  --melt:linear-gradient(var(--fade-dir),transparent 0,rgb(0 0 0/.04) calc(var(--fade-end) * .125),rgb(0 0 0/.16) calc(var(--fade-end) * .25),rgb(0 0 0/.32) calc(var(--fade-end) * .375),rgb(0 0 0/.5) calc(var(--fade-end) * .5),rgb(0 0 0/.68) calc(var(--fade-end) * .625),rgb(0 0 0/.84) calc(var(--fade-end) * .75),rgb(0 0 0/.96) calc(var(--fade-end) * .875),#000 var(--fade-end));
+  -webkit-mask-image:var(--melt);mask-image:var(--melt)}
+ & .story-photo{--fade-dir:to left;--fade-end:40%}
+ @media (min-width:561px) and (max-width:940px){& .product-photo{aspect-ratio:21/9}}
+ @media (max-width:900px){
+  & .story-panel{grid-template-columns:minmax(0,1fr)!important}
+  /* the photo sits between the words and the figure, so the figure counts up with the photo still in view */
+  & .story-panel{grid-template-areas:"copy" "photo" "fig"}
+  & .story-photo{aspect-ratio:16/9;min-height:0;margin:0 calc(var(--surface-pad) * -1);-webkit-mask-image:var(--melt-y);mask-image:var(--melt-y)}
+  & .story-panel-figure{padding-top:0;border-top:0}
+ }
+ /* a phone has no room beside the panel: the photo leads, edge to edge, and the panel rides up over its foot */
+ @media (max-width:700px){
+  & main>#about.sky-block{padding-bottom:16px!important}
+  & .about-stage{display:block;min-height:0}
+  & .about-photo{aspect-ratio:4/3;--fe:14%}
+  & .about-stage .sky-head{width:auto;margin-top:-88px}
+ }
+ /* a phone has no room beside the figure: it, its line and the button stack */
+ @media (max-width:560px){& .story-panel-figure{grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "cap" "go";row-gap:12px}}
 
  /* Numbered steps: one panel of cells three across, the hairlines its own background showing through.
     A split section holding them puts its head above, the heading left and its copy right, so no column

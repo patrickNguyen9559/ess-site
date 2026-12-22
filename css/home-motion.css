@@ -1,0 +1,161 @@
+/* Home page motion below the hero: each section moves in its own way, all of it
+   tied to the scroll position (see js/home-motion.js for the sections that pin).
+   Everything hangs off classes that script adds, so without it the page stands
+   still. Browsers without scroll timelines skip the rise-ins and keep the pins. */
+
+/* --------------------------------------------------- rise in, per block --- */
+/* A block waits until it has come a third of the way up the screen, where the
+   eye already is, then moves and settles once its top is about a third of the
+   way down. It is fully opaque from halfway, so the words read while it still
+   moves. Cards further along a row start lower, which turns a row into a cascade. */
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+  /* :where keeps this at no weight, so each section below can swap the movement */
+  html.m-ready :where(.m-head,.m-item,#numbers .outcome-band,#story .story-panel,#affiliations .affil-logo-card img){
+   animation:m-flow linear both;animation-timeline:view();animation-range:cover 33vh cover 70vh}
+  html.m-ready .m-head{--m-y:44px}
+  html.m-ready .m-item{--m-y:calc(96px + var(--i,0) * 40px)}
+  /* one column on a phone: no row to cascade, and less ground to cover */
+  @media (max-width:899px){html.m-ready .m-item{--m-y:72px;--m-x:56px}}
+
+  /* numbers: the band grows into place as one piece while its figures run */
+  html.m-ready #numbers .outcome-band{animation-name:m-focus}
+  /* story: the panel grows to full size */
+  html.m-ready #story .story-panel{animation-name:m-zoom}
+  /* voices: the lead quote comes from the left, the short ones from the right */
+  html.m-ready #voices .voice-lead{animation-name:m-left}
+  html.m-ready #voices .voice-mini{animation-name:m-right}
+  /* people, pinned: the heading stays put and the roles come in from the right */
+  html.m-ready .m-split .m-head{animation:none}
+  html.m-ready .m-split .m-item{animation-name:m-right}
+  /* industries, pinned: the cards ride the row */
+  html.m-ready .m-on :is(.m-head,.m-item){animation:none}
+  /* products, stacked: the stack is the motion. A fade would show the panel underneath through the one
+     covering it, and the rise-in's end scale would hold each panel up instead of letting js sink it */
+  html.m-ready .m-stack .m-item{animation:none}
+  /* affiliations: one after another, each card stands up off the page, a light runs
+     across it as it settles, and its mark grows into colour. Each waits for the
+     card to come a third of the way up; every range ends by 64vh so the last card
+     still finishes at the foot of a tall screen. */
+  html.m-ready #affiliations .affil-grid{perspective:1100px}
+  /* clip, not hidden: hidden would make the card a scroller and tie the mark and the light to it */
+  html.m-ready #affiliations .affil-logo-card{position:relative;overflow:clip;transform-origin:50% 100%;animation-name:m-stand;
+   animation-range:cover calc(30vh + var(--i,0) * 4vh) cover calc(56vh + var(--i,0) * 4vh)}
+  html.m-ready #affiliations .affil-logo-card::after{content:"";position:absolute;inset:0;pointer-events:none;
+   background:linear-gradient(105deg,transparent 30%,#60c0e42e 43%,#ffffffe6 50%,#60c0e42e 57%,transparent 70%);
+   animation:m-shine linear both;animation-timeline:view();animation-range:cover calc(42vh + var(--i,0) * 4vh) cover calc(56vh + var(--i,0) * 4vh)}
+  html.m-ready #affiliations .affil-logo-card img{animation-name:m-seal;
+   animation-range:cover calc(34vh + var(--i,0) * 4vh) cover calc(56vh + var(--i,0) * 4vh)}
+  /* closing CTA: js widens the band and brings its words up, so they skip the rise-in */
+
+  /* about: a statement, read in three steps on its own timeline. The rule under the
+     eyebrow draws, the heading comes up word by word out of its line, then the
+     paragraph is read in a sentence at a time, from faint to full ink.
+     js splits the words and sentences (a hidden copy of the heading stays whole). */
+  /* the products' heading follows the About band closely, so it comes in as soon as it shows instead of
+     leaving a blank under the band while it waits for the third-of-the-way mark */
+  html.m-ready #about+#products .m-head{animation-range:cover 2vh cover 36vh}
+  html.m-ready #about .sky-head{view-timeline:--about block}
+  html.m-ready #about .sky-head>p{view-timeline:--about-p block}
+  html.m-ready #about .m-head{animation:none}
+  html.m-ready #about .eyebrow{animation:m-nudge linear both;animation-timeline:--about;animation-range:cover 24vh cover 32vh}
+  html.m-ready #about .eyebrow::before{transform-origin:0 50%;animation:m-draw linear both;animation-timeline:--about;animation-range:cover 24vh cover 36vh}
+  /* the padding gives the descenders room inside the clip; the margins take it back out of the line */
+  html.m-ready #about .m-w{display:inline-block;overflow:clip;padding:.06em 0 .16em;margin:-.06em 0 -.16em;vertical-align:baseline}
+  html.m-ready #about .m-w>span{display:inline-block;animation:m-word linear both;animation-timeline:--about;
+   animation-range:cover calc(28vh + var(--w,0) * 2.2vh) cover calc(38vh + var(--w,0) * 2.2vh)}
+  html.m-ready #about .m-s{animation:m-read linear both;animation-timeline:--about-p;
+   animation-range:cover calc(12vh + var(--s,0) * 6vh) cover calc(22vh + var(--s,0) * 6vh)}
+
+  /* the two big photos settle into their frames as they come up (About's carries its statement, so it is never
+     clipped); the photos in cards ride their cards, which already move */
+  html.m-ready :is(.about-photo,.story-photo) img{animation:m-settle linear both;animation-timeline:view();animation-range:cover 0% cover 50%}
+ }
+}
+@keyframes m-flow{from{opacity:0;translate:0 var(--m-y,40px);scale:.96}50%{opacity:1}to{opacity:1;translate:none;scale:1}}
+@keyframes m-left{from{opacity:0;translate:calc(-1 * var(--m-x,160px)) 0}50%{opacity:1}to{opacity:1;translate:none}}
+@keyframes m-right{from{opacity:0;translate:var(--m-x,160px) 0}50%{opacity:1}to{opacity:1;translate:none}}
+@keyframes m-focus{from{opacity:0;scale:.88}50%{opacity:1}to{opacity:1;scale:1}}
+@keyframes m-zoom{from{opacity:.3;scale:.86}50%{opacity:1}to{opacity:1;scale:1}}
+@keyframes m-stand{from{opacity:0;translate:0 110px;scale:.92;rotate:x 38deg}55%{opacity:1}to{opacity:1;translate:none;scale:1;rotate:none}}
+@keyframes m-shine{from{translate:-100% 0}to{translate:100% 0}}
+@keyframes m-nudge{from{opacity:0;translate:-14px 0}to{opacity:1;translate:none}}
+@keyframes m-draw{from{scale:0 1}to{scale:1 1}}
+@keyframes m-word{from{translate:0 130%}to{translate:none}}
+@keyframes m-read{from{opacity:.16}to{opacity:1}}
+@keyframes m-settle{from{scale:1.14}to{scale:1}}
+@keyframes m-seal{from{opacity:.15;scale:.6;filter:grayscale(1)}60%{opacity:1}to{opacity:1;scale:1;filter:none}}
+.m-num{font-variant-numeric:tabular-nums}
+
+/* ---------------------- closing CTA: the band widens, its words come up --- */
+/* The band's colour sits on a layer of its own and widens with a scale, which
+   the compositor does without repainting; js sets --cs and moves the words. */
+html.m-ready[data-palette=sky] body.ess-glass-site main>.sky-closer{position:relative;isolation:isolate;background:none!important}
+html.m-ready main>.sky-closer::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sky-closer);scale:var(--cs,1) 1;will-change:scale}
+html.m-ready main>.sky-closer :is(.m-head,.m-item){animation:none;will-change:opacity,translate}
+
+/* A focused control is shown whole wherever the scroll has left its block: the
+   browser scrolls focus only just into view, where a rise-in is still faint. */
+html.m-ready :is(.m-head,.m-item,.story-panel,.outcome-band):focus-within,
+html.m-ready #affiliations .affil-logo-card:focus-within img{animation:none!important}
+html.m-ready main>.sky-closer:focus-within :is(.m-head,.m-item){opacity:1!important;translate:none!important}
+html.m-ready main>.sky-closer:focus-within::before{scale:none!important}
+
+/* The moving cards sit on flat section colours, where a backdrop blur shows
+   nothing but has to be redrawn every frame they move. */
+html.m-ready main>section :is(.product-card,.trade-card,.sky-closer .btn){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* A thin line under a pinned heading fills as its section is read. */
+html.m-ready :is(.m-split,.m-on) .sky-head::after{
+ content:"";display:block;grid-column:1;width:min(240px,60%);height:2px;margin-top:28px;border-radius:2px;
+ background:linear-gradient(to left,#60C0E4,#9CD8F0) 0 0/calc(var(--p,0) * 100%) 100% no-repeat,#22384a14}
+
+/* ------------------------------------ products: pinned, stacking panels --- */
+html.m-ready[data-palette=sky] body.ess-glass-site .m-stack .sky-products{display:block!important}
+html.m-ready[data-palette=sky] body.ess-glass-site .m-stack .product-card{
+ position:sticky;top:calc(88px + var(--i,0) * 18px);margin:0 0 24px;
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);grid-template-rows:auto auto auto 1fr auto;
+ grid-template-areas:"icon photo" "head photo" "copy photo" "list photo" "link photo";column-gap:clamp(40px,5vw,80px);
+ --pp:clamp(32px,3.4vw,48px);padding:var(--pp)!important;min-height:min(460px,62vh);
+ background:linear-gradient(180deg,#fff,#f6fbfe)!important; /* opaque: glass would show the card underneath */
+ transform-origin:50% 0;will-change:scale; /* js sets the scale as the next card covers it */
+ box-shadow:inset 0 1px 0 #fff,0 0 0 1px #23658112,0 -6px 24px #2544570f,0 12px 32px #2544571a!important}
+html.m-ready[data-palette=sky] body.ess-glass-site .m-stack .product-card:last-child{margin-bottom:0}
+html.m-ready .m-stack .product-icon{grid-area:icon}
+html.m-ready .m-stack .product-head{grid-area:head}
+html.m-ready .m-stack .product-card>p{grid-area:copy;max-width:46ch}
+html.m-ready[data-palette=sky] body.ess-glass-site .m-stack .tick-list{grid-area:list;align-self:start;margin:0 0 28px!important}
+html.m-ready .m-stack .arrow-link{grid-area:link}
+/* the photo fills the right of the panel, out to its edges */
+html.m-ready[data-palette=sky] body.ess-glass-site .m-stack .product-photo{grid-area:photo;align-self:stretch;aspect-ratio:auto;margin:calc(var(--pp) * -1) calc(var(--pp) * -1) calc(var(--pp) * -1) 0;--fade-dir:to right;--fade-end:50%}
+/* every other panel turns round, its photo on the left, so the stack zigzags */
+html.m-ready[data-palette=sky] body.ess-glass-site .m-stack .product-card:nth-child(even){grid-template-columns:minmax(0,.92fr) minmax(0,1fr);grid-template-areas:"photo icon" "photo head" "photo copy" "photo list" "photo link"}
+html.m-ready[data-palette=sky] body.ess-glass-site .m-stack .product-card:nth-child(even) .product-photo{margin:calc(var(--pp) * -1) 0 calc(var(--pp) * -1) calc(var(--pp) * -1);--fade-dir:to left}
+
+/* --------------------------- industries: the section pins, the row runs --- */
+html.m-ready .m-on{overflow-x:clip}
+html.m-ready .m-on .m-pin{position:sticky}
+html.m-ready[data-palette=sky] body.ess-glass-site .m-on .trade-grid{display:flex!important;flex-wrap:nowrap!important;gap:20px!important;width:max-content!important;max-width:none!important;will-change:translate} /* js slides it */
+html.m-ready[data-palette=sky] body.ess-glass-site .m-on .trade-grid>*{flex:0 0 clamp(320px,31vw,430px)!important;width:auto!important;min-width:0;margin:0!important}
+/* each photo drifts a little against the row's run, as through a moving window (js sets its translate) */
+html.m-ready[data-palette=sky] body.ess-glass-site .m-on .trade-photo img{scale:1.14}
+html.m-ready[data-palette=sky] body.ess-glass-site .m-on .trade-card:hover .trade-photo img{scale:1.18}
+
+/* ------------------------- people: heading pinned left, roles on the right --- */
+html.m-ready[data-palette=sky] body.ess-glass-site .m-split>.wrap{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(48px,6vw,104px);align-items:start}
+html.m-ready[data-palette=sky] body.ess-glass-site .m-split .sky-head{position:sticky;top:120px;display:block;margin:0}
+html.m-ready[data-palette=sky] body.ess-glass-site .m-split .sky-head>p{margin-top:18px;max-width:46ch}
+html.m-ready[data-palette=sky] body.ess-glass-site .m-split .persona-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+html.m-ready[data-palette=sky] body.ess-glass-site .m-split .persona-grid>*{grid-column:auto!important;grid-row:auto!important}
+/* each role has its photo down the left of its card */
+html.m-ready[data-palette=sky] body.ess-glass-site .m-split .persona{display:grid!important;grid-template-columns:minmax(0,.68fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(22px,2.4vw,32px);align-items:start}
+html.m-ready .m-split .persona>*{grid-column:2}
+html.m-ready[data-palette=sky] body.ess-glass-site .m-split .persona-photo{grid-column:1;grid-row:1/-1;align-self:stretch;aspect-ratio:auto;margin:calc(var(--pp) * -1) 0 calc(var(--pp) * -1) calc(var(--pp) * -1)}
+html.m-ready .m-split .persona ul{align-self:end}
+
+@media print{
+ html.m-ready :is(.m-head,.m-item,.outcome-band,.story-panel,.affil-logo-card img,main>.sky-closer,#about .m-w>span,#about .m-s,#about .eyebrow::before){opacity:1!important;animation:none!important;translate:none!important;scale:none!important}
+ html.m-ready main>.sky-closer::before{scale:none!important}
+ html.m-ready #affiliations .affil-logo-card::after{display:none}
+ html.m-ready :is(.home-photo img,.about-photo){animation:none!important;scale:none!important;translate:none!important;clip-path:none!important}
+}

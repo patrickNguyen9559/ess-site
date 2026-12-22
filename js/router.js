@@ -135,6 +135,25 @@
       if (parent) parent.setAttribute('aria-expanded', 'false');
     }
 
+    /* Choosing a page shuts its panel, and it stays shut until the pointer is clear of the trigger and of the
+       place the panel hangs. pointerleave cannot say when: hiding the panel under the pointer fires it at once,
+       and hover would bring the panel straight back. */
+    function shutUntilClear(group) {
+      close(group, true);
+      group.dataset.shut = '1';
+      var parent = group.querySelector('.nav-parent'), panel = group.querySelector('.nav-panel');
+      function away(e) {
+        // one box from the trigger down over the panel, the gap between them included
+        var t = parent.getBoundingClientRect(), p = panel ? panel.getBoundingClientRect() : t;
+        if (e.clientX >= Math.min(t.left, p.left) && e.clientX <= Math.max(t.right, p.right) &&
+            e.clientY >= t.top && e.clientY <= Math.max(t.bottom, p.bottom)) return;
+        delete group.dataset.shut;
+        group.classList.remove('is-dismissed');
+        doc.removeEventListener('pointermove', away);
+      }
+      doc.addEventListener('pointermove', away, { passive: true });
+    }
+
     function closeAll(except) {
       groups.forEach(function (g) {
         if (g !== except) close(g);
@@ -160,7 +179,7 @@
         clamp(group);
       });
       group.addEventListener('pointerleave', function () {
-        group.classList.remove('is-dismissed');
+        if (!group.dataset.shut) group.classList.remove('is-dismissed');
       });
       group.addEventListener('focusin', function () {
         clamp(group);
@@ -184,9 +203,13 @@
         if (window.innerWidth > 900) open(group);
       });
 
+      group.addEventListener('click', function (e) {
+        if (window.innerWidth > 900 && e.target.closest('.nav-panel a')) shutUntilClear(group);
+      });
+
       group.addEventListener('focusout', function (e) {
         if (group.contains(e.relatedTarget)) return;
-        group.classList.remove('is-dismissed');
+        if (!group.dataset.shut) group.classList.remove('is-dismissed');
         close(group);
       });
     });
