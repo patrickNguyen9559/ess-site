@@ -268,16 +268,18 @@
     return p;
   }
 
+  /* A swapped page starts where it should at once ('instant'): the page's CSS asks for smooth
+     scrolling, which made the new page glide up from wherever the old one was scrolled to. */
   function scrollToHash(hash) {
     if (!hash) return false;
     var target = doc.getElementById(hash.slice(1));
     if (!target) return false;
-    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
     return true;
   }
 
-  /** Replace <main>, page metadata and body classes from the fetched document. */
-  function apply(nextDoc, hash) {
+  /** Replace <main>, page metadata and body classes from the fetched document, and scroll to hash or y. */
+  function apply(nextDoc, hash, y, dissolving) {
     var oldMain = doc.querySelector('[data-page-main]') || doc.querySelector('main');
     var newMain = nextDoc.querySelector('[data-page-main]') || nextDoc.querySelector('main');
     if (!oldMain || !newMain) return false;
@@ -311,7 +313,7 @@
     // Let site.js re-bind everything that lives inside the swapped content.
     doc.dispatchEvent(new CustomEvent('ess:contentswap', { detail: { main: newMain } }));
 
-    if (!scrollToHash(hash)) window.scrollTo(0, 0);
+    if (!scrollToHash(hash)) window.scrollTo({ top: y || 0, left: 0, behavior: 'instant' });
 
     // Move focus into the new content so screen readers and the keyboard
     // land in the right place instead of staying on the old link.
@@ -320,11 +322,25 @@
     /* Drive the enter animation from the new <main> and clear it when it
        finishes. The old approach toggled a class on <body> and removed it two
        frames later, which cancelled the animation before it ever rendered. */
-    if (!reduceMotion) {
+    if (!reduceMotion && !dissolving) {
       newMain.classList.add('is-entering');
       newMain.addEventListener('animationend', function () {
         newMain.classList.remove('is-entering');
       }, { once: true });
+    }
+    return true;
+  }
+
+  /* Show the fetched page. Where the browser can, the swap runs inside a view transition: the old page
+     is held as a picture and dissolves into the new one (css/site.css), so nothing the swap sets off can
+     make the change stutter. Elsewhere, or with reduced motion, apply() swaps at once. */
+  function show(nextDoc, hash, y) {
+    if (!(doc.querySelector('[data-page-main]') || doc.querySelector('main')) ||
+        !(nextDoc.querySelector('[data-page-main]') || nextDoc.querySelector('main'))) return false;
+    if (doc.startViewTransition && !reduceMotion && !doc.hidden) {
+      doc.startViewTransition(function () { apply(nextDoc, hash, y, true); });
+    } else {
+      apply(nextDoc, hash, y, false);
     }
     return true;
   }
@@ -352,7 +368,7 @@
       .then(function (nextDoc) {
         if (mine !== token) return; // a newer navigation won
         if (opts.push !== false) history.pushState({ ess: true, y: 0 }, '', url.href);
-        if (!apply(nextDoc, url.hash)) fallback(url.href);
+        if (!show(nextDoc, url.hash, 0)) fallback(url.href);
       })
       .catch(function () {
         if (mine === token) fallback(url.href);
@@ -418,11 +434,7 @@
       load(key)
         .then(function (nextDoc) {
           if (mine !== token) return;
-          if (!apply(nextDoc, url.hash)) {
-            window.location.reload();
-            return;
-          }
-          if (!url.hash) window.scrollTo(0, y);
+          if (!show(nextDoc, url.hash, y)) window.location.reload();
         })
         .catch(function () {
           if (mine === token) window.location.reload();
@@ -458,9 +470,8 @@
     el.className = 'route-loader';
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML =
-      '<span class="route-loader-mark">' +
-      '<img src="assets/ess-logo-2026-white.svg" alt="" width="34" height="34" decoding="async">' +
-      '</span>';
+      '<img class="route-loader-mark" src="assets/ess-mark-' + (reduceMotion ? 'calm' : 'spin') +
+      '.svg" alt="" width="56" height="56" decoding="async">';
     doc.body.appendChild(el);
   }
 
