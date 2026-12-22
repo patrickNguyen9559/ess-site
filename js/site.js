@@ -180,7 +180,7 @@
 
   /* -------------------------------------------------- module tabs --- */
 
-  /* The nine connected modules of Mobile Office Manager, in the order the
+  /* The nine connected modules of Next Level, in the order the
      platform page lists them. Keep this array and the tab buttons on
      mobile-office-manager.html in step — the buttons carry the index. */
   var MODULES = [
@@ -189,28 +189,28 @@
       benefit: 'Quotes stop going cold because nobody followed up.',
       pain: 'The proposal goes out, the follow-up lands on a sticky note, and the bid is gone to the OEM.',
       bullets: ['Opportunity tracking by building and portfolio', 'Assigned follow-up tasks with owners', 'Quote and proposal generation', 'Won bids convert straight into a contract or project'],
-      shot: ['mom-sales', 'Estimate #1997 in Mobile Office Manager: the bid price, the cost build-up and the bill of materials for a new unit']
+      shot: ['mom-sales', 'Estimate #1997 in Next Level: the bid price, the cost build-up and the bill of materials for a new unit']
     },
     {
       name: 'Contracts',
       benefit: 'The MCP book is a record, not a spreadsheet.',
       pain: 'Coverage, escalators and renewal dates live in three places, so nobody is certain what a customer is actually owed.',
       bullets: ['Contracts built around unit-level equipment', 'Coverage, exclusions and billing cycle on the record', 'Escalation and renewal dates tracked', 'Contract-level profitability, not just revenue'],
-      shot: ['mom-customer', 'A customer record in Mobile Office Manager: each location with its contract plan and equipment count, and the recurring contracts a tab away']
+      shot: ['mom-customer', 'A customer record in Next Level: each location with its contract plan and equipment count, and the recurring contracts a tab away']
     },
     {
       name: 'Projects',
       benefit: 'Find out a modernization is losing money while you can still fix it.',
       pain: 'On most modernization jobs the overrun surfaces at close-out, weeks after anything could be done about it.',
       bullets: ['Live job costing against budget', 'Material, labour and other cost tracking', 'Audit trail and timestamps on every change', 'Templates for the installs you repeat'],
-      shot: ['mom-projects', 'The Project Calendar in Mobile Office Manager: a month of projects, filtered by project manager and template']
+      shot: ['mom-projects', 'The Project Calendar in Next Level: a month of projects, filtered by project manager and template']
     },
     {
       name: 'Finance',
       benefit: 'Close the month, not the office.',
       pain: 'Invoices wait on paperwork that is still in a van, and the cash waits with it.',
       bullets: ['Automated recurring billing for maintenance contracts', 'AP and AR accounts', 'Ledger entries and reports', 'Invoice the same day the work is done'],
-      shot: ['mom-finance', 'Invoice #1997 in Mobile Office Manager: terms, dates and the billing items for labor, equipment and materials']
+      shot: ['mom-finance', 'Invoice #1997 in Next Level: terms, dates and the billing items for labor, equipment and materials']
     },
     {
       name: 'Inventory',
@@ -231,7 +231,7 @@
       benefit: 'The inspection calendar stops being a wall chart.',
       pain: 'Category tests and quarterly MCP visits get planned by memory, and the ones that slip are the ones nobody sees.',
       bullets: ['Inspection and MCP calendar by unit', 'Recurring visits generated from the contract', 'Due-soon and overdue surfaced before they bite', 'Crew capacity visible while you plan'],
-      shot: ['mom-scheduling', 'The Schedule Board in Mobile Office Manager: four technicians across the day, unassigned tickets and the field map'],
+      shot: ['mom-scheduling', 'The Schedule Board in Next Level: four technicians across the day, unassigned tickets and the field map'],
       phone: ['ms7-rescheduled', 'Mobile Service telling the technician that ticket #2236 was moved to a new time']
     },
     {
@@ -239,7 +239,7 @@
       benefit: 'Send the right tech, not the next name on the list.',
       pain: 'Dispatch from memory and the truck you send is rarely the closest one. Repeat callbacks on the same unit get logged as if they were new.',
       bullets: ['Dispatch on real technician location', 'Two-way messaging between office and field', 'Repeat-callback recognition on the same unit', 'Drag-and-drop tickets on a colour-coded board'],
-      shot: ['mom-dispatch', 'The dispatch map in Mobile Office Manager: ticket #2236 with the technician’s route and arrival time'],
+      shot: ['mom-dispatch', 'The dispatch map in Next Level: ticket #2236 with the technician’s route and arrival time'],
       phone: ['ms7-enroute', 'The same ticket in Mobile Service, with the technician en route']
     },
     {
@@ -247,7 +247,7 @@
       benefit: 'The numbers you actually check, on one screen.',
       pain: 'The answer is in the system somewhere; getting it out takes someone half a day.',
       bullets: ['Custom reports across contracts, units and crews', 'Saved dashboards for the figures you watch', 'Branch and crew performance', 'Bookmarked sites, documents and reports'],
-      shot: ['mom-dashboard', 'The Mobile Office Manager dashboard: receivables, average deal size, recurring work, incidents, projects by status and new opportunities'],
+      shot: ['mom-dashboard', 'The Next Level dashboard: receivables, average deal size, recurring work, incidents, projects by status and new opportunities'],
       phone: ['ms7-stats', 'Mobile Service totals for the technician: tickets by status and open and completed recurring work for the week']
     }
   ];
@@ -262,7 +262,7 @@
     var painEl = document.querySelector('[data-module-pain]');
     var bulletsEl = document.querySelector('[data-module-bullets]');
     var mockEl = document.querySelector('[data-module-mock]');
-    // The screens: Mobile Office Manager (assets/modules/mom-*) and Mobile Service (ms7-*); a module with neither keeps the sketch.
+    // The screens: Next Level (assets/modules/mom-*) and Mobile Service (ms7-*); a module with neither keeps the sketch.
     var stage = document.querySelector('[data-module-stage]');
     var appEl = document.querySelector('[data-module-app]');
     var shotEl = document.querySelector('[data-module-shot]');
@@ -289,7 +289,7 @@
         phoneEl.hidden = !m.phone;
         if (m.phone) { phoneEl.firstChild.src = 'assets/modules/' + m.phone[0] + '.webp'; phoneEl.firstChild.alt = m.phone[1]; }
         stage.classList.toggle('is-phone', !m.shot && !!m.phone);
-        appEl.textContent = !m.shot && m.phone ? 'Mobile Service' : 'Mobile Office Manager';
+        appEl.textContent = !m.shot && m.phone ? 'Mobile Service' : 'Next Level';
         if (current !== index && stage.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           stage.animate([{ opacity: 0.35, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
         }
