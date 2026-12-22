@@ -142,7 +142,7 @@ The old illustration sets are now referenced by nothing:
 ```
 assets/illustrations/          27 files
 assets/illustrations-series/   18 files
-assets/ess-logo-2026-white.svg is now USED (the route spinner)
+assets/ess-logo-2026-white.svg unused again (the loader is assets/ess-mark-spin.svg)
 assets/ess-logo.png            2 stray files at the root
 ```
 
@@ -210,7 +210,9 @@ These are the files that were produced and are now live. Sizes are 1000x750
 |---|---|
 | `ess-logo-2026.svg` | Header, light backgrounds |
 | `ess-logo-2026-white-full.svg` | Footer, on navy |
-| `ess-logo-2026-white.svg` | Square swirl — the route-change spinner |
+| `ess-logo-2026-white.svg` | Square swirl, unused since the loader moved to the ess-mark files |
+| `ess-mark-spin.svg` | The ESS ring with a light running round it: page-change loader and photos still loading |
+| `ess-mark-calm.svg` | The same ring, arcs brightening in turn: used instead with reduced motion |
 | `ess-logo.png` | Unused, superseded |
 
 ## Regenerating

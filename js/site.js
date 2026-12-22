@@ -60,6 +60,7 @@
 
     function apply() {
       ticking = false;
+      if (document.documentElement.classList.contains('is-swapping')) return; // see show() in js/router.js
       var small = (window.pageYOffset || document.documentElement.scrollTop) > SHRINK_AT;
       header.classList.toggle('is-small', small);
     }

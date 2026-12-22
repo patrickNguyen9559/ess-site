@@ -250,6 +250,7 @@
 
   var cache = new Map(); // url (no hash) -> Promise<Document>
   var token = 0; // guards against out-of-order responses
+  var swapping = null; // the view transition of the latest swap
 
   function load(url) {
     if (cache.has(url)) return cache.get(url);
@@ -339,7 +340,21 @@
     if (!(doc.querySelector('[data-page-main]') || doc.querySelector('main')) ||
         !(nextDoc.querySelector('[data-page-main]') || nextDoc.querySelector('main'))) return false;
     if (doc.startViewTransition && !reduceMotion && !doc.hidden) {
-      doc.startViewTransition(function () { apply(nextDoc, hash, y, true); });
+      var root = doc.documentElement;
+      // During the dissolve every hit test lands on <html>, so the menu under the pointer would lose :hover and blink.
+      var held = window.innerWidth > 900 && doc.querySelector('.main-nav [data-nav-group]:hover:not(.is-dismissed)');
+      root.classList.add('is-swapping'); // js/site.js keeps the bar's size meanwhile, or the old and new bars both show
+      var vt = doc.startViewTransition(function () {
+        apply(nextDoc, hash, y, true);
+        if (held) held.classList.add('is-open'); // after apply(): moving focus into <main> closes the group
+      });
+      swapping = vt;
+      vt.finished.finally(function () {
+        if (held) held.classList.remove('is-open');
+        if (swapping !== vt) return; // a newer swap is still running
+        root.classList.remove('is-swapping');
+        window.dispatchEvent(new Event('scroll')); // the bar takes the new page's size now
+      });
     } else {
       apply(nextDoc, hash, y, false);
     }

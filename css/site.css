@@ -5481,7 +5481,13 @@ main[data-page-main]:focus { outline: none; }
 body.is-navigating .route-loader {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto; /* once shown it hides the old page, so it must not let clicks reach that page's links */
   transition: opacity 160ms ease 180ms, visibility 0s linear 180ms;
+}
+/* design-system/css/motion.css drops every transition under reduced motion, which would show the
+   white screen at once on every page change that is not fetched yet; keep the delay, without the fade. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-palette] body.is-navigating .route-loader { transition: opacity 0s linear 180ms, visibility 0s linear 180ms !important; }
 }
 
 /* The ESS ring with a light running round it: assets/ess-mark-spin.svg animates itself, and
@@ -5498,6 +5504,12 @@ img.is-loading {
 }
 @media (prefers-reduced-motion: reduce) {
   img.is-loading { background-image: url("../assets/ess-mark-calm.svg") !important; }
+}
+/* Hero photos sit under the headline: put the mark on the clear right side, and drop it where the
+   white wash covers the whole photo. */
+:is(.subhero-media, .product-hero-photo) img.is-loading { background-position: 85% 50% !important; }
+@media (max-width: 940px) {
+  :is(.subhero-media, .product-hero-photo) img.is-loading { background-image: none !important; }
 }
 
 /* A page change dissolves: js/router.js runs the swap inside a view transition, so the old page,
