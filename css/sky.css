@@ -1,0 +1,679 @@
+/* ESS Sky · Option C on the ESS site.
+   The design system in design-system/ (css/ess-sky.css for tokens and parts, css/motion.css for the interactions)
+   mapped onto the site's own classes. It loads last, after css/site.css, which stacks its looks with !important:
+   this layer does too. The orange stays the site's #EF6C17 (--ess-orange-fill). */
+
+@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(../design-system/assets/poppins-400.woff) format('woff')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url(../design-system/assets/poppins-700.woff) format('woff')}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(../design-system/assets/inter-400.woff) format('woff')}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(../design-system/assets/inter-700.woff) format('woff')}
+
+html[data-theme=c][data-palette=sky]{
+ --ess-h1:clamp(2.25rem,3.5vw,3.25rem);
+ --ess-h2:clamp(1.85rem,2.6vw,2.5rem);
+ /* text in the palette's own navy rather than the design system's neutral graphite */
+ --ess-graphite:#22384A;
+ --sky-text:#4A6070;
+ --ink:var(--ess-graphite);--slate-900:var(--ess-graphite);--grey-700:var(--ess-graphite);--slate-700:var(--ess-graphite); /* site.css's own neutral greys */
+ --sky-glass-edge:inset 0 1px 0 #fff,inset 0 -1px 1px #60C0E450,0 8px 24px #408ca218;
+ --sky-intro:linear-gradient(180deg,#fff 0%,#ffffffed 19%,#ffffffa8 40%,#ffffff42 60%,#ffffff39 66%,#ffffff62 74%,#ffffffbd 85%,#fffffff2 95%,#fff 100%),var(--ess-sky-backdrop);
+ --sky-closer:linear-gradient(105deg,#effaff,#cdf0fd);
+ --sky-gap:clamp(64px,7vw,104px);
+ /* arrow and check from design-system/js/icons.js */
+ --ess-i-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E");
+ --ess-i-plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 12h16M12 4v16'/%3E%3C/svg%3E");
+ --ess-i-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322384A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12l5 5 10-10'/%3E%3C/svg%3E");
+ background:#fff;
+}
+
+html[data-theme=c][data-palette=sky] body.ess-glass-site{
+ font-family:var(--ess-heading)!important;color:var(--ess-graphite)!important;background:#fff!important;
+
+ /* ------------------------------------------------------------------ type --- */
+ & :is(h1,h2,h3,h4,.h2){font-family:var(--ess-heading)!important;color:var(--ess-graphite)!important}
+ & :is(h1,.h1){font-weight:400!important;font-size:var(--ess-h1)!important;line-height:1.15!important;letter-spacing:-.048em!important}
+ & :is(h2,.h2){font-weight:400!important;font-size:var(--ess-h2)!important;line-height:1.16!important;letter-spacing:-.044em!important;text-wrap:balance}
+ & .h2-sm{font-size:clamp(1.75rem,2.5vw,2.4rem)!important}
+ & :is(h3,h4){font-weight:700!important;letter-spacing:-.02em!important}
+ & main :is(p,li,.lede,.small,figcaption){color:var(--sky-text)}
+ & .lede{font-size:1.125rem!important;line-height:1.55!important;letter-spacing:-.015em}
+ & :is(.eyebrow,.eyebrow-sm,.page-card-kicker,.store-kicker){color:var(--ess-graphite)!important;font-family:var(--ess-heading)!important;font-weight:700!important;letter-spacing:.09em!important}
+ & .eyebrow{display:inline-flex!important;align-items:center;gap:10px;max-width:100%;vertical-align:top} /* inline, so a centred heading centres it too */
+ & .eyebrow::before{content:""!important;display:block!important;flex:0 0 24px;width:24px;height:4px;border-radius:3px;background:var(--ess-sky)!important;position:static!important;margin:0!important}
+ & .arrow{display:inline-block;flex:none;width:1.05em;height:1.05em;margin-left:.3em;vertical-align:-.17em;font-size:inherit;background:currentColor;-webkit-mask:var(--ess-i-arrow) center/contain no-repeat;mask:var(--ess-i-arrow) center/contain no-repeat;transition:transform .2s var(--ess-ease)}
+ & :is(a,button):is(:hover,:focus-visible) .arrow{transform:translateX(3px)}
+ /* The ESS icon set (design-system/js/nl-icons.js): graphite contour, sky detail; its warm detail in the site's own orange. */
+ & .nl-glyph{stroke:var(--ess-graphite)}
+ & .nl-glyph [stroke="#FF901F"]{stroke:var(--ess-orange-fill)}
+ /* FAQ: under its centred head, centred too; the card is the row, so the button carries the padding */
+ & .faq-list{max-width:880px!important;margin-inline:auto!important}
+ & .faq-item{padding:0!important}
+ & .faq-btn{min-height:0!important;padding:20px 24px!important}
+ & .faq-body p{padding:0 24px 22px!important;max-width:68ch!important}
+ & .faq-icon{font-size:0!important;background:var(--ess-wash)!important;color:var(--ess-graphite)!important}
+ & .faq-icon::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:var(--ess-i-plus) center/contain no-repeat;mask:var(--ess-i-plus) center/contain no-repeat}
+ & .confirm svg circle{fill:var(--ess-wash)}
+ & .confirm svg path{stroke:var(--ess-graphite)}
+ & .product-switch-mark{width:40px!important;height:40px!important;border-radius:12px!important;background:#fff!important;border:1px solid var(--ess-border);box-shadow:var(--ess-edge)}
+ & .tick-list li::before{content:""!important;background:var(--ess-wash) var(--ess-i-check) center/12px no-repeat!important}
+ & .check-list span::before{content:""!important;display:inline-block;flex:none;width:18px;height:18px;margin-right:10px;vertical-align:-3px;border-radius:50%;background:var(--ess-wash) var(--ess-i-check) center/11px no-repeat}
+ & .arrow-link{color:var(--ess-graphite)!important;font-weight:700;text-decoration:underline;text-decoration-color:var(--ess-sky);text-decoration-thickness:2px;text-underline-offset:5px}
+ & .arrow-link:hover{text-decoration-color:var(--ess-orange-fill)}
+ & .scroll-progress{display:none!important}
+
+ /* --------------------------------------------------------------- buttons --- */
+ & :is(.btn-primary,.btn-header,.glass-primary,.btn-next){
+  background:var(--ess-orange-fill)!important;background-image:none!important;color:#fff!important;
+  font-family:var(--ess-ui)!important;font-weight:700!important;letter-spacing:-.018em!important;
+  border:0!important;border-radius:var(--ess-pill)!important;text-shadow:0 1px 2px rgb(114 35 0/.16);
+  box-shadow:inset 0 1px 0 #ffffff57,inset 0 0 0 1px #C9500829!important;
+  transition:background-color var(--ess-feedback),transform var(--ess-feedback)!important
+ }
+ & :is(.btn-primary,.btn-header,.glass-primary,.btn-next):hover{background:var(--ess-orange-over)!important;box-shadow:inset 0 1px 0 #ffffff5e!important;transform:translateY(-1px)}
+ & :is(.btn-primary,.btn-header,.glass-primary,.btn-next):active{background:var(--ess-orange-down)!important;box-shadow:none!important;transform:scale(.98)}
+ & :is(.btn-ghost,.glass-secondary,.sky-secondary,.module-tabs .tab){
+  color:var(--ess-graphite)!important;background:var(--ess-tab-fill)!important;background-image:none!important;
+  border:1px solid #ffffffd9!important;border-radius:var(--ess-pill)!important;box-shadow:var(--ess-rim)!important;
+  -webkit-backdrop-filter:blur(var(--ess-button-blur)) saturate(140%)!important;backdrop-filter:blur(var(--ess-button-blur)) saturate(140%)!important;
+  transition:background-color var(--ess-feedback),transform var(--ess-feedback),border-color var(--ess-feedback)!important
+ }
+ & :is(.btn-ghost,.glass-secondary,.sky-secondary){font-family:var(--ess-ui)!important;font-weight:700!important;letter-spacing:-.018em!important}
+ & :is(.btn-ghost,.glass-secondary,.sky-secondary,.module-tabs .tab):is(:hover,:focus-visible){background:var(--ess-tab-over)!important;border-color:#ffffffeb!important;transform:translateY(-1px)}
+ & .module-tabs .tab[aria-selected=true]{background:var(--ess-tab-on)!important;border-color:#60c0e49e!important}
+
+ /* ---------------------------------------------------------------- header --- */
+ & .site-header{top:0!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:0 1px 0 #60C0E424,0 4px 28px #60c0e40b!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ /* The frosting is a layer behind the bar, not the bar itself: a backdrop-filter on .site-header would make it the backdrop root of the menu panels inside it, and they could not blur the page. */
+ & .site-header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgb(255 255 255/.84);-webkit-backdrop-filter:blur(var(--ess-blur)) saturate(155%);backdrop-filter:blur(var(--ess-blur)) saturate(155%)}
+ /* While a menu is open the page under the bar turns to grey frosted glass, the same blur as the glass cards, so the panel reads on its own; it never takes the pointer, so leaving the menu closes both */
+ @media (min-width:901px){
+  & .site-header::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;z-index:-2;pointer-events:none;background:rgb(34 56 74/.12);-webkit-backdrop-filter:blur(var(--ess-blur)) saturate(.9);backdrop-filter:blur(var(--ess-blur)) saturate(.9);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+  & .site-header:has(.main-nav .nav-group:is(:hover,:focus-within,.is-open):not(.is-dismissed))::after{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}
+ }
+ @media (prefers-reduced-motion:reduce){& .site-header::after{transition:none}}
+ & .site-header .header-inner{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ & .site-header{--bar:88px;--bar-small:64px;--logo:56px;--logo-small:40px;margin-bottom:0!important;box-shadow:0 1px 0 #60C0E41a!important;transition:margin-bottom var(--ess-page) var(--ess-ease),box-shadow var(--ess-page) var(--ess-ease)!important}
+ & .site-header .header-inner{height:var(--bar)!important;min-height:0!important;padding-block:0!important;transition:height var(--ess-page) var(--ess-ease)!important}
+ & .site-header .logo img{height:var(--logo)!important;width:auto!important;transition:height var(--ess-page) var(--ess-ease)!important}
+ & .site-header.is-small{margin-bottom:calc(var(--bar) - var(--bar-small))!important;box-shadow:0 1px 0 #60C0E424,0 4px 28px #60c0e414!important}
+ & .site-header.is-small .header-inner{height:var(--bar-small)!important}
+ & .site-header.is-small .logo img{height:var(--logo-small)!important}
+ & .main-nav .nav-link{font-family:var(--ess-heading)!important;font-weight:400!important;font-size:.935rem!important;color:var(--ess-graphite)!important;background:transparent!important;box-shadow:none!important}
+ & .main-nav .nav-link::before{content:'';pointer-events:none;position:absolute;inset:auto 13px 3px!important;height:2px;background:linear-gradient(to left,#60C0E4,#9CD8F0);border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform var(--ess-line) var(--ess-ease)}
+ & .main-nav .nav-link:is(:hover,:focus-visible,.is-active,[aria-current=page],[aria-expanded=true])::before{transform:scaleX(1)!important} /* !important: motion.css styles a bare nav>a line (-4px, full width) that would win for Home */
+ & .main-nav .nav-link::after{display:none!important}
+ & :is(.header-phone,.header-login){color:var(--ess-graphite)!important;font-family:var(--ess-heading)!important;font-weight:400!important}
+ & .header-phone{position:relative}
+ /* The call glyph sits inline so each link keeps its own display rules (the bar hides the phone on small screens) */
+ & .phone-icon{display:inline-block;flex:none;width:16px;height:16px;margin-right:7px;vertical-align:-3px;color:var(--ess-sky)}
+ & .footer-phone .phone-icon{width:18px;height:18px;vertical-align:-3px}
+ & .btn .phone-icon{color:currentColor}
+ & .btn-header{min-height:44px!important;padding-inline:19px!important;font-size:.925rem!important}
+ /* Menu panels: frosted glass that blurs the page hard enough that only colour comes through, so the text sits on a calm
+    surface. A head row names the group with its View all; every entry carries its glyph. */
+ & .nav-panel{min-width:340px!important;padding:18px 14px 14px!important;background:rgb(255 255 255/.8)!important;border:1px solid rgb(255 255 255/.9)!important;border-radius:20px!important;box-shadow:inset 0 1px 0 #fff,0 24px 60px rgb(37 57 74/.16),0 2px 8px rgb(37 57 74/.06)!important;-webkit-backdrop-filter:blur(28px) saturate(180%)!important;backdrop-filter:blur(28px) saturate(180%)!important}
+ & .nav-panel-head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 6px 10px!important;padding:0 0 12px!important;border-bottom:1px solid rgb(60 60 60/.09)!important}
+ & .nav-panel-title{font:700 1rem/1.2 var(--ess-heading);letter-spacing:-.02em;color:var(--ess-graphite)}
+ & .nav-panel-all{flex:none;display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border:1px solid var(--ess-border);border-radius:999px;background:#fff;font:400 .82rem/1 var(--ess-heading);color:var(--ess-graphite)!important;text-decoration:none;transition:border-color .2s,background-color .2s}
+ & .nav-panel-all:hover{border-color:var(--ess-sky);background:var(--ess-surface)}
+ & .nav-panel-all:focus-visible{outline:none;box-shadow:var(--ess-sky-ring)}
+ & .nav-sub{display:grid!important;grid-template-columns:32px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;padding:9px 10px!important;border-radius:12px!important;background:transparent!important}
+ & .nav-sub-icon{grid-row:1/span 2;display:grid;place-items:center;width:32px;height:32px}
+ & .nav-sub-icon svg{width:26px;height:26px}
+ & .nav-sub-icon svg{color:var(--ess-sky)}
+ & .nav-sub-icon svg :is(*,[stroke]){stroke:currentColor!important}
+ & .nav-sub:not(:has(.nav-sub-desc)) .nav-sub-icon{grid-row:1}
+ & .nav-sub:is(:hover,:focus-visible,[aria-current=page]){background:rgb(96 192 228/.12)!important}
+ & .nav-sub-label{color:var(--ess-graphite)!important;font:400 .98rem/1.3 var(--ess-heading)!important;letter-spacing:-.015em}
+ & .nav-sub-desc{color:#55636b!important;font-size:.8rem!important;line-height:1.4!important}
+ & .nav-sub-badge{padding:3px 7px!important;background:var(--ess-wash)!important;color:var(--ess-graphite)!important;font-size:11px!important;letter-spacing:.06em!important}
+
+ /* ---------------------------------------------- first screens of subpages --- */
+ & .subhero{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--sky-intro)!important;padding:clamp(20px,3vw,44px) 0!important;width:auto!important}
+ & .subhero::before,& .subhero::after{display:none!important}
+ & :is(.subhero,.contact-hero) h1{margin-top:4px!important}
+ & .subhero-media{border-radius:var(--ess-radius)!important}
+
+ /* ----------------------------------------------------------------- cards --- */
+ & :is(.feature-page-card,.resource-card,.story-full,.info-card,.pricing-card,.support-grid>article,.step-card,.industry-detail,.product-card,.quote-card,.channel-card,.agenda-card,.seed-card,.login-card,.faq-item,.wizard,.simple-form,.metrics-band>div,.news-list article,.login-option,.industry-card,.advantage,.affil-logo-card,.product-switch-card,.page-card,.chain-card,.glass-stat,.module-panel){
+  background:var(--ess-glass)!important;background-image:none!important;border:1px solid rgb(255 255 255/.88)!important;border-radius:var(--ess-radius)!important;
+  box-shadow:var(--ess-edge)!important;-webkit-backdrop-filter:blur(var(--ess-card-blur)) saturate(155%)!important;backdrop-filter:blur(var(--ess-card-blur)) saturate(155%)!important
+ }
+ & :is(.feature-page-card,.resource-card,.info-card,.pricing-card,.step-card,.product-card,.channel-card,.agenda-card,.login-option,.industry-card,.page-card,.product-switch-card):hover{border-color:#60c0e49e!important;box-shadow:var(--ess-edge),0 0 0 1px #60c0e44d!important;transform:translateY(-2px)}
+ & :is(.pricing-card.featured,.industry-card.is-core){background:var(--ess-sky-panel)!important}
+ /* Trade photos (CC0 / public domain, no credit needed): edge to edge across the top of each industry card */
+ & .industry-detail{--card-pad:28px;padding:var(--card-pad)!important}
+ & .industry-photo{grid-column:1/-1;display:block;width:calc(100% + 2 * var(--card-pad));max-width:none;height:auto;aspect-ratio:16/9;margin:calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 6px;object-fit:cover;border-radius:19px 19px 0 0}
+ /* motion.css underlines every nav>a; these navs hold cards and a contents list, not text links */
+ & :is(.product-switch-card,.legal-toc a)::before{content:none!important}
+ & :is(.pricing-card.featured,.industry-card.is-core) *{color:var(--ess-graphite)!important}
+ & :is(.pill,.chip,.mini-dot){color:var(--ess-graphite)}
+
+ /* ------------------------------------------------- dark bands made light --- */
+ & .callout-strip{background:var(--sky-closer)!important;color:var(--ess-graphite)!important;border:0!important;border-radius:var(--ess-radius)!important;box-shadow:none!important}
+ & .callout-strip::before,& .callout-strip::after{display:none!important}
+ & .callout-strip :is(h2,h3,p,.eyebrow,span:not(.btn *)){color:var(--ess-graphite)!important}
+
+ /* ---------------------------------------------------------------- footer --- */
+ & .site-footer{margin:0!important;width:auto!important;max-width:none!important;border:0!important;border-top:1px solid var(--ess-border)!important;border-radius:0!important;background:#fff!important;color:var(--ess-graphite)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ & .site-footer::before,& .site-footer::after{display:none!important}
+ & .site-footer :is(a,p,span,small,.footer-addr,.footer-phone){color:var(--ess-graphite)!important}
+ & .footer-title{color:var(--ess-graphite)!important;font:700 1rem/1.3 var(--ess-heading)!important;letter-spacing:-.01em!important;text-transform:none!important}
+ & .footer-bottom-inner{border-top:1px solid var(--ess-border)!important}
+ & .site-footer .store-badge{background:var(--ess-graphite)!important;border-color:var(--ess-graphite)!important}
+ & .site-footer .store-badge *{color:#fff!important}
+ & .site-footer :is(.store-badge,.footer-brand a)::before{content:none!important}
+ & .footer-brand b{color:var(--ess-graphite)!important}
+ & .footer-phone{font-weight:700!important;font-size:1.06rem!important}
+ & .aff-badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+ & .aff-badge{display:inline-flex;align-items:center;min-height:30px;padding:0 12px!important;border:1px solid var(--ess-border)!important;border-radius:8px!important;background:#fff!important;color:var(--ess-graphite)!important;font:700 .78rem/1 var(--ess-ui)!important;text-decoration:none}
+ & .back-to-top{background:var(--ess-orange-fill)!important}
+ & .back-to-top:hover{background:var(--ess-orange-over)!important}
+
+ /* site.css makes each section the column and resets a .wrap inside it; these sections run edge to edge, so their
+    .wrap takes the column back (its --bleed comes from site.css's .wrap rule). The footer follows the same column. */
+ & main>:is(.sky-block,.sky-trust,.sky-closer)>.wrap,& :is(.footer-grid,.footer-bottom){width:100%!important;max-width:calc(var(--shell) + 2 * var(--bleed,0px))!important;margin-inline:auto!important;padding-left:calc(var(--gutter) + var(--bleed,0px))!important;padding-right:calc(var(--gutter) + var(--bleed,0px))!important}
+ & .footer-bottom-inner{max-width:none!important;padding-inline:0!important}
+
+ /* ================================================================ subpages === */
+ /* Photo heroes keep the client's photographs, under a light Sky scrim instead of the navy one, so the copy keeps graphite. */
+ & main>:is(.product-hero,.subhero:has(.subhero-media img)){background:var(--ess-surface)!important}
+ & :is(.product-hero-photo,main>.subhero:has(.subhero-media img) .subhero-media)::after{background:linear-gradient(90deg,#fffffff7 0%,#ffffffeb 36%,#ffffffa8 58%,#ffffff2e 82%,#fff0 100%),linear-gradient(0deg,#ffffff8c 0%,#fff0 36%)!important}
+ & :is(.product-hero,main>.subhero:has(.subhero-media img)) :is(h1,.h1,p,.lede){color:var(--ess-graphite)!important}
+ & :is(.product-hero,main>.subhero:has(.subhero-media img)) :is(.eyebrow,.brand-line,.product-pill){width:auto!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--ess-graphite)!important}
+ & .product-pill{font:700 .78rem/1.4 var(--ess-heading)!important;letter-spacing:.09em!important;text-transform:uppercase}
+ & .btn-ghost-light{background:var(--ess-tab-fill)!important;border:1px solid #ffffffd9!important;box-shadow:var(--ess-rim)!important;color:var(--ess-graphite)!important;font-family:var(--ess-ui)!important;font-weight:700!important}
+ & .btn-ghost-light:is(:hover,:focus-visible){background:var(--ess-tab-over)!important}
+ & main>.subhero:has(.subhero-media img) :is(.subhero-media,.subhero-media img){border-radius:0!important} /* the photo runs to the screen edge */
+ & .login-option i{display:inline-flex!important;align-items:center}
+ & .login-option .arrow{display:inline-block!important}
+ & :is(.support-grid>article,.info-card,.page-card) h2{font-size:clamp(1.45rem,1.9vw,1.8rem)!important;line-height:1.18!important;letter-spacing:-.025em!important}
+ & .simple-form{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+ & .simple-form :is(.btn,.form-success){grid-column:1/-1;justify-self:start}
+
+ /* Fields: the system's .ess-input (design-system/css/ess-sky.css). The darker edge also clears 3:1 against white,
+    and 16px text keeps phones from zooming in on focus. */
+ & main :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=submit],[type=button],[type=range]),select,textarea){border:1px solid #82888A!important;border-radius:var(--ess-control-radius)!important;background-color:#fff!important;box-shadow:none!important;font:400 16px/1.4 var(--ess-ui)!important;color:var(--ess-graphite)!important}
+ & main :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=submit],[type=button],[type=range]),select){min-height:48px!important;padding:0 14px!important}
+ & main textarea{min-height:112px!important;padding:12px 14px!important;line-height:1.5!important;resize:vertical}
+ & main select{appearance:none;cursor:pointer;padding-right:39px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='m5 9 7 7 7-7' fill='none' stroke='%2322384A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center/16px no-repeat!important}
+ & main :is(input,textarea)::placeholder{color:#62747d!important;opacity:1}
+ & main :is(input,select,textarea):hover:not(:disabled,:focus){border-color:var(--ess-sky)!important}
+ & main :is(input,select,textarea):focus{outline:0!important;border-color:#35addd!important;box-shadow:var(--ess-sky-ring)!important}
+ & main :is(.field-label,form label){font:700 .875rem/1.4 var(--ess-ui)!important;letter-spacing:0!important;color:var(--ess-graphite)!important}
+
+ /* site.css's navy call-out panels become the Sky panel. */
+ & :is(.cta-band,.chain-panel,.pricing-cta){background:var(--ess-sky-panel)!important;border:1px solid #ffffffd9!important;box-shadow:var(--ess-edge)!important;color:var(--ess-graphite)!important}
+ & :is(.cta-band,.chain-panel,.pricing-cta,.outcome-band,.story-panel) :is(h2,h3,h4,p,.lede,.eyebrow,li,b,strong,small,span:not(.btn *):not(.arrow)){color:var(--ess-graphite)!important}
+
+ /* ============================================================ home page === */
+ & .sky-closer{max-width:none!important;width:auto!important;margin:0!important;border-radius:0!important}
+ & .story{background:var(--ess-sky-panel)!important;border:1px solid #ffffffd9!important;box-shadow:var(--ess-edge)!important;color:var(--ess-graphite)!important}
+ & .story :is(.eyebrow,.stat-n,.stat-k,.story-lede,p,a){color:var(--ess-graphite)!important}
+ & .story .stat-n{font-family:var(--ess-heading)!important;font-weight:400!important;letter-spacing:-.04em}
+ & .story :is(.stats,.stats>div){border-color:#22384a1f!important}
+ & .pull-quote{background:var(--ess-sky-panel)!important;border:1px solid #ffffffd9;box-shadow:var(--ess-edge);color:var(--ess-graphite)!important}
+ & .pull-quote :is(blockquote,figcaption){color:var(--ess-graphite)!important}
+ & .pull-quote figcaption{color:var(--sky-text)!important}
+ /* Old navy text left in subpage parts: the DS's graphite; the dispatched pill and the timeline rail in sky. */
+ & :is(.product-switch-label,.faq-q,.channel-label,.channel-value,.timeline-n,.timeline-title,.seed-title,.wizard-alt,.mock-title,.op-val,.login-option b,.op-card b){color:var(--ess-graphite)!important}
+ & .op-status.is-disp{background:var(--ess-wash)!important;color:var(--ess-graphite)!important}
+ & .rail-dot{border-color:var(--ess-sky)!important}
+ & :is(.industry-name,.product-head h3,.quote-card blockquote,.advantage h3){color:var(--ess-graphite)!important}
+ & .sky-intro{background:var(--sky-intro)}
+ & .sky-hero{overflow-x:clip}
+ & .sky-hero-inner{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,52fr);grid-template-rows:auto 1fr;column-gap:3%;row-gap:16px;align-items:start;padding-block:clamp(20px,min(3vw,3.5vh),48px) clamp(36px,3.6vw,60px)}
+ /* the copy sits centred against the film and its dock, which run a little taller */
+ & .sky-hero-copy{grid-column:1;grid-row:1/span 2;align-self:center;min-width:0;container-type:inline-size}
+ & .sky-hero-copy>*{animation:sky-arrive .43s var(--ess-ease) backwards}
+ & .sky-lede{animation-delay:60ms!important}
+ & .sky-proof{animation-delay:240ms!important}
+ & .sky-actions{animation-delay:180ms!important}
+ /* "Your whole operation." fills one line of the copy column (it runs 9.81em), as big as the column allows; capped by the window height for the laptop fold */
+ & .sky-title{margin:0!important;max-width:none!important;text-wrap:initial;font-size:max(1.75rem,min(100cqi / 10.1,8vh,3.75rem))!important;line-height:1.05!important}
+ & .sky-title span{color:var(--ess-orange-over)}
+ & .sky-lede{font:400 1.0625rem/1.6 var(--ess-heading)!important;letter-spacing:-.01em;max-width:540px;margin:20px 0 0!important;color:var(--ess-graphite)!important;text-wrap:pretty}
+ & .sky-lede-more{margin-top:12px!important;font-size:.9375rem!important;line-height:1.6!important;color:var(--sky-text)!important}
+ & .sky-lede b{color:var(--ess-graphite);font-weight:700;white-space:nowrap}
+ /* Three proof points as one even row: the figure on top, what it counts underneath. */
+ & .sky-proof{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:26px;padding-top:18px;border-top:1px solid var(--ess-border);font-size:.88rem;line-height:1.4;color:var(--sky-text)}
+ & .sky-proof .pip{display:none}
+ & .sky-proof>span{padding:0 24px;border-left:1px solid var(--ess-border);white-space:nowrap}
+ & .sky-proof>span:first-child{padding-left:0;border-left:0}
+ & .sky-proof b{display:block;margin-bottom:2px;font:400 1.35rem/1.2 var(--ess-heading);letter-spacing:-.03em;color:var(--ess-graphite)}
+ & .sky-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:15px;margin-top:26px}
+ & .sky-actions .btn{min-height:52px;padding-inline:24px;font-size:1.0625rem!important}
+ & .sky-secondary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;text-decoration:none}
+ & .sky-secondary i{display:grid;place-items:center;width:25px;height:25px;border:1.6px solid currentColor;border-radius:50%;transition:transform .2s,background .2s}
+ & .sky-secondary:hover i{transform:scale(1.1);background:var(--ess-wash)}
+ & .sky-secondary i svg{width:10px;height:10px;margin-left:2px}
+ & .industry-strip{background:transparent!important;border:0!important}
+ & .trades{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:108px}
+ & .trades a{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;color:var(--ess-graphite);font:400 1rem/1.3 var(--ess-heading);letter-spacing:-.02em;text-decoration:none}
+ & .trades a{text-decoration:underline 2px transparent;text-underline-offset:7px;transition:text-decoration-color var(--ess-line) var(--ess-ease)}
+ & .trades a:is(:hover,:focus-visible){text-decoration-color:var(--ess-sky)}
+ & .trades svg{flex:none;width:24px;height:24px}
+ /* Industry links and feature cards: the NL glyph in one sky stroke, like the DS industry strip */
+ & :is(.trades,.fg-front) svg{color:var(--ess-sky)}
+ & :is(.trades,.fg-front) svg :is(*,[stroke]){stroke:currentColor}
+ & .trades .trades-all{padding-left:3%;border-left:1px solid var(--ess-border);min-height:28px}
+
+ /* site.css spaces sections with padding-top alone, through long :not() chains; the #_ in :is() outranks those.
+    Each band here carries its own space above and below, because neighbouring bands change background. */
+ & main>:is(.sky-block,#_){margin:0!important;max-width:none!important;padding:var(--sky-gap) 0!important}
+ & main>:is(.sky-trust,#_){border:0!important;padding:clamp(44px,5vw,72px) 0 clamp(32px,3.5vw,52px)!important}
+ & main>.sky-trust+:is(.sky-block,#_){padding-top:clamp(32px,3.5vw,52px)!important}
+ & main>:is(.sky-closer,#_){padding:0!important}
+ & .sky-trust .trust-label{margin:0 0 22px!important;font:700 .78rem/1.4 var(--ess-heading)!important;letter-spacing:.12em!important;text-transform:uppercase;text-align:center;color:var(--sky-text)!important}
+ & .sky-trust .mq-wrap{border:0!important;padding-block:6px}
+ & .sky-trust .mq{justify-content:center;gap:10px clamp(28px,3.6vw,56px)!important}
+ & .sky-trust .mq span{font:400 clamp(1.05rem,1.4vw,1.25rem)/1.3 var(--ess-heading)!important;letter-spacing:-.02em!important;color:#22384ab8!important}
+
+ & .sky-tint,& .sky-why{background:var(--ess-surface)}
+ /* Voices and Affiliations are both white, so they share one gap instead of doubling it */
+ & main>#voices+#affiliations{padding-top:0!important}
+ /* on the white band the logo cards hold their own: white, a sky edge and a soft drop */
+ & #affiliations .affil-logo-card{background:#fff!important;border-color:#60c0e438!important;box-shadow:0 1px 2px #2544570f,0 18px 40px -18px #25445740!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ & #affiliations a.affil-logo-card:is(:hover,:focus-visible){border-color:var(--ess-cta)!important}
+ /* Eyebrow on its own row; the text never rises above the title: a short one sits on the title's last line, a long one starts on its first. */
+ & .sky-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,6vw,96px);margin-bottom:clamp(36px,4vw,56px)}
+ & .sky-head:last-child{margin-bottom:0}
+ & .sky-head>div{display:contents}
+ & .sky-head .eyebrow{grid-column:1;grid-row:1;justify-self:start}
+ & .sky-head h2{grid-column:1;grid-row:2;align-self:start;text-wrap:balance}
+ & .sky-head :is(h2,.eyebrow){margin-bottom:0}
+ & .sky-head h2{margin-top:0}
+ & .sky-head>p{grid-column:2;grid-row:2;align-self:end;max-width:60ch;margin:0;padding:0;font-size:1rem;line-height:1.65;text-wrap:pretty}
+
+ /* The tour host has no box: the film fills column 2, its feature row the row below. The waits hold that room until it loads. */
+ & .sky-tour{display:contents}
+ & .sky-tour-wait{grid-column:2;grid-row:1;align-self:start;min-height:clamp(380px,36vw,560px);background:radial-gradient(closest-side,#fffffff2 0%,#ffffffb8 52%,#ffffff47 80%,#fff0 100%)}
+ & .sky-tour-wait.is-row{grid-column:2;grid-row:2;min-height:112px;background:none}
+ & .sky-tour-fail{grid-column:2;grid-row:1}
+ & .sky-tour-fail{margin:0;padding:40px;border-radius:var(--ess-radius);background:var(--ess-surface);text-align:center}
+
+ & .sky-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+ & .sky-products .product-card{--pp:clamp(26px,2.6vw,36px);display:flex!important;flex-direction:column;padding:var(--pp)!important;overflow:clip}
+ & .sky-products .product-card p{margin:14px 0 24px!important}
+ & .sky-products .store-links-compact-badges{margin:0 0 24px!important}
+ & .sky-products .product-card .arrow-link{margin-top:auto!important;align-self:flex-start}
+ & .sky-products .product-card p{margin:12px 0 20px!important}
+ & .sky-products .tick-list{margin:0 0 28px!important}
+ & .product-icon{width:48px!important;height:48px!important;margin-bottom:22px!important;border-radius:14px!important;background:#fff!important;border:1px solid var(--ess-border);box-shadow:var(--ess-edge)!important}
+ & .product-icon svg{width:26px;height:26px}
+
+ /* Numbers: four equal cells in one panel, so the row is even edge to edge. */
+ & .outcome-band{padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+ & .outcome-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;border-radius:var(--ess-radius);background:var(--ess-sky-panel);border:1px solid #ffffffd9;box-shadow:var(--ess-edge)}
+ & .outcome{padding:clamp(24px,2.6vw,36px)!important;background:none!important;border:0!important;border-left:1px solid #22384a1a!important;border-radius:0!important;box-shadow:none!important}
+ & .outcome:first-child{border-left:0!important}
+ & :is(.outcome-n,.story-figure-n){-webkit-text-fill-color:currentColor!important;background:none!important}
+ & .outcome-n{display:block;color:var(--ess-graphite)!important;font:400 clamp(2.25rem,3vw,2.75rem)/1 var(--ess-heading)!important;letter-spacing:-.045em!important}
+ & .outcome-k{display:block;margin-top:14px!important;color:var(--sky-text)!important;font-size:.95rem!important;line-height:1.45!important}
+
+ /* Industries */
+ & .trade-card{background:var(--ess-glass)!important;border:1px solid rgb(255 255 255/.88)!important;box-shadow:var(--ess-edge)!important;-webkit-backdrop-filter:blur(var(--ess-blur));backdrop-filter:blur(var(--ess-blur));color:var(--ess-graphite)!important}
+ & .trade-card.is-primary{background:var(--ess-sky-panel)!important}
+ & .trade-card:hover{border-color:#60c0e4!important}
+ & .trade-card :is(h3,p,.trade-go,.trade-go i){color:var(--ess-graphite)!important}
+ & .trade-card h3{font-family:var(--ess-heading)!important;font-weight:700!important;letter-spacing:-.02em}
+ & .trade-card .trade-tag{color:var(--sky-text)!important}
+ & .trade-badge{background:#fff!important;border:1px solid var(--ess-border)!important;color:var(--ess-graphite)!important}
+
+ /* Featured story */
+ & .story-panel{background:var(--ess-sky-panel)!important;border:1px solid #ffffffd9!important;box-shadow:var(--ess-edge)!important;color:var(--ess-graphite)!important}
+ & .story-panel :is(.eyebrow,h2,p,b,.story-attrib,.story-figure-n){color:var(--ess-graphite)!important}
+ & .story-figure-n{font-family:var(--ess-heading)!important;font-weight:400!important;letter-spacing:-.05em!important}
+
+ /* Personas and testimonials */
+ & .persona-name{color:var(--ess-graphite)!important}
+ & :is(.voice-lead,.voice-mini) :is(blockquote,b){color:var(--ess-graphite)!important}
+ & .voice-lead blockquote{font-family:var(--ess-heading)!important;font-weight:400!important;letter-spacing:-.02em}
+ & .voice-mark{color:var(--ess-sky)!important}
+ & .voice-avatar{background:var(--ess-graphite)!important;color:#fff!important}
+
+ /* Home page photos. Each sits in a frame that crops it, and inside a card the frame runs out to the card's
+    edges (--pp is the card's padding). clip, not hidden: hidden would make the frame a scroller and stall the
+    photo's scroll animation. The stacked, pinned and split layouts in css/home-motion.css move them around. */
+ & .home-photo{position:relative;overflow:clip;background:#dcebf3}
+ & .home-photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block}
+ /* a photo edge that meets the page or the words melts in along an eased curve (smoothstep), which has no
+    visible start or end; --fe is how far the melt reaches. --melt-y melts both the top and the foot. */
+ & :is(.about-photo,.story-photo){--fe:min(12%,96px);
+  --melt-y:linear-gradient(transparent 0,rgb(0 0 0/.04) calc(var(--fe) * .125),rgb(0 0 0/.16) calc(var(--fe) * .25),rgb(0 0 0/.32) calc(var(--fe) * .375),rgb(0 0 0/.5) calc(var(--fe) * .5),rgb(0 0 0/.68) calc(var(--fe) * .625),rgb(0 0 0/.84) calc(var(--fe) * .75),rgb(0 0 0/.96) calc(var(--fe) * .875),#000 var(--fe),
+   #000 calc(100% - var(--fe)),rgb(0 0 0/.96) calc(100% - var(--fe) * .875),rgb(0 0 0/.84) calc(100% - var(--fe) * .75),rgb(0 0 0/.68) calc(100% - var(--fe) * .625),rgb(0 0 0/.5) calc(100% - var(--fe) * .5),rgb(0 0 0/.32) calc(100% - var(--fe) * .375),rgb(0 0 0/.16) calc(100% - var(--fe) * .25),rgb(0 0 0/.04) calc(100% - var(--fe) * .125),transparent)}
+ /* about: the photo runs the full width of the page, its top melting into the page and its foot into the tint of
+    the products below, and the statement sits on it in a frosted panel on the content's left edge */
+ & main>#about.sky-block{padding-block:0!important;background:linear-gradient(#fff 35%,var(--ess-surface))}
+ /* the band's melted foot is already air, so the products follow it closely */
+ & main>#about+#products.sky-block{padding-top:clamp(24px,3vw,40px)!important}
+ & .about-stage{display:grid;min-height:clamp(500px,46vw,720px);isolation:isolate}
+ & .about-stage>*{grid-area:1/1}
+ & .about-photo{background:none;-webkit-mask-image:var(--melt-y);mask-image:var(--melt-y)}
+ & .about-photo img{object-position:70% 16%}
+ & .about-stage>.wrap{align-self:center;width:100%;position:relative;z-index:1}
+ & .about-stage .sky-head{display:block;width:min(540px,100%);margin:0;padding:clamp(24px,2.6vw,36px);background:rgb(255 255 255/.8);border:1px solid rgb(255 255 255/.9);border-radius:calc(var(--ess-radius) - 6px);box-shadow:0 24px 48px -26px rgb(34 56 74/.4),0 2px 6px rgb(34 56 74/.06);-webkit-backdrop-filter:blur(var(--ess-blur)) saturate(155%);backdrop-filter:blur(var(--ess-blur)) saturate(155%)}
+ & .about-stage .sky-head h2{font-size:clamp(28px,2.6vw,40px);margin:14px 0 16px}
+ & .about-stage .sky-head>p{max-width:none}
+ /* products: the photo across the top, the icon tile sitting on its lower edge */
+ & .product-photo{flex:none;margin:calc(var(--pp) * -1) calc(var(--pp) * -1) -40px;aspect-ratio:16/10} /* the card's 16px gap plus half the 48px tile */
+ & .product-photo+.product-icon{position:relative;z-index:1}
+ /* the words start under the photo on every card of a row and the link keeps to the foot */
+ & .trade-card{--pp:26px;overflow:clip;justify-content:flex-start}
+ & .trade-go{margin-top:auto}
+ & .trade-photo{flex:none;margin:calc(var(--pp) * -1) calc(var(--pp) * -1) 0;aspect-ratio:16/9}
+ & .trade-photo img{transition:scale .5s cubic-bezier(.2,.7,.2,1)}
+ & .trade-card:hover .trade-photo img{scale:1.05}
+ /* story: the photo down the left, the words beside it and the figure under them */
+ & .story-panel{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;grid-template-areas:"photo copy" "photo fig";column-gap:clamp(32px,4.4vw,72px)!important;row-gap:28px!important;align-items:start!important;overflow:clip}
+ & .story-photo{grid-area:photo;align-self:stretch;min-height:100%;margin:calc(var(--surface-pad) * -1) 0 calc(var(--surface-pad) * -1) calc(var(--surface-pad) * -1)}
+ & .story-copy{grid-area:copy}
+ & .story-panel-figure{grid-area:fig;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"n cap" "n go";column-gap:28px;row-gap:14px;align-items:center;justify-items:start;text-align:left!important;padding-top:28px;border-top:1px solid #22384a1a}
+ & .story-figure-n{grid-area:n}
+ & .story-panel-figure p{grid-area:cap;margin:0!important}
+ & .story-panel-figure .btn{grid-area:go}
+ & .persona{--pp:26px;overflow:clip}
+ & .persona-photo{flex:none;margin:calc(var(--pp) * -1) calc(var(--pp) * -1) 20px;aspect-ratio:16/10}
+ /* where a product or story photo meets the words its edge melts in the same eased way (industry and people
+    cards keep a clean cut): --fade-dir points from the words into the photo, --fade-end is how far the melt reaches */
+ & :is(.product-photo,.story-photo){--fade-dir:to top;--fade-end:40%;
+  --melt:linear-gradient(var(--fade-dir),transparent 0,rgb(0 0 0/.04) calc(var(--fade-end) * .125),rgb(0 0 0/.16) calc(var(--fade-end) * .25),rgb(0 0 0/.32) calc(var(--fade-end) * .375),rgb(0 0 0/.5) calc(var(--fade-end) * .5),rgb(0 0 0/.68) calc(var(--fade-end) * .625),rgb(0 0 0/.84) calc(var(--fade-end) * .75),rgb(0 0 0/.96) calc(var(--fade-end) * .875),#000 var(--fade-end));
+  -webkit-mask-image:var(--melt);mask-image:var(--melt)}
+ & .story-photo{--fade-dir:to left;--fade-end:40%}
+ @media (min-width:561px) and (max-width:940px){& .product-photo{aspect-ratio:21/9}}
+ @media (max-width:900px){
+  & .story-panel{grid-template-columns:minmax(0,1fr)!important}
+  /* the photo sits between the words and the figure, so the figure counts up with the photo still in view */
+  & .story-panel{grid-template-areas:"copy" "photo" "fig"}
+  & .story-photo{aspect-ratio:16/9;min-height:0;margin:0 calc(var(--surface-pad) * -1);-webkit-mask-image:var(--melt-y);mask-image:var(--melt-y)}
+  & .story-panel-figure{padding-top:0;border-top:0}
+ }
+ /* a phone has no room beside the panel: the photo leads, edge to edge, and the panel rides up over its foot */
+ @media (max-width:700px){
+  & main>#about.sky-block{padding-bottom:16px!important}
+  & .about-stage{display:block;min-height:0}
+  & .about-photo{aspect-ratio:4/3;--fe:14%}
+  & .about-stage .sky-head{width:auto;margin-top:-88px}
+ }
+ /* a phone has no room beside the figure: it, its line and the button stack */
+ @media (max-width:560px){& .story-panel-figure{grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "cap" "go";row-gap:12px}}
+
+ /* Numbered steps: one panel of cells three across, the hairlines its own background showing through.
+    A split section holding them puts its head above, the heading left and its copy right, so no column
+    stands half empty beside a long list. */
+ & .split-section:has(>.flow-list){grid-template-columns:minmax(0,1fr)!important;gap:clamp(32px,3.6vw,48px)!important}
+ & .split-section:has(>.flow-list)>div:first-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,6vw,96px);max-width:none!important;margin:0!important;text-align:left}
+ & .split-section:has(>.flow-list)>div:first-child>*{grid-column:2;margin-block:0 14px!important;max-width:60ch}
+ & .split-section:has(>.flow-list)>div:first-child>:last-child{margin-bottom:0!important}
+ & .split-section:has(>.flow-list)>div:first-child>.eyebrow{grid-column:1/-1;grid-row:1;justify-self:start;margin-bottom:14px!important} /* both columns, so the copy starts level with the heading */
+ & .split-section:has(>.flow-list)>div:first-child>.h2{grid-column:1;grid-row:2/span 4;align-self:start;margin:0!important}
+ & .split-section:has(>.flow-list)>div:first-child>.lede{font-size:1.0625rem!important}
+ & .split-section:has(>.flow-list)>div:first-child>.btn-row{margin-top:8px!important}
+ & .flow-list{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ & .flow-list>div{grid-column:span 2;display:flex!important;flex-direction:column;gap:12px;padding:24px 26px 26px!important}
+ & .flow-list>div:nth-last-child(2):nth-child(3n+1),& .flow-list>div:last-child:nth-child(3n+2){grid-column:span 3} /* five: three, then two halves */
+ & .flow-list>div:last-child:nth-child(3n+1){grid-column:span 6}
+ & .flow-list:has(>div:nth-child(4):last-child)>div{grid-column:span 3}
+ & .flow-list>div>b{font:700 .95rem/1 var(--ess-heading)!important;letter-spacing:.04em}
+ & .flow-list>div>span{font-size:.95rem!important;line-height:1.6!important}
+
+ /* The nine modules (mobile-office-manager.html): a row of text tabs between two step buttons, then the copy
+    beside the real screen, Mobile Office Manager's with Mobile Service's phone over its corner. No card. */
+ & .module-section .section-head{text-align:left!important;margin-inline:0!important;max-width:880px!important}
+ & .module-nav{display:flex;align-items:center;gap:clamp(12px,2vw,28px);margin:clamp(8px,1.4vw,20px) 0 clamp(36px,4.4vw,64px)}
+ & .module-step{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:1px solid var(--ess-border);border-radius:50%;background:#fff;color:var(--ess-graphite);cursor:pointer;transition:background-color .2s,border-color .2s}
+ & .module-step:hover{border-color:var(--ess-sky);background:var(--ess-surface)}
+ & .module-step:focus-visible{outline:none;box-shadow:var(--ess-sky-ring)}
+ & .module-step::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:var(--ess-i-arrow) center/contain no-repeat;mask:var(--ess-i-arrow) center/contain no-repeat}
+ & .module-step[data-module-step="-1"]::before{transform:scaleX(-1)}
+ & .module-tabs{position:relative;flex:1;min-width:0;display:flex!important;flex-wrap:nowrap!important;justify-content:space-between;gap:clamp(14px,2vw,32px)!important;margin:0!important;padding:0!important;overflow-x:auto!important;scrollbar-width:none;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ & .module-tabs::-webkit-scrollbar{display:none}
+ & .module-tabs .tab{position:relative;flex:none;min-height:0!important;margin:0!important;padding:12px 0 14px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font:400 clamp(.9375rem,.55vw + .5rem,1rem)/1.3 var(--ess-heading)!important;letter-spacing:-.015em!important;color:#5d6b73!important;white-space:nowrap;cursor:pointer;transition:color .2s}
+ & .module-tabs .tab::after{content:""!important;position:absolute;inset:auto 0 0!important;height:3px!important;border-radius:3px;background:linear-gradient(to left,#60C0E4,#9CD8F0)!important;transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ess-ease)}
+ & .module-tabs .tab:hover,& .module-tabs .tab[aria-selected=true]{color:var(--ess-graphite)!important}
+ & .module-section .module-tabs .tab:is(*,[aria-selected=true],:hover){background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ & .module-tabs .tab[aria-selected=true]::after{transform:none}
+ & .module-tabs .tab:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #35addd!important;border-radius:6px!important}
+ & .module-section .module-panel{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;gap:clamp(40px,5.4vw,88px)!important;align-items:center!important;max-height:none!important;padding:0!important;overflow:visible!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ & .module-section .module-panel:focus-visible{outline:none}
+ & .module-copy{display:grid;gap:18px!important}
+ & .module-copy .eyebrow-sm{display:none} /* the tab above already names it */
+ & .module-copy h3{margin:0!important;font:700 clamp(1.5rem,2vw,1.9rem)/1.16 var(--ess-heading)!important;letter-spacing:-.035em!important;text-wrap:balance}
+ & .module-copy p{margin:0!important;font-size:1.0625rem!important;line-height:1.65!important}
+ & .module-copy ul{display:grid;gap:10px;margin:6px 0 0!important;padding:0!important;list-style:none}
+ & .module-copy li{position:relative;margin:0!important;padding-left:32px;font-size:1rem!important;line-height:1.5!important;color:var(--sky-text)}
+ & .module-copy li::before{content:"";position:absolute;left:0;top:.1em;width:22px;height:22px;border-radius:50%;background:var(--ess-wash) var(--ess-i-check) center/13px no-repeat}
+ & .module-stage{position:relative;margin:0;padding:0 0 7%}
+ & .module-stage .mock-window{max-height:none!important;margin:0!important;padding:0!important;overflow:hidden;border:1px solid var(--ess-border)!important;border-radius:14px!important;background:#fff!important;box-shadow:0 28px 64px rgb(37 57 74/.14),0 2px 6px rgb(37 57 74/.06)!important}
+ & .module-stage .mock-bar-top{display:flex;align-items:center;gap:7px;margin:0!important;padding:11px 16px!important;border-bottom:1px solid var(--ess-border)!important;background:#f6f9fb!important}
+ & .module-stage .mock-bar-top .dot{width:9px;height:9px;background:#d5dee4!important}
+ & .module-stage .mock-title{margin-left:8px;font:700 .8rem/1 var(--ess-heading)!important;color:var(--sky-text)!important}
+ & .module-shot{display:block;width:100%;height:auto;aspect-ratio:1400/855}
+ & .module-stage .mock-body{box-sizing:border-box;aspect-ratio:1400/855;overflow:hidden}
+ & .module-stage [hidden]{display:none!important}
+ & .module-phone{position:absolute;right:-3%;bottom:0;width:21%;padding:5px;border-radius:26px;background:#1f272e;box-shadow:0 24px 50px rgb(20 32 44/.3)}
+ & .module-phone[hidden]{display:none}
+ & .module-phone img{display:block;width:100%;height:auto;border-radius:21px}
+ /* Mobile Service alone: its phone stands on a sky panel the size of the window */
+ & .module-stage.is-phone .mock-window{visibility:hidden}
+ & .module-stage.is-phone::before{content:"";position:absolute;inset:0 0 7%;border-radius:14px;background:var(--ess-sky-panel)}
+ & .module-stage.is-phone .module-phone{top:5%;right:auto;bottom:auto;left:50%;width:auto;height:96%;aspect-ratio:540/1174;box-sizing:border-box;transform:translateX(-50%)}
+ & .module-stage.is-phone .module-phone img{width:100%;height:100%;object-fit:cover}
+
+ /* Features by area (all-features.html): a sticky rail of areas and features on the left; on the right each area
+    is an illustration beside its title, then every feature in it as a row: icon, name, the full description and
+    the Mobile Office Manager screens behind it. */
+ & .fg-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(32px,3.5vw,48px);align-items:start}
+ & .fg-rail{position:sticky;top:96px;display:flex;flex-direction:column;max-height:calc(100vh - 120px);box-sizing:border-box;padding:18px 10px 14px;border:1px solid rgb(255 255 255/.9);border-radius:20px;background:rgb(255 255 255/.78);box-shadow:var(--ess-soft-shadow);backdrop-filter:blur(13px)}
+ & .fg-rail-title{margin:0 10px 8px;font:700 .72rem/1 var(--ess-heading);letter-spacing:.12em;text-transform:uppercase;color:var(--sky-text)}
+ & .fg-rail nav{display:grid;gap:2px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ & .fg-rail-group{display:grid}
+ & .fg-rail a{display:block;text-decoration:none;transition:color .2s,background-color .2s,border-color .2s}
+ & .fg-rail a:focus-visible{outline:none;box-shadow:var(--ess-sky-ring)}
+ /* An area is the title of its group: bolder, and a sky wash while you are in it */
+ & .fg-rail-area{padding:8px 10px;border-radius:10px;font:600 .875rem/1.3 var(--ess-heading);letter-spacing:-.01em;color:#55636b}
+ & .fg-rail-area:is(:hover,[aria-current]){color:var(--ess-graphite)}
+ & .fg-rail-area[aria-current]{background:rgb(96 192 228/.12)}
+ /* Its features hang off a hairline, smaller and lighter; the one in view takes an orange tick. The area in view
+    opens and the others fold, by height; without the script every area stays open. */
+ & .fg-rail-subs{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s var(--ess-ease,ease)}
+ & .fg-rail-subs>div{min-height:0;overflow:hidden;margin-left:18px;border-left:1px solid var(--ess-border)}
+ & .fg-rail nav:has(.is-on) .fg-rail-group:not(.is-on) .fg-rail-subs{grid-template-rows:0fr}
+ & .fg-rail nav:has(.is-on) .fg-rail-group:not(.is-on) .fg-rail-subs>div{visibility:hidden;transition:visibility 0s .32s}
+ & .fg-rail-subs a{margin-left:-1px;padding:5px 10px 5px 13px;border-left:2px solid transparent;font:400 .8125rem/1.35 var(--ess-heading);color:#66737b}
+ & .fg-rail-subs a:first-child{margin-top:2px}
+ & .fg-rail-subs a:last-child{margin-bottom:8px}
+ & .fg-rail-subs a:hover{color:var(--ess-graphite)}
+ & .fg-rail-subs a[aria-current]{border-left-color:var(--ess-orange-fill);color:var(--ess-graphite)}
+ & .fg-areas{display:grid;gap:clamp(64px,7vw,112px);min-width:0}
+ /* An area reads across: illustration, title and line on one side, its screens on the other, the sides alternating */
+ & .fg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,3.5vw,48px);align-items:center;scroll-margin-top:110px}
+ & .fg:nth-child(even){grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+ & .fg:nth-child(even) .fg-intro{order:2}
+ & .fg-art{display:block;width:min(100%,320px);height:auto;margin:0 0 clamp(14px,1.6vw,22px)}
+ & .fg-title{margin:0 0 12px!important;font-size:clamp(1.6rem,2.1vw,2.1rem)!important}
+ & .fg-intro p{max-width:40ch;margin:0;font-size:1rem;line-height:1.65}
+ /* The screens: DS glass cards (.ess-card) straight on the page, no panel behind. A card shows its
+    icon and name; on hover or keyboard focus what the screen does rises over it, as tall as the words need. */
+ & .fg-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+ & .fg-card{position:relative;display:flex;flex-direction:column;min-height:124px;box-sizing:border-box;padding:20px 20px 18px;scroll-margin-top:110px;transition:transform .22s var(--ess-ease,ease)}
+ & .fg-front{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:18px}
+ & .fg-front svg{width:26px;height:26px}
+ & .fg-name{margin:0!important;font:700 1.05rem/1.35 Inter,var(--ess-heading)!important;letter-spacing:-.02em;color:var(--ess-graphite)}
+ & .fg-say{position:absolute;z-index:1;inset:-1px -1px auto;min-height:calc(100% + 2px);box-sizing:border-box;margin:0;padding:18px 20px;border:1px solid #fff;border-radius:inherit;background:rgb(255 255 255/.96);box-shadow:inset 0 -1px 1px #60c0e450,0 18px 40px #2544572e;font:400 .9rem/1.55 var(--ess-heading);letter-spacing:-.01em;color:var(--ess-graphite);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .2s,transform .2s}
+ & .fg-card:focus-visible{outline:none;box-shadow:var(--ess-sky-ring)}
+ & .fg-card:is(:hover,:focus-visible){z-index:2}
+ & .fg-card:focus-visible .fg-say{opacity:1;transform:none}
+ @media(hover:hover){
+  & .fg-card:hover{transform:translateY(-2px)}
+  & .fg-card:hover .fg-say{opacity:1;transform:none}
+ }
+ /* No hover on a touch screen: the line sits under the name */
+ @media(hover:none){
+  & .fg-card{min-height:0}
+  & .fg-front{justify-content:flex-start;gap:14px}
+  & .fg-say{position:static;min-height:0;margin-top:8px;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;font-size:.88rem;color:var(--sky-text)}
+ }
+
+
+ & .sky-closer{background:var(--sky-closer)}
+ & .sky-closer .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;padding-block:70px}
+ & .sky-closer h2{margin:0;font-size:clamp(2.25rem,3.2vw,3.5rem)!important}
+ & .sky-closer p{margin:14px 0 0;font-size:1.06rem}
+ & .sky-closer .btn-row{display:flex;flex-wrap:wrap;gap:12px;flex:none}
+}
+
+@keyframes sky-arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ html[data-theme=c][data-palette=sky] body.ess-glass-site :is(.site-header,.nav-panel){background:#fff!important}
+}
+
+@media(max-width:1200px){
+ html[data-theme=c][data-palette=sky] body.ess-glass-site{
+  /* One column: the copy, then the film, then its key features. */
+  & .sky-hero-inner{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:28px;text-align:center;padding-block:36px 44px}
+  & .sky-hero-copy{grid-row:1}
+  & .sky-hero-copy .eyebrow{justify-content:center}
+  & .sky-lede{margin-inline:auto!important}
+  & :is(.sky-proof,.sky-actions){justify-content:center}
+  & .sky-tour-wait{grid-column:1;grid-row:2;justify-self:center;width:100%;max-width:880px;min-height:440px}
+  & .sky-tour-wait.is-row{grid-column:1;grid-row:3}
+  & .sky-tour-fail{grid-column:1;grid-row:2}
+ }
+}
+@media(min-width:901px){
+ /* Desktop menu: one band across the header. The group lets go of its box (the sticky header is the containing block),
+    so every panel opens at the same width under the bar, its name and View all on the left and the entries in columns.
+    Easy to reach: the bridge spans the band from the trigger's foot to the panel, and leaving keeps the panel shown and
+    hoverable for 300ms, so a slip off the edge is forgiven. Moving onto another trigger closes the old band at once. */
+ html[data-theme=c][data-palette=sky] body.ess-glass-site{
+  & .main-nav .nav-group{position:static}
+  & .nav-panel{left:50%!important;top:calc(100% + 8px)!important;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;width:min(1192px,calc(100vw - 48px))!important;max-width:none!important;min-width:0!important;padding:26px 28px!important;border-radius:22px!important;background:rgb(255 255 255/.94)!important;pointer-events:auto!important;transform:translate(-50%,-6px)!important;transition:opacity .18s ease .3s,transform .24s cubic-bezier(.22,1,.36,1) .3s,visibility 0s linear .54s!important}
+  & .main-nav .nav-group:is(:hover,:focus-within,.is-open)>.nav-panel{transform:translate(-50%,0)!important;transition:opacity .16s ease,transform .22s cubic-bezier(.22,1,.36,1),visibility 0s!important}
+  & .main-nav:has(.nav-group:is(:hover,.is-open)) .nav-group:not(:hover,.is-open)>.nav-panel,
+  & .main-nav .nav-group.is-dismissed>.nav-panel{pointer-events:none!important;transition:opacity .12s ease,transform .12s ease,visibility 0s linear .12s!important}
+  /* router.js sets --nav-panel-top to (bar bottom - group bottom + 10); the panel sits 8px under the bar */
+  & .nav-panel::before{left:0;right:0;top:calc(2px - var(--nav-panel-top,36px));height:calc(var(--nav-panel-top,36px) - 2px)}
+  & .nav-panel-head{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;margin:0!important;padding:4px 28px 0 0!important;border-bottom:0!important;border-right:1px solid rgb(60 60 60/.09)}
+  & .nav-panel-title{font:700 1.5rem/1.15 var(--ess-heading)!important;letter-spacing:-.025em;color:var(--ess-graphite)!important}
+  & .nav-panel-all{font:500 .82rem/1 var(--ess-heading)!important}
+  & .nav-panel-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;align-content:start}
+  & .nav-sub{grid-template-columns:36px minmax(0,1fr)!important;column-gap:14px!important;row-gap:3px!important;padding:12px!important;align-items:start!important}
+  & .nav-sub-icon{width:36px!important;height:36px!important;border-radius:11px;background:var(--ess-surface)}
+  & .nav-sub-icon svg{width:22px!important;height:22px!important}
+  & .nav-sub-label{font:600 1rem/1.3 var(--ess-heading)!important;letter-spacing:-.015em;color:var(--ess-graphite)!important}
+  & .nav-sub-desc{font:400 .875rem/1.45 var(--ess-heading)!important;color:var(--sky-text)!important}
+ }
+}
+@media(max-width:700px){
+ html[data-theme=c][data-palette=sky] body.ess-glass-site .industry-detail{--card-pad:22px}
+}
+@media(min-width:1760px){
+ /* Very wide screens: the hero photo stops at about its own width on the right instead of stretching edge to edge,
+    so it is never upscaled or cropped to a thin strip; its left edge fades into the hero ground under the wash. */
+ html[data-theme=c][data-palette=sky] body.ess-glass-site main>.subhero:has(.subhero-media img) .subhero-media img{left:auto!important;right:0!important;width:1680px!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%)!important;mask-image:linear-gradient(90deg,transparent,#000 40%)!important}
+}
+@media(min-width:901px) and (max-width:1100px){
+ html[data-theme=c][data-palette=sky] body.ess-glass-site .nav-panel-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:901px) and (prefers-reduced-motion:reduce){
+ html[data-theme=c][data-palette=sky] body.ess-glass-site .nav-panel{transform:translate(-50%,0)!important}
+}
+@media(max-width:1150px){
+ html[data-theme=c][data-palette=sky] body.ess-glass-site{
+  & .trades{flex-wrap:wrap;justify-content:center;gap:8px 12px;padding:20px 0}
+  & .trades a{flex:1 0 27%;justify-content:center}
+  & .trades .trades-all{border:0;padding:0}
+ }
+}
+/* below 1280 the phone's -3% overhang runs into the 20px page margin */
+@media(max-width:1279px){html[data-theme=c][data-palette=sky] body.ess-glass-site .module-phone{right:0}}
+@media(max-width:900px){
+ /* In the phone menu a panel is an indented list under its parent: no glass, no head (the parent link is its View all) */
+ html[data-theme=c][data-palette=sky] body.ess-glass-site{
+  & .nav-panel{min-width:0!important;padding:0 0 4px 12px!important;background:transparent!important;border:0!important;border-left:2px solid rgb(96 192 228/.28)!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important}
+  /* site.css forces the stacked panels visible and clickable; inheriting from the menu instead keeps a closed menu from
+     sitting invisibly over the page, where it caught taps and swallowed wheel and trackpad scrolling */
+  & .nav-panel{visibility:inherit!important;pointer-events:inherit!important}
+  /* The phone stays reachable: a round call button in the bar beside Book a demo, the full number in the open menu */
+  & .header-actions .header-phone{display:inline-grid!important;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--ess-border);border-radius:999px;background:#fff;color:var(--ess-graphite)!important}
+  & .header-actions .header-phone .phone-icon{width:20px;height:20px;margin:0;vertical-align:0}
+  & .header-actions .header-phone-num{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  & .header-panel-actions .header-phone{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid var(--ess-border);border-radius:999px;background:#fff;color:var(--ess-graphite)!important;font-weight:600!important}
+  & .header-panel-actions .header-phone .phone-icon{width:18px;height:18px;margin:0;vertical-align:0}
+  & .nav-panel-head{display:none!important}
+  & .nav-sub{grid-template-columns:24px minmax(0,1fr);column-gap:12px;padding:6px 10px!important}
+  & .nav-sub-icon{grid-row:1;width:24px;height:24px}
+  & .nav-sub-icon svg{width:20px;height:20px}
+ }
+}
+@media(max-width:940px){
+ html[data-theme=c][data-palette=sky]{--ess-h1:clamp(1.65rem,8.7vw,3.12rem)}
+ html[data-theme=c][data-palette=sky] body.ess-glass-site{
+  & :is(.product-hero-photo,main>.subhero:has(.subhero-media img) .subhero-media)::after{background:linear-gradient(0deg,#fffffff2 38%,#ffffffc2 100%)!important}
+  & .sky-head{grid-template-columns:minmax(0,1fr);margin-bottom:28px}
+  & .sky-head>p{grid-column:1;grid-row:3;max-width:640px;margin-top:16px}
+  & .sky-products{grid-template-columns:1fr}
+  & .outcome-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  & .outcome:nth-child(odd){border-left:0!important}
+  & .outcome:nth-child(n+3){border-top:1px solid #22384a1a!important}
+  & .site-header{--bar:72px;--bar-small:60px;--logo:46px;--logo-small:38px}
+  & .sky-closer .wrap{flex-direction:column;align-items:flex-start;padding-block:52px}
+  & .split-section:has(>.flow-list)>div:first-child{display:block!important}
+  & .module-section .module-panel{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}
+  & .fg-layout{display:block}
+  & .fg-rail{position:static;max-height:none;margin:0 0 40px;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none}
+  & .fg-rail-title,& .fg-rail-subs{display:none}
+  & .fg-rail nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  & .fg-rail a.fg-rail-area{white-space:nowrap;padding:8px 14px;border:1px solid var(--ess-border);border-radius:999px;background:#fff;font-size:.86rem}
+  & .fg,& .fg:nth-child(even){grid-template-columns:minmax(0,1fr);gap:24px}
+  & .fg:nth-child(even) .fg-intro{order:0}
+  & .fg-art{width:min(100%,300px)}
+  & .module-phone{right:2%;width:23%}
+  & .split-section:has(>.flow-list)>div:first-child>.h2{margin-bottom:14px!important}
+  & .flow-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  & .flow-list>div,& .flow-list:has(>div:nth-child(4):last-child)>div{grid-column:auto!important}
+  & .flow-list>div:last-child:nth-child(odd){grid-column:1/-1!important}
+ }
+}
+@media(max-width:700px){
+ html[data-theme=c][data-palette=sky]{--ess-h1:clamp(1.5rem,8.4vw,3.12rem)}
+ html[data-theme=c][data-palette=sky] body.ess-glass-site{
+  & .simple-form{grid-template-columns:1fr!important}
+  & .sky-actions .btn{min-height:48px;padding-inline:18px;font-size:.94rem!important}
+  & .sky-proof{grid-template-columns:repeat(3,minmax(0,1fr));font-size:.8rem}
+  & .sky-proof>span{padding:0 10px;white-space:normal}
+  & .sky-proof b{font-size:1.1rem}
+  & .trades{gap:4px;padding:18px 0}
+  & .trades a{flex-direction:column;gap:4px;min-height:66px;font-size:.82rem}
+  & .trades svg{width:22px;height:22px}
+  & .sky-closer h2{font-size:2rem!important}
+  & .flow-list{grid-template-columns:minmax(0,1fr)!important}
+  & .flow-list>div{padding:20px 22px!important}
+  & .module-step{width:38px;height:38px}
+  & .module-phone{right:2%;width:26%;padding:4px;border-radius:18px}
+  & .module-phone img{border-radius:14px}
+  & .fg-cards{grid-template-columns:minmax(0,1fr);gap:10px}
+  & .fg-card{padding:18px}
+  & .module-nav{gap:10px}
+  /* site.css drops the footer links to one column under 520px; two fit, the wider first one holds "Mobile Office Manager" from 360px */
+  & .footer-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;gap:28px 20px!important}
+ }
+}
+@media(max-width:359px){
+ /* 320px phones: logo, call button, Book a demo and the menu button need 349px at their usual sizes */
+ html[data-theme=c][data-palette=sky] body.ess-glass-site{
+  & .header-inner{gap:6px!important}
+  & .site-header .logo img{width:80px!important;height:auto!important}
+  & .header-actions{gap:6px!important}
+  & :is(.header-actions .header-phone,.menu-toggle){width:40px!important;height:40px!important}
+  & .btn-header{padding-inline:12px!important;font-size:.84rem!important}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-theme=c][data-palette=sky] body.ess-glass-site :is(.sky-hero-copy>*,.site-header,.site-header .header-inner,.site-header .logo img){animation:none!important;transition:none!important}
+ html[data-theme=c][data-palette=sky] body.ess-glass-site :is(.fg-rail a,.fg-rail-subs,.fg-card,.fg-card>*,.module-step){transition:none!important}
+ html[data-theme=c][data-palette=sky] body.ess-glass-site .fg-card:hover{transform:none}
+ html[data-theme=c][data-palette=sky] body.ess-glass-site .module-tabs .tab::after{transition:none!important}
+}

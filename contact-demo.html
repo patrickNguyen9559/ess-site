@@ -1,72 +1,88 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en" data-theme="c" data-palette="sky">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Book a demo — Expert Service Solutions</title>
-<meta content="Thirty minutes on your dispatch board, not a slide deck. Tell us how your week runs and we rebuild it inside ESS — your units, your contracts, your billing cycle." name="description"/>
-<link href="assets/ess-logo-2026.svg" rel="icon"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="css/site.css" rel="stylesheet"/>
+<meta content="Thirty minutes with a product specialist who speaks MCP, modernization, and callbacks. No slides — your units, your contracts, your callbacks, rebuilt live in ESS." name="description"/>
+<link href="assets/favicon.svg?v=08f38d8b" rel="icon" type="image/svg+xml"/><link href="assets/favicon-32.png?v=6e10a916" rel="icon" sizes="32x32" type="image/png"/><link href="assets/favicon-16.png?v=e827986e" rel="icon" sizes="16x16" type="image/png"/><link href="assets/apple-touch-icon.png?v=53aec2ec" rel="apple-touch-icon"/>
+<link href="css/site.css" rel="stylesheet"/><link rel="stylesheet" href="design-system/css/ess-sky.css"><link rel="stylesheet" href="design-system/css/motion.css"><link rel="stylesheet" href="css/sky.css">
 </head>
-<body class="modern-site option-air ess-glass-site">
+<body class="modern-site option-air ess-glass-site demo-page"><div class="scroll-meter" aria-hidden="true"></div>
 <header class="site-header" data-header>
   <div class="wrap header-inner">
     <a href="index.html" class="logo"><img src="assets/ess-logo-2026.svg" alt="Expert Service Solutions" width="155" height="78"></a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle><span></span><span></span><span></span></button>
     <div class="header-menu-content">
       <nav class="main-nav" aria-label="Main">
       <a class="nav-link" href="index.html">Home</a>
       <div class="nav-group" data-nav-group>
         <a class="nav-link nav-parent" href="products.html"
-           id="nav-label-products" aria-expanded="false" aria-controls="nav-panel-products">Products<svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1.2 5 4.8 9 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav-panel wide" id="nav-panel-products" role="group" aria-labelledby="nav-label-products">
-          <p class="nav-panel-blurb">Office, field, routing and customer self-service.</p>
+           id="nav-label-platform" aria-expanded="false" aria-controls="nav-panel-platform">Platform<svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1.2 5 4.8 9 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-panel" id="nav-panel-platform" role="group" aria-labelledby="nav-label-platform">
+          <div class="nav-panel-head"><span class="nav-panel-title">Platform</span><a class="nav-panel-all" href="products.html">View all<span class="visually-hidden"> platform</span></a></div>
           <div class="nav-panel-list">
-            <a class="nav-sub" href="features.html"><span class="nav-sub-label">All features<span class="nav-sub-badge">New</span></span><span class="nav-sub-desc">Every capability across Next Level, Mobile Service and the portal.</span></a>
-            <a class="nav-sub" href="mobile-office-manager.html"><span class="nav-sub-label">Mobile Office Manager</span><span class="nav-sub-desc">Dispatch, contracts, inventory and accounting in one web ERP.</span></a>
-            <a class="nav-sub" href="mobile-service.html"><span class="nav-sub-label">Mobile Service</span><span class="nav-sub-desc">The field app for iOS and Android — including offline work.</span></a>
-            <a class="nav-sub" href="gps-route-builder.html"><span class="nav-sub-label">GPS Tracker &amp; Route Builder</span><span class="nav-sub-desc">Dispatch on real technician locations and cut travel time.</span></a>
-            <a class="nav-sub" href="customer-portal.html"><span class="nav-sub-label">Customer Portal</span><span class="nav-sub-desc">Let customers self-serve instead of calling the office.</span></a>
+            <a class="nav-sub" href="features.html"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8l-4-4H7ZM3 9h18M8 9v11"/><path stroke="#60C0E4" d="M11 12.5h4M14 16.5h4"/></svg></span><span class="nav-sub-label">How the platform works</span><span class="nav-sub-desc">A tour of every screen.</span></a>
+            <a class="nav-sub" href="mobile-office-manager.html"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q0-2 2-2h5v10H3ZM3 17h7v4H5q-2 0-2-2ZM14 12h7v7q0 2-2 2h-5Z"/><path stroke="#60C0E4" d="M14 3h4l3 3v2h-7Z"/></svg></span><span class="nav-sub-label">Mobile Office Manager</span><span class="nav-sub-desc">The back-office ERP.</span></a>
+            <a class="nav-sub" href="mobile-service.html"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h6l4 4v14q0 2-2 2H8q-2 0-2-2V4q0-2 2-2ZM10.5 19h3"/><path stroke="#60C0E4" d="M15 10.2c0 2.1-3 4.3-3 4.3s-3-2.2-3-4.3a3 3 0 1 1 6 0ZM12 10.1v.15"/></svg></span><span class="nav-sub-label">Mobile Service</span><span class="nav-sub-desc">The field app, offline included.</span></a>
+            <a class="nav-sub" href="gps-route-builder.html"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h8"/><path stroke="#60C0E4" d="M8 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM15 15l6 3-6 3Z"/></svg></span><span class="nav-sub-label">GPS Tracker &amp; Route Builder</span><span class="nav-sub-desc">Live locations, shorter routes.</span></a>
+            <a class="nav-sub" href="customer-portal.html"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 9v9q0 2-2 2H5q-2 0-2-2V6q0-2 2-2h12l4 4ZM3 9h18"/><path stroke="#60C0E4" d="M13.8 13a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 1 1 3.6 0ZM8.8 18a3.2 2.8 0 0 1 6.4 0"/></svg></span><span class="nav-sub-label">Customer Portal</span><span class="nav-sub-desc">Self-service for your customers.</span></a>
           </div>
         </div>
       </div>
-      <a class="nav-link" href="industries.html">Industries</a>
+      <div class="nav-group" data-nav-group>
+        <a class="nav-link nav-parent" href="all-features.html"
+           id="nav-label-features" aria-expanded="false" aria-controls="nav-panel-features">Features<svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1.2 5 4.8 9 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-panel" id="nav-panel-features" role="group" aria-labelledby="nav-label-features">
+          <div class="nav-panel-head"><span class="nav-panel-title">Features</span><a class="nav-panel-all" href="all-features.html">View all<span class="visually-hidden"> features</span></a></div>
+          <div class="nav-panel-list">
+            <a class="nav-sub" href="all-features.html#multi-branch"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q0-2 2-2h3q2 0 2 2v3q0 2-2 2H5q-2 0-2-2ZM3 16q0-2 2-2h3q2 0 2 2v3q0 2-2 2H5q-2 0-2-2ZM14 16q0-2 2-2h3q2 0 2 2v3q0 2-2 2h-3q-2 0-2-2Z"/><path stroke="#60C0E4" d="M14 3h4l3 3v4h-7Z"/></svg></span><span class="nav-sub-label">Multi Branch and Sites</span><span class="nav-sub-desc">Many branches, one database.</span></a>
+            <a class="nav-sub" href="all-features.html#cora-ai"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6q0-2 2-2h12l4 4v8q0 2-2 2H9l-6 3Z"/><path stroke="#60C0E4" d="M7.5 9.5h8m-8 4h5"/></svg></span><span class="nav-sub-label">Cora AI Assistant<span class="nav-sub-badge">New</span></span><span class="nav-sub-desc">The assistant built into ESS.</span></a>
+            <a class="nav-sub" href="all-features.html#mobile-service"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9q0-2 2-2h2.5l2-3h5l2 3H19q2 0 2 2v9q0 2-2 2H5q-2 0-2-2ZM17.5 10h.15"/><path stroke="#60C0E4" d="M15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z"/></svg></span><span class="nav-sub-label">Mobile Service FMS</span><span class="nav-sub-desc">Capture the job at the unit.</span></a>
+            <a class="nav-sub" href="all-features.html#accounting"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v1H3ZM3 21h18M5 18h14"/><path stroke="#60C0E4" d="M6 12v3m6-3v3m6-3v3"/></svg></span><span class="nav-sub-label">Accounting</span><span class="nav-sub-desc">One set of books, not two.</span></a>
+            <a class="nav-sub" href="all-features.html#customer-portal"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 9v9q0 2-2 2H5q-2 0-2-2V6q0-2 2-2h12l4 4ZM3 9h18"/><path stroke="#60C0E4" d="M13.8 13a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 1 1 3.6 0ZM8.8 18a3.2 2.8 0 0 1 6.4 0"/></svg></span><span class="nav-sub-label">Customer Portal</span><span class="nav-sub-desc">Self-service for your customers.</span></a>
+            <a class="nav-sub" href="all-features.html#apis"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18H6a4 4 0 0 1-.6-7.95 6.5 6.5 0 0 1 12.8-1.5A4.8 4.8 0 0 1 19 18h-2"/><path stroke="#60C0E4" d="M9 14l3-3 3 3M12 11v10"/></svg></span><span class="nav-sub-label">APIs</span><span class="nav-sub-desc">Connect the rest of your stack.</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-group" data-nav-group>
+        <a class="nav-link nav-parent" href="industries.html"
+           id="nav-label-industries" aria-expanded="false" aria-controls="nav-panel-industries">Industries<svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1.2 5 4.8 9 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-panel" id="nav-panel-industries" role="group" aria-labelledby="nav-label-industries">
+          <div class="nav-panel-head"><span class="nav-panel-title">Industries</span><a class="nav-panel-all" href="industries.html">View all<span class="visually-hidden"> industries</span></a></div>
+          <div class="nav-panel-list">
+            <a class="nav-sub" href="industry-elevator.html"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V5q0-2 2-2h12l4 4v14ZM7 21V10h10v11M12 10v11"/><path stroke="#60C0E4" d="M7 7l1.5-1.5L10 7m2-1.5L13.5 7 15 5.5"/></svg></span><span class="nav-sub-label">Elevator<span class="nav-sub-badge">Primary</span></span><span class="nav-sub-desc">MCP, tests, callbacks, mods.</span></a>
+            <a class="nav-sub" href="industry-escalator.html"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 15.5H3L19 3.5h3M3 15.5V21M19 3.5V9"/><path stroke="#60C0E4" d="M3 21h4v-3h4v-3h4v-3h4v-3h3"/></svg></span><span class="nav-sub-label">Escalator &amp; moving walks</span><span class="nav-sub-desc">Same units, same cadence.</span></a>
+            <a class="nav-sub" href="industry-overhead-door.html"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V5q0-2 2-2h12l4 4v14ZM6.5 21V9h11v12"/><path stroke="#60C0E4" d="M6.5 13h11M6.5 17h11"/></svg></span><span class="nav-sub-label">Overhead door &amp; dock</span><span class="nav-sub-desc">Commercial door and dock.</span></a>
+            <a class="nav-sub" href="industry-fire-life-safety.html"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5a7 7 0 0 0 7-7c0-4.5-3.5-6.5-4.5-11-2.2 2-3.2 4-3 6.5-1-.6-2-1.8-2.3-3.5C6.3 8.8 5 11.3 5 14.5a7 7 0 0 0 7 7Z"/><path stroke="#FF901F" d="M12 18.5a2.6 2.6 0 0 0 2.6-2.6c0-1.9-1.6-2.6-2.1-4.4-1.4 1-3.1 2.6-3.1 4.4a2.6 2.6 0 0 0 2.6 2.6Z"/></svg></span><span class="nav-sub-label">Fire &amp; life safety</span><span class="nav-sub-desc">Inspection-driven contracts.</span></a>
+          </div>
+        </div>
+      </div>
       <div class="nav-group" data-nav-group>
         <a class="nav-link nav-parent" href="about.html"
            id="nav-label-why-ess" aria-expanded="false" aria-controls="nav-panel-why-ess">Why ESS<svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1.2 5 4.8 9 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav-panel" id="nav-panel-why-ess" role="group" aria-labelledby="nav-label-why-ess">
-          <p class="nav-panel-blurb">How ESS works and what it takes to go live.</p>
+          <div class="nav-panel-head"><span class="nav-panel-title">Why ESS</span></div>
           <div class="nav-panel-list">
-            <a class="nav-sub" href="about.html"><span class="nav-sub-label">About ESS</span><span class="nav-sub-desc">Building software for contractors since 2003.</span></a>
-            <a class="nav-sub" href="customer-stories.html"><span class="nav-sub-label">Customer stories</span><span class="nav-sub-desc">What changed for teams already running ESS.</span></a>
-            <a class="nav-sub" href="implementation.html"><span class="nav-sub-label">Implementation</span><span class="nav-sub-desc">Onboarding, data migration and the path to go-live.</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="nav-group" data-nav-group>
-        <a class="nav-link nav-parent" href="resources.html"
-           id="nav-label-resources" aria-expanded="false" aria-controls="nav-panel-resources">Resources<svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1.2 5 4.8 9 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav-panel" id="nav-panel-resources" role="group" aria-labelledby="nav-label-resources">
-          <p class="nav-panel-blurb">Learn the platform and get help.</p>
-          <div class="nav-panel-list">
-            <a class="nav-sub" href="resources.html"><span class="nav-sub-label">Resources library</span><span class="nav-sub-desc">Guides, field notes, ESS-U training and news.</span></a>
-            <a class="nav-sub" href="support.html"><span class="nav-sub-label">Support</span><span class="nav-sub-desc">Help channels, training and technical support.</span></a>
-            <a class="nav-sub" href="free-trial.html"><span class="nav-sub-label">Free trial</span><span class="nav-sub-desc">Request an evaluation of the platform.</span></a>
+            <a class="nav-sub" href="about.html"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 18v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5q0-2 2-2h9l4 4v3M2.5 8h3m-3 8h3M17 14h4"/><path stroke="#60C0E4" d="M13.8 9a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 1 1 4.6 0ZM8 16.5a3.5 3 0 0 1 7 0"/></svg></span><span class="nav-sub-label">About ESS</span><span class="nav-sub-desc">15+ years in elevator.</span></a>
+            <a class="nav-sub" href="customer-stories.html"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14l10-10q2-2 4 0t0 4L8 18l-5 1ZM12 6l4 4"/><path stroke="#FF901F" d="M10 21q4-7 5-3t6-1"/></svg></span><span class="nav-sub-label">Customer stories</span><span class="nav-sub-desc">What changed for real teams.</span></a>
+            <a class="nav-sub" href="implementation.html"><span class="nav-sub-icon" aria-hidden="true"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="nl-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3C3C3C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17l-4-4M21 17H4l4 4"/><path stroke="#60C0E4" d="M3 11v2m4-2v2m10-2v2m4-2v2"/></svg></span><span class="nav-sub-label">Implementation</span><span class="nav-sub-desc">Data, training, go-live.</span></a>
           </div>
         </div>
       </div>
       <a class="nav-link" href="pricing.html">Pricing</a>
       </nav>
-      <div class="header-actions">
-        <a class="header-phone" href="tel:+18885969481">1 (888) 596-9481</a>
+      <div class="header-panel-actions">
         <a class="header-login" href="login.html">Log in</a>
-        <a class="btn-header" href="contact-demo.html" aria-current="page">Book a demo</a>
+        <a class="header-phone" href="tel:+18885969481"><svg class="phone-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1.5 5-2.4 2.3q1.8 3.8 5.6 5.6l2.3-2.4 5 1.5v4q0 2-2 2C10 20 4 14 3 5q0-2 2-2Z"/></svg><span class="header-phone-num">1 (888) 596-9481</span></a>
       </div>
     </div>
+    <div class="header-actions">
+      <a class="header-phone" href="tel:+18885969481"><svg class="phone-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1.5 5-2.4 2.3q1.8 3.8 5.6 5.6l2.3-2.4 5 1.5v4q0 2-2 2C10 20 4 14 3 5q0-2 2-2Z"/></svg><span class="header-phone-num">1 (888) 596-9481</span></a>
+      <a class="header-login" href="login.html">Log in</a>
+      <a class="btn-header" href="contact-demo.html" aria-current="page">Book a demo</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle><span></span><span></span><span></span></button>
   </div>
 </header>
 <main data-page-main tabindex="-1">
@@ -75,145 +91,69 @@
 <div class="wrap contact-hero-inner">
 <div class="contact-intro">
 <div>
-<div class="badge rise">
-<span class="dot-live pulse"></span>
-<span>Book a demo</span>
-</div>
-<h1 class="h1 rise d-90">Thirty minutes on your dispatch board, not a slide deck.</h1>
-<p class="hero-copy rise d-170">Tell us how your week actually runs and we will rebuild that week inside ESS — your units, your contracts, your billing cycle.</p>
+<div class="eyebrow rise">Book an intro call</div>
+<h1 class="h1 rise d-90">Let&rsquo;s talk about how your elevator company runs the week.</h1>
+<p class="hero-copy rise d-170">Fifteen minutes with a specialist who speaks MCP, modernization, and callbacks &mdash; before you commit to a full demo. No slides, no demo tenant &mdash; just your week, in your words.</p>
 </div>
 <div class="timeline rise d-240">
 <div class="timeline-row">
 <div class="timeline-n">1</div>
 <div>
 <div class="timeline-title">You tell us how the week runs</div>
-<div class="timeline-text">Units, contracts, who dispatches, what gets retyped.</div>
+<div class="timeline-text">Units, the MCP book, who dispatches a callback, what gets retyped.</div>
 </div>
 </div>
 <div class="timeline-row">
 <div class="timeline-n">2</div>
 <div>
-<div class="timeline-title">We rebuild that week in ESS</div>
-<div class="timeline-text">Live, on a demo tenant seeded with your own work order.</div>
+<div class="timeline-title">We show you where ESS actually fits</div>
+<div class="timeline-text">For elevator work specifically, not a generic tour of every feature.</div>
 </div>
 </div>
 <div class="timeline-row">
 <div class="timeline-n">3</div>
 <div>
-<div class="timeline-title">A written scope, two days later</div>
-<div class="timeline-text">Modules, changeover plan and a price — no pressure call.</div>
+<div class="timeline-title">You decide what&rsquo;s next</div>
+<div class="timeline-text">A full demo seeded with your own units if it&rsquo;s worth thirty more minutes &mdash; or nothing at all.</div>
 </div>
 </div>
 </div>
 <div class="seed-card rise d-320">
 <div class="seed-row">
-
 <div>
-<div class="seed-title">Live demo tenant, seeded with your work order</div>
-<div class="seed-note">Send one before the call and we load it in first.</div>
+<div class="seed-title">Nothing to prepare</div>
+<div class="seed-note">No work order to send, no data to load. Just you, your calendar, and fifteen minutes.</div>
 </div>
 </div>
 </div>
 </div>
-<!-- ------------------------------------------------------ wizard --- -->
+<!-- ------------------------------------------------------- one-step form --- -->
 <div class="wizard rise d-160" id="book">
 <form data-wizard="" novalidate="">
 <div data-wizard-form="">
-<div class="wizard-head">
-<div class="wizard-head-row">
-<span class="eyebrow-sm" data-step-label="">Step 1 of 3</span>
-<span class="wizard-time">Takes about a minute</span>
-</div>
-<div class="progress"><span data-progress="" style="width:33.333%"></span></div>
-</div>
 <div class="step" data-step="0">
 <h2>Who are we meeting?</h2>
 <div class="field-grid">
 <label class="field">Full name
-                  <input autocomplete="name" name="name" placeholder="Dana Whitfield" type="text"/>
+<input autocomplete="name" name="name" placeholder="Dana Whitfield" type="text"/>
 </label>
 <label class="field">Company
-                  <input autocomplete="organization" name="company" placeholder="Southern Elevator" type="text"/>
+<input autocomplete="organization" name="company" placeholder="Southern Mechanical" type="text"/>
 </label>
 <label class="field">Work email
-                  <input autocomplete="email" name="email" placeholder="dana@southernelevator.com" type="email"/>
+<input autocomplete="email" name="email" placeholder="dana@southern.com" type="email"/>
 </label>
 <label class="field">Phone
-                  <input autocomplete="tel" name="tel" placeholder="(704) 555-0148" type="tel"/>
+<input autocomplete="tel" data-phone-mask="" inputmode="tel" maxlength="20" name="phone" placeholder="(704) 555-0148" type="tel"/>
 </label>
 </div>
-</div>
-<div class="step" data-step="1" hidden="" style="gap:20px">
-<h2>How does the week run today?</h2>
-<div class="field-block">
-<span class="field-label" id="fleet-label">Units under contract</span>
-<div aria-labelledby="fleet-label" class="chip-row" data-fleet="" role="group">
-<button aria-pressed="false" class="chip" data-value="Under 100 units" type="button">Under 100 units</button>
-<button aria-pressed="true" class="chip" data-value="100–500" type="button">100–500</button>
-<button aria-pressed="false" class="chip" data-value="500–2,000" type="button">500–2,000</button>
-<button aria-pressed="false" class="chip" data-value="2,000+" type="button">2,000+</button>
-</div>
-</div>
-<div class="field-block">
-<span class="field-label" id="stack-label">What the office runs on now</span>
-<div aria-labelledby="stack-label" class="chip-row" data-stack="" role="group">
-<button aria-pressed="false" class="chip" data-value="Paper and spreadsheets" type="button">Paper and spreadsheets</button>
-<button aria-pressed="false" class="chip" data-value="QuickBooks" type="button">QuickBooks</button>
-<button aria-pressed="false" class="chip" data-value="A legacy ERP" type="button">A legacy ERP</button>
-<button aria-pressed="false" class="chip" data-value="Another field service app" type="button">Another field service app</button>
-<button aria-pressed="false" class="chip" data-value="Nothing formal" type="button">Nothing formal</button>
-</div>
-</div>
-<label class="field">What should we make sure to cover?
-                <textarea name="notes" placeholder="Callbacks on the same unit keep getting logged as new jobs." rows="3"></textarea>
+<label class="field"><span class="field-label">Anything specific you want to cover? <span class="field-opt">(optional)</span></span>
+<textarea name="notes" rows="3" placeholder="Callbacks that don&rsquo;t get logged, units without service history, invoices that wait on paperwork&hellip;"></textarea>
 </label>
-</div>
-<div class="step" data-step="2" hidden="">
-<div>
-<h2 style="margin-bottom:4px">Pick a time</h2>
-<p style="margin:0;font-size:14px;color:var(--grey-500)">Eastern time · 30 minutes · a specialist, not an SDR</p>
-</div>
-<div class="slot-grid" data-slots="">
-<div class="slot-col">
-<div class="slot-head">
-<div class="slot-dow">Tue</div>
-<div class="slot-date">Sep 22</div>
-</div>
-<button aria-pressed="false" class="slot" data-day="Tue Sep 22" data-time="8:00" type="button">8:00</button>
-<button aria-pressed="false" class="slot" data-day="Tue Sep 22" data-time="10:30" type="button">10:30</button>
-<button aria-pressed="false" class="slot" data-day="Tue Sep 22" data-time="1:00" type="button">1:00</button>
-</div>
-<div class="slot-col">
-<div class="slot-head">
-<div class="slot-dow">Wed</div>
-<div class="slot-date">Sep 23</div>
-</div>
-<button aria-pressed="false" class="slot" data-day="Wed Sep 23" data-time="9:00" type="button">9:00</button>
-<button aria-pressed="false" class="slot" data-day="Wed Sep 23" data-time="11:30" type="button">11:30</button>
-<button aria-pressed="false" class="slot" data-day="Wed Sep 23" data-time="3:00" type="button">3:00</button>
-</div>
-<div class="slot-col">
-<div class="slot-head">
-<div class="slot-dow">Thu</div>
-<div class="slot-date">Sep 24</div>
-</div>
-<button aria-pressed="false" class="slot" data-day="Thu Sep 24" data-time="8:30" type="button">8:30</button>
-<button aria-pressed="false" class="slot" data-day="Thu Sep 24" data-time="2:00" type="button">2:00</button>
-</div>
-<div class="slot-col">
-<div class="slot-head">
-<div class="slot-dow">Fri</div>
-<div class="slot-date">Sep 25</div>
-</div>
-<button aria-pressed="false" class="slot" data-day="Fri Sep 25" data-time="10:00" type="button">10:00</button>
-<button aria-pressed="false" class="slot" data-day="Fri Sep 25" data-time="12:30" type="button">12:30</button>
-<button aria-pressed="false" class="slot" data-day="Fri Sep 25" data-time="4:00" type="button">4:00</button>
-</div>
-</div>
 </div>
 <div class="wizard-foot">
-<button class="btn-quiet" data-back="" hidden="" type="button">Back</button>
-<button class="btn-next" data-next="" type="submit">Continue</button>
+<button class="btn-next" data-next="" type="submit">Book my call</button>
+<a class="wizard-alt" href="tel:+18885969481">or call sales instead</a>
 </div>
 </div>
 <div class="confirm" data-confirm="" hidden="">
@@ -221,8 +161,8 @@
 <circle cx="26" cy="26" fill="#DCEEF8" r="25"></circle>
 <path class="draw" d="M15 27 l7.5 7.5 L37 20" fill="none" stroke="#1C5A78" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"></path>
 </svg>
-<h2 data-confirm-title="">You are booked.</h2>
-<p>A calendar invite with a dial-in is on its way to <span data-confirm-email="">your inbox</span>. Reply with a recent work order and we will load it into the demo tenant beforehand.</p>
+<h2 data-confirm-title="">Your call is booked.</h2>
+<p>A calendar invite with a dial-in is on its way to <span data-confirm-email="">your inbox</span>. Nothing to prepare &mdash; bring your week and we will take it from there.</p>
 <div class="summary" data-summary=""></div>
 <button class="btn-quiet" data-reset="" type="button">Book another time</button>
 </div>
@@ -299,43 +239,43 @@
 <section class="section" id="faq" style="scroll-margin-top:110px">
 <div class="section-head" style="margin-bottom:28px">
 <div class="eyebrow">Before you book</div>
-<h2 class="h2 h2-sm">Four things contractors ask us first.</h2>
+<h2 class="h2 h2-sm">Four things elevator contractors ask us first.</h2>
 </div>
 <div class="faq-list" data-faq="">
 <div class="faq-item">
 <button aria-controls="faq-0" aria-expanded="true" class="faq-btn" type="button">
-<span class="faq-q">Do we need to buy hardware?</span>
+<span class="faq-q">Is this built for elevator, or adapted to it?</span>
 <span aria-hidden="true" class="faq-icon">+</span>
 </button>
 <div class="faq-body is-open" id="faq-0">
-<p>No. ESS runs in the browser for the office and on the phones your technicians already carry. If the devices are old enough that the app struggles, we will say so on the call rather than after the invoice.</p>
+<p>Built for it. The MCP book, category 1 and category 5 tests, callbacks logged against the unit and modernization projects are records in the system, not custom fields someone added later. We have been writing software for elevator companies for over 15 years, and the demo is run by someone who uses that vocabulary without a glossary.</p>
 </div>
 </div>
 <div class="faq-item">
 <button aria-controls="faq-1" aria-expanded="false" class="faq-btn" type="button">
-<span class="faq-q">What happens to the data we already have?</span>
+<span class="faq-q">What happens to the units and contracts we already have?</span>
 <span aria-hidden="true" class="faq-icon">+</span>
 </button>
 <div class="faq-body" id="faq-1">
-<p>Send a customer, unit and contract export in whatever format your current system produces — including spreadsheets. Onboarding maps it into the demo tenant, and the same mapping carries into production if you continue.</p>
+<p>Send a customer, location, unit and contract export in whatever format your current system produces, spreadsheets included. We map it into the demo tenant so you are looking at your own buildings on the call, and the same mapping carries into production if you continue.</p>
 </div>
 </div>
 <div class="faq-item">
 <button aria-controls="faq-2" aria-expanded="false" class="faq-btn" type="button">
-<span class="faq-q">How long does a changeover actually take?</span>
+<span class="faq-q">Will the app work in the machine room?</span>
 <span aria-hidden="true" class="faq-icon">+</span>
 </button>
 <div class="faq-body" id="faq-2">
-<p>For a contractor of a few hundred units, four to six weeks from import to cutover, with training for dispatch and a pilot group of techs in between. Larger fleets stage it region by region.</p>
+<p>Yes. Mobile Service keeps recording in the hoistway and the machine room with no signal, then syncs when the phone gets back above ground. Bring a technician to the demo and we will show the offline capture on the phone in their pocket rather than on a slide.</p>
 </div>
 </div>
 <div class="faq-item">
 <button aria-controls="faq-3" aria-expanded="false" class="faq-btn" type="button">
-<span class="faq-q">Can we start with only part of it?</span>
+<span class="faq-q">Can we start with only part of the platform?</span>
 <span aria-hidden="true" class="faq-icon">+</span>
 </button>
 <div class="faq-body" id="faq-3">
-<p>Yes. Modules turn on individually. Most contractors start with scheduling, dispatch and Mobile Service, then add inventory and finance once the field habits have settled.</p>
+<p>Yes. The nine modules in Mobile Office Manager turn on individually. Most contractors start with scheduling, dispatch and Mobile Service, then add inventory and finance once the field habits have settled. The Customer Portal usually goes live once the unit records are clean.</p>
 </div>
 </div>
 </div>
@@ -343,7 +283,8 @@
 <!-- ---------------------------------------------------------- CTA --- -->
 <section class="section">
 <div class="cta-band">
-<h2 class="h2">Still scrolling? The board is easier to understand live.</h2>
+<div class="eyebrow">Book time with us</div><h2 class="h2">Bring one week of your own work to the call.</h2>
+<p>Pick a time above and send a recent work order. Your units, your contracts and your callbacks will be in the demo tenant before we start — your data, your scenarios.</p>
 <div class="btn-row">
 <a class="btn btn-primary" href="#book">Book a demo</a>
 <a class="btn btn-ghost" href="#channels">Call sales instead</a>
@@ -353,14 +294,37 @@
 </main>
 <footer class="site-footer" id="contact">
   <div class="wrap footer-grid">
-    <div class="footer-brand"><img src="assets/ess-logo-2026-white-full.svg" alt="Expert Service Solutions" width="155" height="78"><p>Field service and ERP software for service teams, contractors, and growing operations — built in Poway, California since 2003.</p><div class="footer-contact-stack"><div class="footer-title">Talk to us</div><a class="footer-phone" href="tel:+18885969481">1 (888) 596-9481</a><span class="footer-addr">15142 Huntington Ct, Suite 100<br>Poway, CA 92064</span></div></div>
-    <div class="footer-col"><div class="footer-title">Products</div><a href="mobile-office-manager.html">Mobile Office Manager</a><a href="mobile-service.html">Mobile Service</a><a href="gps-route-builder.html">GPS Tracker &amp; Route Builder</a><a href="customer-portal.html">Customer Portal</a><div class="footer-store-badges"><span class="store-kicker">Mobile apps</span><a class="store-badge" href="https://apps.apple.com/us/app/mobile-service-6-0/id6745611819" target="_blank" rel="noopener noreferrer" aria-label="Download Mobile Service on the App Store"><span class="store-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16.7 12.9c0-2.5 2.1-3.7 2.2-3.8-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-1-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.5 3.3 2.4 1.3-.1 1.8-.8 3.4-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.2-2.4 1-1.4 1.4-2.8 1.4-2.9-.1 0-3.3-1.3-3.3-4.1ZM14.3 5.6c.7-.9 1.2-2.1 1.1-3.3-1.1 0-2.4.7-3.2 1.6-.7.8-1.3 2-1.1 3.2 1.2.1 2.4-.6 3.2-1.5Z"/></svg></span><span><small>Download on the</small><strong>App Store</strong></span></a><a class="store-badge" href="https://play.google.com/store/apps/details?id=com.ms.org" target="_blank" rel="noopener noreferrer" aria-label="Get Mobile Service on Google Play"><span class="store-icon play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zM13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zM13.544 13.056L2.544 23.989c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg></span><span><small>GET IT ON</small><strong>Google Play</strong></span></a></div></div>
-    <div class="footer-col"><div class="footer-title">Company</div><a href="about.html">About ESS</a><a href="customer-stories.html">Customer stories</a><a href="implementation.html">Implementation</a><a href="resources.html#news">News &amp; events</a></div>
-    <div class="footer-col"><div class="footer-title">Resources</div><a href="resources.html#guides">Guides &amp; blog</a><a href="resources.html#training">ESS-U training</a><a href="support.html">Support</a><a href="free-trial.html">Free trial</a></div>
-    
+    <div class="footer-brand">
+      <img src="assets/ess-logo-2026.svg" alt="Expert Service Solutions" width="155" height="78">
+      <p><b>We Solve, You Succeed!</b> Built for elevator service contractors and the trades next door. Over 15 years. Hundreds of field teams.</p>
+      <div class="footer-contact-stack"><a class="footer-phone" href="tel:+18885969481"><svg class="phone-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1.5 5-2.4 2.3q1.8 3.8 5.6 5.6l2.3-2.4 5 1.5v4q0 2-2 2C10 20 4 14 3 5q0-2 2-2Z"/></svg>1 (888) 596-9481</a><span class="footer-addr">15142 Huntington Ct, Suite 100 · Poway, CA 92064</span></div>
+      <div class="aff-badge-row"><span class="aff-badge">NAEC Member</span><a class="aff-badge" href="https://aema.com/" target="_blank" rel="noopener">AEMA</a></div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Platform</div>
+      <a href="mobile-office-manager.html">Mobile Office Manager</a>
+      <a href="mobile-service.html">Mobile Service</a>
+      <a href="customer-portal.html">Customer Portal</a>
+      <a href="features.html">All features</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Industries</div>
+      <a href="industry-elevator.html">Elevator</a>
+      <a href="industry-escalator.html">Escalator</a>
+      <a href="industry-overhead-door.html">Overhead Door</a>
+      <a href="industry-fire-life-safety.html">Fire &amp; Life Safety</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Company</div>
+      <a href="about.html">About</a>
+      <a href="customer-stories.html">Customers</a>
+      <a href="resources.html">Resources</a>
+      <a href="support.html">Support</a>
+      <a href="contact-demo.html">Contact</a>
+    </div>
   </div>
-  <div class="wrap footer-bottom"><div class="footer-bottom-inner"><span>© 2026 Expert Service Solutions, Inc.</span><span class="footer-legal"><a href="privacy-policy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="terms-of-use.html">Terms of Use</a></span></div></div>
+  <div class="wrap footer-bottom"><div class="footer-bottom-inner"><span>© 2026 Expert Service Solutions, Inc. All rights reserved.</span><span class="footer-flag">Mobile Office Manager™ · Mobile Service™ · We Solve, You Succeed!™</span><span class="footer-legal"><a href="privacy-policy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="terms-of-use.html">Terms of Use</a></span></div></div>
 </footer>
-<script src="js/site.js"></script><script src="js/router.js" defer></script>
+<script src="js/site.js"></script><script src="js/router.js" defer></script><script src="design-system/js/icons.js" defer></script><script src="design-system/js/nl-icons.js" defer></script><script src="design-system/js/motion.js" defer></script><script src="js/home.js" defer></script>
 </body>
 </html>

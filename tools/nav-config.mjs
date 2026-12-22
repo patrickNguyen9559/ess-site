@@ -18,90 +18,159 @@ export const BRAND = {
 };
 
 /* Top-level nav. `children` renders a dropdown panel on desktop and an
-   indented group inside the mobile menu. A parent is still a real link. */
+   indented group inside the mobile menu. A parent is still a real link.
+   A child's `icon` is a glyph id from design-system/js/nl-icons.js; a
+   `standout` child becomes the panel's View all button. */
 export const NAV = [
   {
     label: 'Home',
     href: 'index.html',
   },
   {
-    label: 'Products',
+    label: 'Platform',
     href: 'products.html',
     blurb: 'Office, field, routing and customer self-service.',
     children: [
       {
-        label: 'All features',
+        label: 'How the platform works',
+        icon: 'schedule',
         href: 'features.html',
-        badge: 'New',
-        desc: 'Every capability across Next Level, Mobile Service and the portal.',
+        desc: 'A tour of every screen.',
       },
       {
         label: 'Mobile Office Manager',
+        icon: 'dashboard',
         href: 'mobile-office-manager.html',
-        desc: 'Dispatch, contracts, inventory and accounting in one web ERP.',
+        desc: 'The back-office ERP.',
       },
       {
         label: 'Mobile Service',
+        icon: 'mobile',
         href: 'mobile-service.html',
-        desc: 'The field app for iOS and Android — including offline work.',
+        desc: 'The field app, offline included.',
       },
       {
         label: 'GPS Tracker & Route Builder',
+        icon: 'route',
         href: 'gps-route-builder.html',
-        desc: 'Dispatch on real technician locations and cut travel time.',
+        desc: 'Live locations, shorter routes.',
       },
       {
         label: 'Customer Portal',
+        icon: 'portal',
         href: 'customer-portal.html',
-        desc: 'Let customers self-serve instead of calling the office.',
+        desc: 'Self-service for your customers.',
+      },
+    ],
+  },
+  {
+    label: 'Features',
+    href: 'all-features.html',
+    blurb: 'Twenty-two capabilities, on one database.',
+    children: [
+      {
+        label: 'Multi Branch and Sites',
+        icon: 'industries',
+        href: 'all-features.html#multi-branch',
+        desc: 'Many branches, one database.',
+      },
+      {
+        label: 'Cora AI Assistant',
+        icon: 'chat',
+        href: 'all-features.html#cora-ai',
+        badge: 'New',
+        desc: 'The assistant built into ESS.',
+      },
+      {
+        label: 'Mobile Service FMS',
+        icon: 'photo',
+        href: 'all-features.html#mobile-service',
+        desc: 'Capture the job at the unit.',
+      },
+      {
+        label: 'Accounting',
+        icon: 'bank',
+        href: 'all-features.html#accounting',
+        desc: 'One set of books, not two.',
+      },
+      {
+        label: 'Customer Portal',
+        icon: 'portal',
+        href: 'all-features.html#customer-portal',
+        desc: 'Self-service for your customers.',
+      },
+      {
+        label: 'APIs',
+        icon: 'sync',
+        href: 'all-features.html#apis',
+        desc: 'Connect the rest of your stack.',
+      },
+      {
+        label: 'View all features',
+        href: 'all-features.html',
+        standout: true,
       },
     ],
   },
   {
     label: 'Industries',
     href: 'industries.html',
-  },
-  {
-    label: 'Why ESS',
-    href: 'about.html',
-    blurb: 'How ESS works and what it takes to go live.',
+    blurb: 'Built for elevator, and the trades beside it.',
     children: [
       {
-        label: 'About ESS',
-        href: 'about.html',
-        desc: 'Building software for contractors since 2003.',
+        label: 'Elevator',
+        icon: 'elevator',
+        href: 'industry-elevator.html',
+        badge: 'Primary',
+        desc: 'MCP, tests, callbacks, mods.',
       },
       {
-        label: 'Customer stories',
-        href: 'customer-stories.html',
-        desc: 'What changed for teams already running ESS.',
+        label: 'Escalator & moving walks',
+        icon: 'escalator',
+        href: 'industry-escalator.html',
+        desc: 'Same units, same cadence.',
       },
       {
-        label: 'Implementation',
-        href: 'implementation.html',
-        desc: 'Onboarding, data migration and the path to go-live.',
+        label: 'Overhead door & dock',
+        icon: 'door',
+        href: 'industry-overhead-door.html',
+        desc: 'Commercial door and dock.',
+      },
+      {
+        label: 'Fire & life safety',
+        icon: 'fire',
+        href: 'industry-fire-life-safety.html',
+        desc: 'Inspection-driven contracts.',
+      },
+      {
+        label: 'All industries',
+        href: 'industries.html',
+        standout: true,
       },
     ],
   },
   {
-    label: 'Resources',
-    href: 'resources.html',
-    blurb: 'Learn the platform and get help.',
+    label: 'Why ESS',
+    href: 'about.html',
+    blurb: 'Who we are and how you go live.',
     children: [
       {
-        label: 'Resources library',
-        href: 'resources.html',
-        desc: 'Guides, field notes, ESS-U training and news.',
+        label: 'About ESS',
+        icon: 'customer',
+        href: 'about.html',
+        desc: '15+ years in elevator.',
       },
       {
-        label: 'Support',
-        href: 'support.html',
-        desc: 'Help channels, training and technical support.',
+        label: 'Customer stories',
+        icon: 'signature',
+        href: 'customer-stories.html',
+        desc: 'What changed for real teams.',
       },
       {
-        label: 'Free trial',
-        href: 'free-trial.html',
-        desc: 'Request an evaluation of the platform.',
+        label: 'Implementation',
+        icon: 'transfer',
+        href: 'implementation.html',
+        desc: 'Data, training, go-live.',
       },
     ],
   },
@@ -127,6 +196,9 @@ export const UNLISTED = [
   'coming-soon.html', // placeholder target
   'privacy-policy.html', // footer
   'terms-of-use.html', // footer
+  'resources.html', // footer, Company column
+  'support.html', // footer, Company column
+  'free-trial.html', // reached from the "Start a free trial" CTA on 13 pages
 ];
 
 /* ---- derived helpers, shared by the generator and the browser router ---- */

@@ -723,6 +723,8 @@ input:focus, textarea:focus { outline: 2px solid var(--teal-500); outline-offset
   transition: opacity 620ms cubic-bezier(.22, 1, .36, 1), transform 620ms cubic-bezier(.22, 1, .36, 1);
 }
 .rv.in { opacity: 1; transform: none; }
+/* without script nothing would ever add .in */
+@media (scripting: none) { .rv { opacity: 1; transform: none; } }
 .rise { animation: ess-rise 700ms cubic-bezier(.22, 1, .36, 1) both; }
 .d-90 { animation-delay: 90ms; }
 .d-160 { animation-delay: 160ms; }
@@ -4652,11 +4654,14 @@ body.ess-glass-site {
   max-width: min(600px, calc(100vw - 32px));
   padding: 14px;
   border-radius: 20px;
-  /* Deliberately near-opaque. The panel sits inside .header-inner, which
-     already has a backdrop-filter, and a backdrop-filter establishes a new
-     backdrop root for its descendants — so a blur here would sample the
-     header, not the page, and the content underneath would stay sharp and
-     unreadable through the panel. */
+  /* Deliberately near-opaque. The panel sits inside the header, which has a
+     backdrop-filter, and a backdrop-filter establishes a new backdrop root
+     for its descendants — so a blur here would sample the header, not the
+     page, and the content underneath would stay sharp and unreadable through
+     the panel. (v100 moved that filter from .header-inner up to .site-header;
+     still an ancestor of this panel, so the reasoning is unchanged. This
+     particular value is also moot since v66 — L5749 makes .nav-panel fully
+     opaque.) */
   background: rgba(255, 255, 255, .985);
   border: 1px solid rgba(255, 255, 255, .95);
   box-shadow: 0 24px 60px rgba(18, 63, 85, .18), 0 2px 8px rgba(18, 63, 85, .06),
@@ -4780,9 +4785,10 @@ body.ess-glass-site {
     overscroll-behavior: contain;
   }
 
-  /* Same backdrop-root problem as .nav-panel above: the declared blur never
-     applies, so the panel has to carry its own opacity to stay readable over
-     page content. */
+  /* Same backdrop-root problem as .nav-panel above — the root is on
+     .site-header since v100, still an ancestor either way: the declared blur
+     never applies, so the panel has to carry its own opacity to stay
+     readable over page content. */
   .ess-glass-site .header-menu-content {
     background: #fff !important;
     box-shadow: 0 20px 52px rgba(18, 63, 85, .20), 0 2px 8px rgba(18, 63, 85, .07) !important;
@@ -5716,7 +5722,7 @@ body.page-entering .site-footer { animation: none; }
 .nav-sub-label { display: inline-flex; align-items: center; gap: 8px; }
 .nav-sub-badge {
   flex: none;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -5761,3 +5767,3166 @@ body.page-entering .site-footer { animation: none; }
    under 4.5:1 on white at 14px. */
 .ess-glass-site .section-foot a { color: var(--teal-700); font-weight: 700; }
 .ess-glass-site .section-foot a:hover { color: var(--navy); }
+
+/* ==========================================================================
+   v67 — client index concept
+
+   The client's index.html arrived with a different layout vocabulary to the
+   one this site had: a light hero carrying a live operations card, a dark
+   outcomes band, a 4-up industry grid led by one oversized elevator card,
+   a persona row and a lead-plus-minis testimonial block.
+
+   Those concepts are implemented here in ESS's own token language rather
+   than by importing the mockup's stylesheet — same structure, ESS type,
+   ESS radii, ESS orange for action. Every component is designed to sit
+   inside a normal `<section class="section">`, so the v54 column, bleed and
+   vertical-rhythm rules keep applying unchanged.
+   ========================================================================== */
+
+/* ------------------------------------------------- brand / tag line --- */
+
+.ess-glass-site .brand-line {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 7px 15px 7px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.86);
+  border: 1px solid rgba(255,255,255,.95);
+  box-shadow: var(--ess-soft-shadow);
+  font-size: 13px; font-weight: 800; letter-spacing: .01em;
+  color: var(--accent-ink);
+  max-width: 100%; line-height: 1.4; text-align: left;
+}
+.ess-glass-site .brand-line::before {
+  content: ""; flex: none;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ess-orange);
+  box-shadow: 0 0 0 4px rgba(91,189,228,.14);
+}
+
+/* --------------------------------------------- hero operations card --- */
+
+/* The mockup's hero visual: a white card standing in for the dispatch board,
+   so the first screen shows the product rather than a stock photograph. */
+.ess-glass-site .op-card {
+  min-width: 0; max-width: 100%;
+  padding: 20px;
+  border-radius: 22px;
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(255,255,255,.95);
+  box-shadow: var(--ess-glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(118%);
+  backdrop-filter: blur(18px) saturate(118%);
+}
+.ess-glass-site .op-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 15px; min-width: 0;
+}
+.ess-glass-site .op-card-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ess-glass-site .op-mark {
+  flex: none; display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--ess-navy); color: #fff;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .04em;
+}
+.ess-glass-site .op-card-id > div { min-width: 0; }
+.ess-glass-site .op-card-id b {
+  display: block; color: var(--ess-navy); font-size: 14px; letter-spacing: -.01em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* Scoped to the text column: .op-mark is also a span in this row, and the
+   looser selector was beating its own rule on specificity — which flattened the
+   chip's grid centring and turned its white letters grey. */
+.ess-glass-site .op-card-id > div > span { display: block; color: var(--muted-ink); font-size: 12.5px; }
+.ess-glass-site .op-live {
+  flex: none; display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 800;
+  color: #146b4a; background: rgba(29,118,82,.10);
+  border: 1px solid rgba(29,118,82,.22);
+}
+.ess-glass-site .op-live i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #1d7652; box-shadow: 0 0 0 4px rgba(29,118,82,.16);
+}
+
+.ess-glass-site .op-metrics {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+}
+.ess-glass-site .op-metric {
+  min-width: 0; padding: 14px;
+  border-radius: 14px;
+  background: var(--tint);
+  border: 1px solid var(--sky-50);
+}
+.ess-glass-site .op-label {
+  display: block; font-size: 10.5px; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted-ink);
+}
+.ess-glass-site .op-val {
+  display: block; margin-top: 4px;
+  font-size: 23px; font-weight: 800; letter-spacing: -.02em; color: var(--ess-navy);
+}
+.ess-glass-site .op-sub { display: block; margin-top: 2px; font-size: 12px; color: var(--muted-ink); }
+.ess-glass-site .op-bar {
+  margin-top: 10px; height: 6px; border-radius: 999px;
+  background: var(--sky-50); overflow: hidden;
+}
+.ess-glass-site .op-bar > i {
+  display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--teal-500), var(--teal-600));
+}
+
+.ess-glass-site .op-tickets {
+  margin-top: 12px; padding: 6px 13px;
+  border-radius: 14px;
+  background: var(--tint-3);
+  border: 1px solid var(--sky-50);
+}
+.ess-glass-site .op-ticket {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--sky-50);
+  font-size: 13.5px; color: var(--grey-700);
+}
+.ess-glass-site .op-ticket:last-child { border-bottom: 0; }
+.ess-glass-site .op-ticket-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ess-glass-site .op-status {
+  flex: none; padding: 3px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+.ess-glass-site .op-status.is-prog { background: #eef7fc; color: var(--accent-ink); }
+.ess-glass-site .op-status.is-disp { background: var(--tint-4); color: #1c5a78; }
+.ess-glass-site .op-status.is-done { background: #e4f4ec; color: #146b4a; }
+
+@media (max-width: 520px) {
+  .ess-glass-site .op-metrics { grid-template-columns: 1fr; }
+}
+
+/* ------------------------------------------------------ product icon --- */
+
+.ess-glass-site .product-icon {
+  display: grid; place-items: center;
+  width: 50px; height: 50px; margin-bottom: 16px;
+  border-radius: 15px;
+  background: var(--ess-navy); color: #fff;
+  box-shadow: 0 10px 24px rgba(18,63,85,.18);
+}
+.ess-glass-site .product-icon svg { width: 23px; height: 23px; }
+.ess-glass-site .product-card .trade-mark { font-size: 12px; vertical-align: super; color: var(--teal-600); }
+
+/* A plain ticked list for inside a card — .check-list is a two-column grid of
+   its own boxes, which is the wrong density here. */
+.ess-glass-site .tick-list { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 2px; }
+.ess-glass-site .tick-list li {
+  display: grid; grid-template-columns: 19px minmax(0, 1fr); gap: 10px;
+  padding: 6px 0; font-size: 14.5px; line-height: 1.55; color: var(--grey-700);
+}
+.ess-glass-site .tick-list li::before {
+  content: "✓"; justify-self: center;
+  width: 19px; height: 19px; margin-top: 1px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--tint-4); color: var(--accent-ink);
+  font-size: 11px; font-weight: 800;
+}
+
+/* --------------------------------------------------- outcomes band --- */
+
+.ess-glass-site .outcome-band {
+  padding: var(--surface-pad) !important;
+  border-radius: 28px;
+  background: var(--ess-navy-deep) !important;
+  color: rgba(255,255,255,.86);
+  overflow: hidden;
+}
+.ess-glass-site .outcome-band :is(h1, h2, h3, .h1, .h2, b, strong) { color: #fff !important; }
+.ess-glass-site .outcome-band :is(p, li, span, small, .lede) { color: rgba(255,255,255,.82) !important; }
+.ess-glass-site .outcome-band :is(.eyebrow, .eyebrow-sm) { color: #9cd8f0 !important; }
+.ess-glass-site .outcome-band a:not(.btn) { color: #c1e3f3 !important; }
+
+.ess-glass-site .outcome-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+  width: 100%; max-width: 100%;
+}
+.ess-glass-site .outcome-grid > * { min-width: 0; max-width: 100%; }
+.ess-glass-site .outcome {
+  padding: 24px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255,255,255,.11);
+}
+.ess-glass-site .outcome-n {
+  display: block;
+  font-size: clamp(32px, 3.2vw, 42px); font-weight: 800;
+  letter-spacing: -.03em; line-height: 1;
+  color: var(--sky-200) !important;
+}
+.ess-glass-site .outcome-k {
+  display: block; margin-top: 8px;
+  font-size: 13.5px; line-height: 1.5;
+  color: rgba(255,255,255,.72) !important;
+}
+@media (max-width: 900px) { .ess-glass-site .outcome-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ess-glass-site .outcome-grid { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------- trade grid --- */
+
+/* Elevator is the practice the platform was built for, so it takes a card
+   with roughly twice the weight of the trades beside it. */
+.ess-glass-site .trade-grid {
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 16px;
+  width: 100%; max-width: 100%;
+}
+.ess-glass-site .trade-grid > * { min-width: 0; max-width: 100%; }
+.ess-glass-site .trade-card {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between;
+  gap: 18px; min-height: 236px; padding: 26px;
+  border-radius: 24px;
+  background: var(--ess-navy) !important;
+  border: 1px solid rgba(255,255,255,.07);
+  color: rgba(255,255,255,.84);
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.ess-glass-site .trade-card:hover { transform: translateY(-3px); box-shadow: 0 26px 60px rgba(18,63,85,.28); }
+.ess-glass-site .trade-card.is-primary {
+  min-height: 296px;
+  background: var(--ess-navy-deep) !important;
+  border-color: rgba(91,189,228,.24);
+}
+.ess-glass-site .trade-card :is(h2, h3, .h2, b, strong) { color: #fff !important; }
+.ess-glass-site .trade-card p { color: rgba(255,255,255,.78) !important; margin: 7px 0 0; font-size: 14.5px; line-height: 1.6; }
+.ess-glass-site .trade-tag {
+  display: block; font-size: 11.5px; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--sky-200) !important;
+}
+.ess-glass-site .trade-card h3 { margin: 7px 0 0; font-size: 21px; letter-spacing: -.02em; }
+.ess-glass-site .trade-card.is-primary h3 { font-size: 28px; }
+.ess-glass-site .trade-go {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 24px;
+  font-size: 14.5px; font-weight: 800; color: #fff !important;
+}
+.ess-glass-site .trade-go i { font-style: normal; transition: transform .18s ease; }
+.ess-glass-site .trade-card:hover .trade-go i { transform: translateX(4px); }
+.ess-glass-site .trade-badge {
+  position: absolute; top: 16px; right: 16px;
+  padding: 4px 11px; border-radius: 999px;
+  background: rgba(91,189,228,.16); color: #9cd8f0 !important;
+  border: 1px solid rgba(91,189,228,.34);
+  font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+@media (max-width: 980px) { .ess-glass-site .trade-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .ess-glass-site .trade-grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .ess-glass-site .trade-card { min-height: 0; } .ess-glass-site .trade-go { min-height: 44px; } }
+
+/* ----------------------------------------------------- story panel --- */
+
+.ess-glass-site .story-panel {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: 40px; align-items: center;
+  padding: var(--surface-pad) !important;
+  border-radius: 28px;
+  background: var(--ess-navy) !important;
+  color: rgba(255,255,255,.86);
+  overflow: hidden;
+}
+.ess-glass-site .story-panel :is(h1, h2, h3, .h1, .h2, b, strong) { color: #fff !important; }
+.ess-glass-site .story-panel :is(p, span, small, .lede) { color: rgba(255,255,255,.82) !important; }
+.ess-glass-site .story-panel :is(.eyebrow, .eyebrow-sm) { color: #9cd8f0 !important; }
+.ess-glass-site .story-panel a:not(.btn) { color: #c1e3f3 !important; }
+.ess-glass-site .story-panel-figure { text-align: center; }
+.ess-glass-site .story-figure-n {
+  display: block;
+  font-size: clamp(64px, 7vw, 92px); font-weight: 800;
+  letter-spacing: -.04em; line-height: 1;
+  color: var(--sky-200) !important;
+}
+.ess-glass-site .story-attrib { margin-top: 16px; font-size: 14.5px; }
+@media (max-width: 900px) { .ess-glass-site .story-panel { grid-template-columns: 1fr; gap: 26px; } }
+
+/* -------------------------------------------------------- personas --- */
+
+.ess-glass-site .persona-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+  width: 100%; max-width: 100%;
+}
+.ess-glass-site .persona-grid > * { min-width: 0; max-width: 100%; }
+.ess-glass-site .persona {
+  display: flex; flex-direction: column;
+  padding: 26px; border-radius: 24px;
+  background: var(--surface) !important;
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: var(--ess-soft-shadow);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.ess-glass-site .persona:hover { transform: translateY(-3px); box-shadow: var(--ess-glass-shadow); }
+.ess-glass-site .persona-name {
+  font-size: 11.5px; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--accent-ink);
+}
+.ess-glass-site .persona h3 { margin: 9px 0 10px; font-size: 19px; color: var(--ess-navy); letter-spacing: -.02em; line-height: 1.25; }
+.ess-glass-site .persona p { margin: 0 0 14px; color: var(--grey-600); font-size: 14.5px; line-height: 1.6; }
+.ess-glass-site .persona ul { list-style: none; margin: auto 0 0; padding: 0; font-size: 13.5px; color: var(--grey-700); }
+.ess-glass-site .persona li { padding: 8px 0; border-top: 1px solid var(--sky-50); }
+@media (max-width: 1000px) { .ess-glass-site .persona-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ess-glass-site .persona-grid { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------- testimonials --- */
+
+.ess-glass-site .voice-grid {
+  display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px;
+  width: 100%; max-width: 100%;
+}
+.ess-glass-site .voice-lead {
+  margin: 0; padding: 34px;
+  border-radius: 24px;
+  background: linear-gradient(150deg, var(--tint-4), rgba(255,255,255,.92));
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: var(--ess-soft-shadow);
+}
+.ess-glass-site .voice-mark { display: block; font-family: Georgia, serif; font-size: 50px; line-height: .8; color: var(--teal-500); }
+.ess-glass-site .voice-lead blockquote {
+  margin: 10px 0 20px; padding: 0;
+  font-size: clamp(18px, 1.8vw, 22px); line-height: 1.42; font-weight: 600;
+  letter-spacing: -.015em; color: var(--ess-navy);
+}
+.ess-glass-site .voice-stack { display: grid; gap: 14px; align-content: start; }
+.ess-glass-site .voice-mini {
+  margin: 0; padding: 22px;
+  border-radius: 20px;
+  background: var(--surface) !important;
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: var(--ess-soft-shadow);
+}
+.ess-glass-site .voice-mini blockquote { margin: 0 0 12px; padding: 0; font-size: 15px; line-height: 1.55; color: var(--ess-navy); }
+.ess-glass-site :is(.voice-lead, .voice-mini) figcaption {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 13.5px; color: var(--muted-ink);
+}
+.ess-glass-site .voice-avatar {
+  flex: none; display: grid; place-items: center;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--ess-navy); color: #fff;
+  font-size: 14px; font-weight: 800; letter-spacing: .03em;
+}
+.ess-glass-site .voice-avatar.sm { width: 32px; height: 32px; font-size: 12px; }
+.ess-glass-site .voice-who b { display: block; color: var(--ess-navy); font-size: 14.5px; }
+.ess-glass-site .voice-who span { display: block; color: var(--muted-ink); font-size: 13px; }
+@media (max-width: 900px) { .ess-glass-site .voice-grid { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------- affiliation badges --- */
+
+.ess-glass-site .aff-badge-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.ess-glass-site .aff-badge {
+  padding: 6px 13px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.18);
+  font-size: 12px; font-weight: 800; letter-spacing: .04em;
+  color: #c1e3f3;
+}
+
+/* ---------------------------------------- overflow + surface registry --- */
+
+/* Same hard stop the v42 pass applies to every other grid on the site. */
+.ess-glass-site :is(.op-metrics, .op-tickets, .outcome-grid, .trade-grid,
+                    .persona-grid, .voice-grid, .story-panel, .outcome-band) {
+  width: 100%; max-width: 100%; min-width: 0;
+}
+
+/* ==========================================================================
+   v68 — the client index palette, in full
+
+   v67 kept ESS's own chrome (Plus Jakarta Sans, 8px radii, orange action
+   colour) and only moved the blues. The brief then changed: type, buttons and
+   every accent follow the client index.html as well.
+
+   So the action colour is now blue-500 -> blue-600 instead of the ESS orange,
+   which has been swept out of the sheet entirely; buttons are pills at the
+   index's size; the ink ramp is the index's slate ramp; and the type stack
+   leads with Inter the way the mockup does.
+
+   Contrast note, continuing the v56 ledger: white on the index's flat
+   blue-500 (#3D9BC7) is 2.80:1. The filled button therefore starts on that exact
+   blue and deepens to #1C5A78 (4.14:1), so the label sits over ~3.3:1 average
+   instead of 2.80:1 and the lower half clears AA-large. Blue used AS text
+   darkens to --accent-ink (#1C5A78, 4.78:1 on white). This is the same
+   deliberate, documented exception the brand orange carried before it.
+   ========================================================================== */
+
+:root {
+  /* The new components from the client-index layout reference these names, so
+     they stay — but they resolve to the ESS palette on main, not the upload's
+     brighter blue. The site's own ink ramp is left alone. */
+  --navy-950: #0B3046;   /* ess-navy-deep */
+  --navy-900: #123F55;   /* --navy */
+  --navy-800: #1A5772;
+  --navy-700: #1C5A78;   /* --teal-700 */
+  --blue-600: #2A7CA3;   /* --teal-600 */
+  --blue-500: #3D9BC7;   /* --teal-500 */
+  --blue-400: #5BBDE4;   /* --sky-400 */
+  --blue-100: #DCEEF8;   /* --sky-50 */
+  --blue-50:  #F2F9FD;   /* --tint */
+  --slate-900: #262626;  /* --ink */
+  --slate-700: #3C3C3C;  /* --grey-700 */
+  --slate-500: #5A6670;  /* --grey-500 */
+  --slate-300: #C1E3F3;  /* --sky-100 */
+  --slate-200: #DCEEF8;  /* the site's hairline */
+  --slate-100: #EEF6FB;  /* --tint-3 */
+  --status-amber: #A56400;
+  --status-amber-bg: #FFF1DA;
+  --status-green: #0E8E5A;
+  --status-green-bg: #DCF5E8;
+  --radius: 14px;
+  --radius-lg: 22px;
+}
+
+/* ------------------------------------------------------------- type --- */
+
+body,
+.ess-glass-site,
+.ess-glass-site input,
+.ess-glass-site select,
+.ess-glass-site textarea,
+.ess-glass-site button {
+  font-family: 'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui,
+               -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+body { color: var(--ink); line-height: 1.55; }
+
+.ess-glass-site :is(h1, h2, h3, .h1, .h2) { text-wrap: pretty; }
+.ess-glass-site :is(.eyebrow, .eyebrow-sm, .glass-kicker, .persona-name,
+                    .trade-tag, .op-label, .section-eyebrow) {
+  letter-spacing: .09em;
+}
+
+/* ---------------------------------------------------------- buttons --- */
+
+/* The index's control: a pill, 15px/600, with a coloured glow under the
+   primary. Applied at the same specificity the v56 block used so it wins. */
+.ess-glass-site .btn,
+.ess-glass-site .btn-primary,
+.ess-glass-site .btn-ghost,
+.ess-glass-site .btn-quiet,
+.ess-glass-site .btn-header,
+.ess-glass-site .btn-next,
+.ess-glass-site .btn-ghost-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  border-radius: 999px !important;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.005em;
+  white-space: nowrap;
+  transition: background 180ms ease, box-shadow 180ms ease, transform 150ms ease,
+              border-color 180ms ease, color 180ms ease;
+}
+.ess-glass-site .btn { padding: 12px 22px; }
+.ess-glass-site .btn-header { min-height: 42px; padding: 10px 20px; font-size: 14.5px; }
+
+.ess-glass-site .btn-primary,
+.ess-glass-site .btn-header,
+.ess-glass-site .btn-next,
+.ess-glass-site .tab[aria-selected="true"] {
+  background: linear-gradient(180deg, #3D9BC7 0%, #1C5A78 100%) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 22px -6px rgba(91,189,228,.55);
+}
+.ess-glass-site .btn-primary:hover,
+.ess-glass-site .btn-header:hover,
+.ess-glass-site .btn-next:hover,
+.ess-glass-site .tab[aria-selected="true"]:hover {
+  background: linear-gradient(180deg, #2A7CA3 0%, #123F55 100%) !important;
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+.ess-glass-site .btn-primary:disabled,
+.ess-glass-site .btn-next:disabled {
+  background: var(--slate-200) !important;
+  color: var(--slate-500) !important;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Outline button — the index's .btn-outline: white, hairline, blue on hover. */
+.ess-glass-site .btn-ghost,
+.ess-glass-site .btn-quiet {
+  background: #fff !important;
+  border: 1px solid var(--slate-200) !important;
+  color: var(--navy-900) !important;
+  box-shadow: none;
+}
+.ess-glass-site .btn-ghost:hover,
+.ess-glass-site .btn-quiet:hover {
+  border-color: var(--blue-500) !important;
+  color: var(--accent-ink) !important;
+  background: #fff !important;
+}
+
+/* On a dark surface the outline inverts instead of staying white. */
+.ess-glass-site :is(.callout-strip, .pricing-cta, .cta-band, .chain-panel,
+                    .outcome-band, .story-panel, .contact-hero) .btn-ghost {
+  background: transparent !important;
+  border-color: rgba(255,255,255,.35) !important;
+  color: #fff !important;
+}
+.ess-glass-site :is(.callout-strip, .pricing-cta, .cta-band, .chain-panel,
+                    .outcome-band, .story-panel, .contact-hero) .btn-ghost:hover {
+  background: rgba(255,255,255,.10) !important;
+  border-color: rgba(255,255,255,.55) !important;
+}
+
+.ess-glass-site .btn .arrow,
+.ess-glass-site .arrow-link .arrow { transition: transform 200ms ease; }
+.ess-glass-site .btn:hover .arrow,
+.ess-glass-site .arrow-link:hover .arrow { transform: translateX(3px); }
+
+/* ------------------------------------------------------------ radii --- */
+
+.ess-glass-site :is(input, select, textarea, .field input, .field select,
+                    .simple-form input, .simple-form select) {
+  border-radius: var(--radius) !important;
+  border-color: var(--slate-200) !important;
+}
+.ess-glass-site :is(.pill, .product-pill, .chip, .nav-sub-badge, .op-status,
+                    .op-live, .aff-badge, .trade-badge, .brand-line) {
+  border-radius: 999px;
+}
+.ess-glass-site .aff-badge { border-radius: 8px; }
+
+/* ----------------------------------------------------------- accents --- */
+
+/* Eyebrows on dark surfaces take the index's blue-400 rather than a warm tint. */
+.ess-glass-site :is(.chain-panel, .callout-strip, .pricing-cta,
+                    .pricing-card.featured, .story, .pull-quote, .resource-band,
+                    .outcome-band, .story-panel)
+  :is(.eyebrow, .eyebrow-sm, .page-card-kicker, .chain-step, time) {
+  color: var(--blue-400) !important;
+}
+
+/* Status chips keep the index's amber/green — the only warm ink left. */
+.ess-glass-site .op-status.is-prog { background: var(--status-amber-bg); color: var(--status-amber); }
+.ess-glass-site .op-status.is-done { background: var(--status-green-bg); color: var(--status-green); }
+.ess-glass-site .op-status.is-disp { background: var(--blue-100); color: var(--accent-ink); }
+.ess-glass-site .op-live { color: var(--status-green); background: rgba(31,184,122,.12); border-color: rgba(31,184,122,.28); }
+.ess-glass-site .op-live i { background: #1FB87A; box-shadow: 0 0 0 4px rgba(31,184,122,.16); }
+
+/* The tick marker and the brand-line dot follow the action colour. */
+.ess-glass-site .tick-list li::before { background: var(--blue-100); color: var(--accent-ink); }
+.ess-glass-site .brand-line { color: var(--accent-ink); }
+.ess-glass-site .brand-line::before {
+  background: var(--blue-500);
+  box-shadow: 0 0 0 4px rgba(91,189,228,.16);
+}
+
+/* The header phone was the last orange text on a light surface. */
+.ess-glass-site .header-phone { color: var(--accent-ink) !important; }
+.ess-glass-site .header-phone:hover { color: var(--accent-ink-deep) !important; }
+
+/* ==========================================================================
+   v69 — footer colours from the client index
+
+   The footer had accumulated a glass treatment across v37–v48: a translucent
+   navy gradient, a 14% white border and a blur. The client index footer is a
+   flat navy-950 panel with a slate-blue ink ramp, so that is what it is now.
+   Structure, radius and margins are unchanged — only colour.
+   ========================================================================== */
+
+.ess-glass-site .site-footer,
+.option-air .site-footer {
+  background: var(--navy-950) !important;
+  background-image: none !important;
+  border-color: rgba(255,255,255,.08) !important;
+  box-shadow: 0 24px 60px rgba(18,63,85,.22) !important;
+  color: #9DB3C8 !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.ess-glass-site .site-footer :is(p, span, li, small) { color: #9DB3C8 !important; }
+.ess-glass-site .site-footer :is(.footer-title, h3, h4, b, strong) { color: #FFFFFF !important; }
+.ess-glass-site .site-footer a { color: #9DB3C8 !important; }
+.ess-glass-site .site-footer a:hover,
+.ess-glass-site .site-footer a:focus-visible { color: #FFFFFF !important; }
+
+/* The phone is the one action-coloured item in the footer. */
+.ess-glass-site .site-footer .footer-phone { color: var(--blue-400) !important; }
+.ess-glass-site .site-footer .footer-phone:hover { color: #FFFFFF !important; }
+
+.ess-glass-site .site-footer .footer-bottom-inner {
+  border-top-color: rgba(255,255,255,.08) !important;
+  color: #7E94AA !important;
+}
+.ess-glass-site .site-footer .footer-bottom-inner :is(span, a) { color: #7E94AA !important; }
+.ess-glass-site .site-footer .footer-bottom-inner a:hover { color: #FFFFFF !important; }
+.ess-glass-site .site-footer .footer-flag { color: #7E94AA !important; }
+
+.ess-glass-site .site-footer .aff-badge {
+  border: 1px solid rgba(255,255,255,.15) !important;
+  color: #C1E3F3 !important;
+  background: transparent !important;
+}
+
+/* The store badges sit on the dark panel, so they keep their own light chip. */
+.ess-glass-site .site-footer .store-badge {
+  border-color: rgba(255,255,255,.22) !important;
+  color: #FFFFFF !important;
+}
+.ess-glass-site .site-footer .store-badge:hover { border-color: rgba(255,255,255,.4) !important; }
+.ess-glass-site .site-footer .store-kicker { color: #7E94AA !important; }
+
+/* The home hero column split was tuned for a large photograph, so the visual
+   side was the wider one. The client index gives the copy the wider column and
+   the operations card the narrower — swap them back. */
+.ess-glass-home .glass-hero-inner {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr) !important;
+  align-items: center !important;
+}
+.ess-glass-home .glass-hero-visual .op-card { margin-left: auto; max-width: 520px; }
+@media (max-width: 900px) {
+  .ess-glass-home .glass-hero-inner { grid-template-columns: minmax(0, 1fr) !important; }
+  .ess-glass-home .glass-hero-visual .op-card { margin-left: 0; max-width: none; }
+}
+
+/* ==========================================================================
+   v70 — logo strip, hero benefits and one button box
+
+   Three things the first render showed against the client index:
+
+   1. The trust strip was still the scrolling marquee. A marquee slices words at
+      both edges — "Elevator One" rendered as "vator One" — and shows the same
+      four names twice, because the track is duplicated to loop. The index uses
+      a static row: the label on the left, the names on the right. So the loop
+      stops, the duplicate track (which is already aria-hidden) is hidden, and
+      the row wraps instead of scrolling.
+   2. The hero benefit line wrapped 2 + 1, orphaning the third item.
+   3. Buttons carried vertical padding from four different layers, so a filled
+      button and an outline button in the same row could differ in height. They
+      now share one box: no vertical padding, one min-height, flex centring.
+   ========================================================================== */
+
+/* -------------------------------------------------------- logo strip --- */
+
+.ess-glass-site .trust-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 36px;
+  flex-wrap: wrap;
+}
+.ess-glass-site .trust-label {
+  margin: 0;
+  text-align: left;
+  flex: 0 1 auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted-ink);
+}
+.ess-glass-site .mq-wrap {
+  flex: 1 1 420px;
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.ess-glass-site .mq {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px 32px;
+  width: auto;
+  animation: none !important;
+}
+/* The second copy of the list exists only to make the loop seamless. */
+.ess-glass-site .mq span[aria-hidden="true"] { display: none; }
+.ess-glass-site .mq span {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.005em;
+  color: var(--grey-700);
+  opacity: .72;
+  transition: opacity 180ms ease;
+}
+.ess-glass-site .mq span:hover { opacity: 1; }
+.ess-glass-site .trust-note {
+  flex: 1 1 100%;
+  margin: 0;
+  text-align: left;
+  font-size: 12px;
+  color: var(--slate-500);
+}
+@media (max-width: 760px) {
+  .ess-glass-site .trust-inner { flex-direction: column; align-items: flex-start; }
+  .ess-glass-site .mq { justify-content: flex-start; }
+}
+
+/* ------------------------------------------------- hero benefit line --- */
+
+.ess-glass-home .glass-benefits {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 22px;
+  align-items: start;
+}
+.ess-glass-home .glass-benefits > span {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.4;
+}
+@media (max-width: 900px) {
+  .ess-glass-home .glass-benefits { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .ess-glass-home .glass-benefits { grid-template-columns: 1fr; }
+}
+
+/* ------------------------------------------------------- one button --- */
+
+/* Vertical padding was set in the base sheet (15px), the ghost rule (13px), the
+   header rule (11px), the glass hero (0) and v68 (12px), so two buttons side by
+   side could end up different heights depending on which layers applied. Height
+   comes from min-height alone now, and the label is centred by the flexbox — so
+   every variant, in every context, is the same box. */
+.ess-glass-site :is(.btn, .btn-primary, .btn-ghost, .btn-quiet, .btn-next,
+                    .btn-ghost-light, .glass-primary, .glass-secondary) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px;
+  min-height: 48px !important;
+  padding: 0 24px !important;
+  line-height: 1.15 !important;
+  text-align: center;
+  border-radius: 999px !important;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ess-glass-site .btn-header {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 42px !important;
+  padding: 0 20px !important;
+  line-height: 1.15 !important;
+  border-radius: 999px !important;
+}
+/* A row of buttons stretches so a wrapped label cannot make one taller. */
+.ess-glass-site .btn-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
+.ess-glass-site .btn-row > .btn { flex: 0 0 auto; }
+
+/* Long labels are allowed to wrap on a phone rather than overflow the pill. */
+@media (max-width: 560px) {
+  .ess-glass-site :is(.btn, .btn-primary, .btn-ghost, .btn-quiet, .btn-next) {
+    white-space: normal;
+    padding: 12px 22px !important;
+  }
+  .ess-glass-site .btn-row { display: grid; grid-template-columns: 1fr; }
+  .ess-glass-site .btn-row > .btn { width: 100%; }
+}
+
+/* The inline arrow inside a link sits on the text baseline, not below it. */
+.ess-glass-site .arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 24px;
+}
+
+/* ==========================================================================
+   v71 — footer list layout from the client index
+
+   The index footer is a 1.4fr + 3 x 1fr grid: a brand block, then three link
+   columns whose headings are small uppercase white labels and whose links are
+   block-level rows at 14.5px. The bottom bar is a single flex row with the
+   copyright on one side and the trademark line on the other.
+   ========================================================================== */
+
+.ess-glass-site .footer-grid {
+  display: grid !important;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr !important;
+  gap: 36px !important;
+  align-items: start;
+}
+
+.ess-glass-site .footer-brand { max-width: 360px; }
+.ess-glass-site .footer-brand p {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.ess-glass-site .footer-contact-stack {
+  display: grid;
+  gap: 4px;
+  margin-top: 18px;
+}
+.ess-glass-site .footer-phone { font-size: 16px; font-weight: 700; }
+.ess-glass-site .footer-addr { font-size: 13.5px; }
+.ess-glass-site .aff-badge-row { margin-top: 18px; gap: 10px; }
+
+.ess-glass-site .footer-col { display: block; }
+.ess-glass-site .footer-title {
+  margin: 0 0 14px !important;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.ess-glass-site .footer-col a {
+  display: block;
+  padding: 5px 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.ess-glass-site .footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 24px;
+  font-size: 13px;
+}
+.ess-glass-site .footer-legal { display: inline-flex; align-items: center; gap: 8px; }
+.ess-glass-site .footer-legal a { display: inline; padding: 0; }
+
+@media (max-width: 900px) {
+  .ess-glass-site .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 28px !important; }
+  .ess-glass-site .footer-brand { grid-column: 1 / -1; max-width: none; }
+}
+@media (max-width: 520px) {
+  .ess-glass-site .footer-grid { grid-template-columns: 1fr !important; }
+  .ess-glass-site .footer-bottom-inner { flex-direction: column; align-items: flex-start; }
+}
+
+/* ==========================================================================
+   v72 — section rhythm and radii from the client index
+
+   The index centres every top-level section head over a 760px measure, runs
+   88px of air above each band, and works on two radii: 22px for a surface and
+   14px for anything small. The site had left-aligned heads on a 680px measure,
+   68px of air and radii between 15px and 34px depending on which layer had
+   last touched a component. This aligns all three.
+
+   Heads nested inside a split layout or a card stay left-aligned — centring
+   those would break the two-column reading order.
+   ========================================================================== */
+
+:root {
+  --section-pad: 80px;
+  --section-pad-tight: 54px;
+  --radius: 14px;
+  --radius-lg: 22px;
+}
+@media (max-width: 1099px) { :root { --section-pad: 62px; --section-pad-tight: 42px; } }
+@media (max-width: 699px)  { :root { --section-pad: 48px; --section-pad-tight: 34px; } }
+
+/* ---------------------------------------------------- section heads --- */
+
+.ess-glass-site main > section > .section-head,
+.ess-glass-site main > section > .wrap > .section-head,
+.ess-glass-site .outcome-band > .section-head {
+  max-width: 760px !important;
+  margin: 0 auto 44px !important;
+  text-align: center;
+}
+.ess-glass-site main > section > .section-head :is(.h2, h2),
+.ess-glass-site .outcome-band > .section-head :is(.h2, h2) {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: none;
+}
+.ess-glass-site main > section > .section-head .lede,
+.ess-glass-site .outcome-band > .section-head .lede {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 620px;
+}
+/* A head inside a split section or a panel keeps its left edge. */
+.ess-glass-site :is(.split-section, .chain-panel, .story-panel, .callout-strip,
+                    .pricing-cta, .cta-band, .product-card, .persona) .section-head {
+  max-width: none !important;
+  margin: 0 0 20px !important;
+  text-align: left;
+}
+
+/* ------------------------------------------------------------ radii --- */
+
+.ess-glass-site :is(.product-card, .feature-page-card, .resource-card, .story-full,
+                    .info-card, .pricing-card, .support-grid > article, .step-card,
+                    .industry-detail, .persona, .voice-lead, .trade-card,
+                    .module-panel, .login-card, .simple-form, .wizard) {
+  border-radius: var(--radius-lg) !important;
+}
+.ess-glass-site :is(.chain-panel, .callout-strip, .pricing-cta, .cta-band,
+                    .outcome-band, .story-panel, .resource-band, .metrics-band,
+                    .flow-list, .principle-list) {
+  border-radius: 26px !important;
+}
+.ess-glass-site :is(.voice-mini, .check-list span, .op-metric, .op-tickets,
+                    .channel-card, .faq-item, .news-list article, .outcome,
+                    .agenda-card, .seed-card, .login-option, .mock-window) {
+  border-radius: 16px !important;
+}
+.ess-glass-site :is(.op-card, .subhero, .contact-hero) { border-radius: 26px !important; }
+
+/* --------------------------------------------------------- surfaces --- */
+
+/* The index's cards are opaque white with a hairline, not translucent glass.
+   Keeping them translucent over the tinted page made the tick lists and small
+   labels read a shade grey. */
+.ess-glass-site :is(.product-card, .feature-page-card, .resource-card, .info-card,
+                    .pricing-card, .support-grid > article, .step-card,
+                    .industry-detail, .persona, .voice-mini, .channel-card,
+                    .news-list article) {
+  background: #FFFFFF !important;
+  border: 1px solid var(--slate-200) !important;
+  box-shadow: 0 1px 2px rgba(18,63,85,.06), 0 10px 30px -10px rgba(18,63,85,.10) !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.ess-glass-site :is(.product-card, .persona, .info-card, .feature-page-card):hover {
+  transform: translateY(-4px);
+  border-color: var(--blue-400) !important;
+  box-shadow: 0 18px 42px -14px rgba(18,63,85,.20) !important;
+}
+
+/* ==========================================================================
+   v73 — corrections from the first full-page render
+   ========================================================================== */
+
+/* The hero benefit items inherit white-space:nowrap from the v37 glass layer.
+   Once they sit in a three-column grid that makes them overrun their column
+   and print on top of each other. */
+.ess-glass-home .glass-benefits > span {
+  white-space: normal !important;
+  min-width: 0;
+  font-size: 13px;
+}
+.ess-glass-home .glass-benefits b { flex: none; }
+
+/* The logo row: five names at 17px wrapped to a second line and left the label
+   sitting off the row's centre line. */
+.ess-glass-site .trust-inner { align-items: center; }
+.ess-glass-site .mq span { font-size: 15px; }
+.ess-glass-site .mq { gap: 8px 26px; }
+.ess-glass-site .trust-label { flex: 0 0 auto; max-width: 30ch; }
+
+/* Four metrics in the operations card, two per row, same as the mockup. */
+.ess-glass-site .op-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ess-glass-site .op-metric { display: flex; flex-direction: column; }
+.ess-glass-site .op-metric .op-bar { margin-top: auto; }
+
+/* The hero trust bar labels were wrapping to two lines at the default size. */
+.ess-glass-home .glass-trust-label { max-width: 22ch; }
+.ess-glass-home .glass-stat span { font-size: 11.5px; line-height: 1.35; }
+
+/* Labels that were being forced to wrap by a measure cap that was too tight. */
+.ess-glass-site .trust-label { max-width: 44ch; }
+.ess-glass-home .glass-trust-label { max-width: 30ch; }
+
+/* The mockup's big figures are a clipped gradient, not a flat tint — flat
+   sky-200 reads grey against the navy. Fallback colour stays for browsers
+   without background-clip:text. */
+.ess-glass-site :is(.outcome-n, .story-figure-n) {
+  background: linear-gradient(90deg, #9CD8F0, #3D9BC7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@supports not (background-clip: text) {
+  .ess-glass-site :is(.outcome-n, .story-figure-n) {
+    -webkit-text-fill-color: currentColor;
+    color: var(--sky-200) !important;
+  }
+}
+
+/* ==========================================================================
+   v74 — section action rows and the CTA band
+
+   The onward links that sit under a band ("See every feature", "Read the
+   customer stories", "Explore Mobile Office Manager") were left-aligned while
+   the heading above them is centred, so they read as loose fragments rather
+   than the section's closing action. They centre now. Hero rows and the rows
+   inside a form or the booking wizard keep their left edge, because those sit
+   under left-aligned copy.
+
+   The CTA band follows the index too: one centred column rather than the old
+   copy-left / buttons-right split.
+   ========================================================================== */
+
+.ess-glass-site .btn-row {
+  justify-content: center;
+  margin-top: 30px;
+}
+.ess-glass-site :is(.subhero-actions, .glass-actions, .contact-hero .btn-row,
+                    .product-hero .btn-row, .wizard .btn-row, .wizard-foot,
+                    .simple-form .btn-row, .split-section .btn-row,
+                    .story-panel .btn-row, .persona .btn-row) {
+  justify-content: flex-start;
+}
+.ess-glass-site :is(.subhero-actions, .glass-actions) { margin-top: 26px; }
+
+/* The CTA band: centred column, same as the mockup's .cta-banner. */
+.ess-glass-site :is(.callout-strip, .cta-band, .pricing-cta) {
+  display: block !important;
+  text-align: center;
+}
+.ess-glass-site :is(.callout-strip, .cta-band, .pricing-cta) > div:not(.btn-row) {
+  max-width: 640px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.ess-glass-site :is(.callout-strip, .cta-band, .pricing-cta) :is(p, .lede) {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.ess-glass-site :is(.callout-strip, .cta-band, .pricing-cta) .btn-row {
+  justify-content: center;
+  margin-top: 26px;
+}
+
+/* ==========================================================================
+   v75 — hero trust strip
+
+   The mockup's strip is one row under a hairline: a bold lead word, the rest
+   in body ink, and a small blue pip between claims. It had been rendered as
+   three icon-prefixed columns, and the four figures were printed twice — once
+   in a bar under the hero and again in the outcomes band. The bar is gone; the
+   band keeps the numbers.
+   ========================================================================== */
+
+.ess-glass-home .glass-benefits {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 30px !important;
+  padding-top: 22px;
+  border-top: 1px solid var(--slate-200);
+  font-size: 13.5px !important;
+  font-weight: 500;
+  color: var(--grey-700) !important;
+}
+.ess-glass-home .glass-benefits > span {
+  display: inline;
+  font-size: 13.5px;
+  white-space: normal !important;
+}
+.ess-glass-home .glass-benefits b {
+  color: var(--navy-900) !important;
+  font-weight: 700;
+  font-size: inherit;
+}
+.ess-glass-home .glass-benefits .pip {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue-500);
+}
+@media (max-width: 560px) {
+  .ess-glass-home .glass-benefits .pip { display: none; }
+  .ess-glass-home .glass-benefits { gap: 6px 18px; }
+}
+
+/* ==========================================================================
+   v76 — flat blue buttons and a dark CTA banner
+
+   Two corrections against the upload:
+
+   1. Buttons are flat, as in the mockup: blue-500, hover blue-600. The v68
+      gradient was introduced to buy contrast; the flat fill is the brand call,
+      so it is back. White on #3D9BC7 is 2.80:1 — below AA for small text — and
+      this is now the site's one knowing exception, replacing the orange one
+      that v56 documented. The label is 15px/600, and every other blue used as
+      text still darkens to --accent-ink.
+   2. The CTA band was a pale panel (#f3f9fb) carried over from the old air
+      theme, so a white outline button sat on near-white and disappeared. The
+      mockup's banner is navy with a blue bloom in the top right, white copy,
+      centred. That is what it is now, which also makes the outline button on
+      it read the way the mockup's does.
+   ========================================================================== */
+
+/* ----------------------------------------------------------- buttons --- */
+
+.ess-glass-site .btn-primary,
+.ess-glass-site .btn-header,
+.ess-glass-site .btn-next,
+.ess-glass-site .tab[aria-selected="true"] {
+  background: var(--blue-500) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 20px -6px rgba(91,189,228,.55);
+}
+.ess-glass-site .btn-primary:hover,
+.ess-glass-site .btn-header:hover,
+.ess-glass-site .btn-next:hover,
+.ess-glass-site .tab[aria-selected="true"]:hover {
+  background: var(--blue-600) !important;
+  background-image: none !important;
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+.ess-glass-site .btn-primary:disabled,
+.ess-glass-site .btn-next:disabled {
+  background: var(--slate-200) !important;
+  color: var(--slate-500) !important;
+  box-shadow: none;
+  transform: none;
+}
+
+/* --------------------------------------------------------- CTA band --- */
+
+.ess-glass-site .cta-band {
+  background:
+    radial-gradient(800px 400px at 90% -50%, rgba(91,189,228,.40), transparent 60%),
+    linear-gradient(135deg, var(--navy-900), var(--navy-800)) !important;
+  color: rgba(255,255,255,.86) !important;
+  border: 0 !important;
+  border-radius: 26px !important;
+  padding: var(--surface-pad) !important;
+  text-align: center;
+  overflow: hidden;
+}
+.ess-glass-site .cta-band :is(h1, h2, h3, .h1, .h2, b, strong) { color: #fff !important; }
+.ess-glass-site .cta-band :is(p, li, span, small, .lede) { color: #C8D5E1 !important; }
+.ess-glass-site .cta-band :is(.eyebrow, .eyebrow-sm) { color: var(--blue-400) !important; }
+.ess-glass-site .cta-band a:not(.btn) { color: #c1e3f3 !important; }
+.ess-glass-site .cta-band p { max-width: 560px; margin: 10px auto 0; font-size: 17px; }
+
+/* Outline button on any dark panel: transparent with a white hairline. */
+.ess-glass-site :is(.callout-strip, .pricing-cta, .cta-band, .chain-panel,
+                    .outcome-band, .story-panel) .btn-ghost {
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,.35) !important;
+  color: #fff !important;
+}
+.ess-glass-site :is(.callout-strip, .pricing-cta, .cta-band, .chain-panel,
+                    .outcome-band, .story-panel) .btn-ghost:hover {
+  background: rgba(255,255,255,.10) !important;
+  border-color: rgba(255,255,255,.55) !important;
+  color: #fff !important;
+}
+
+/* ==========================================================================
+   v77 — the logo bar, as the mockup draws it
+
+   A flat white band ruled top and bottom, 32px of air, the label small and
+   uppercase on the left, the customer names at 18px/700 on the right at 70%
+   opacity. It had been rendering as a tall rounded glass card, which is the
+   site's card treatment, not the mockup's band.
+   ========================================================================== */
+
+.ess-glass-site main > .trust {
+  margin-top: var(--section-pad) !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ess-glass-site .trust-inner {
+  padding: 32px 0 !important;
+  background: #FFFFFF;
+  border-top: 1px solid var(--slate-200);
+  border-bottom: 1px solid var(--slate-200);
+  border-radius: 0;
+  gap: 18px 32px;
+}
+.ess-glass-site .trust-label {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--slate-500) !important;
+  max-width: 46ch;
+}
+.ess-glass-site .mq { gap: 12px 36px; }
+.ess-glass-site .mq span {
+  font-size: 18px !important;
+  font-weight: 700;
+  letter-spacing: -.005em;
+  color: var(--slate-700) !important;
+  opacity: .7;
+}
+.ess-glass-site .mq span:hover { opacity: 1; }
+@media (max-width: 760px) {
+  .ess-glass-site .mq span { font-size: 16px !important; }
+}
+
+/* The white band belongs to the section, not to its content box — that is what
+   gives the rule its full width while the label and the names stay on the
+   content column, the way the mockup's .logobar wraps a .wrap. */
+.ess-glass-site main > .trust {
+  background: #FFFFFF !important;
+  border-top: 1px solid var(--slate-200) !important;
+  border-bottom: 1px solid var(--slate-200) !important;
+}
+.ess-glass-site .trust-inner {
+  background: transparent;
+  border: 0;
+}
+.ess-glass-site .trust-label { max-width: none; }
+.ess-glass-site .mq { gap: 10px 30px; }
+.ess-glass-site .mq span { font-size: 17px !important; }
+@media (max-width: 1099px) {
+  .ess-glass-site .mq span { font-size: 16px !important; }
+  .ess-glass-site .mq { gap: 10px 24px; }
+}
+
+/* A footnote under a centred band is centred too, on the same measure as the
+   heading above it — it was running the full column width, left-aligned. */
+.ess-glass-site main > section > .small,
+.ess-glass-site main > section > .section-foot {
+  max-width: 760px;
+  margin: 20px auto 0;
+  text-align: center;
+  color: var(--muted-ink);
+}
+
+/* ==========================================================================
+   v78 — logo strip on the page ground, stacked and unruled
+   ========================================================================== */
+
+.ess-glass-site main > .trust {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.ess-glass-site .trust-inner {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+  padding: 28px 0 !important;
+  background: transparent;
+  border: 0;
+}
+.ess-glass-site .trust-label {
+  text-align: center;
+  max-width: none;
+}
+.ess-glass-site .mq-wrap { flex: 0 1 auto; width: 100%; }
+.ess-glass-site .mq { justify-content: center; }
+
+/* The CTA strip is one centred column on every page that uses it, so the
+   buttons under "Book time with us" sit under the copy rather than beside it. */
+.ess-glass-site .callout-strip > div:not(.btn-row) {
+  max-width: 640px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center;
+}
+.ess-glass-site .callout-strip .btn-row {
+  justify-content: center !important;
+  margin-top: 26px;
+}
+
+/* ==========================================================================
+   v79 — the CTA button row was capped, not centred
+
+   A v46-era rule caps every direct child of a CTA strip at 920px so the copy
+   keeps a measure. `.btn-row` is a direct child too, so it was a left-aligned
+   920px block inside a ~1090px strip: justify-content:center centred the
+   buttons inside that box, which is left of the strip's real centre. The row
+   takes the full width back and centres itself; the buttons drop the
+   justify-self/min-width they carried from the old two-column grid.
+   ========================================================================== */
+
+.ess-glass-site :is(.callout-strip, .cta-band, .pricing-cta) > .btn-row {
+  max-width: none !important;
+  width: 100%;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  justify-content: center !important;
+}
+.ess-glass-site :is(.callout-strip, .cta-band, .pricing-cta) .btn {
+  justify-self: auto !important;
+  min-width: 0 !important;
+}
+
+/* ==========================================================================
+   v80 — the ESS orange is back, alongside the blue
+
+   v68 and v76 retired the orange because the client upload had none. The
+   client has since asked for it back: orange carries action and accent, the
+   ESS blue carries structure — navy headings, blue links, bars, icons, the
+   headline accent and the big figures.
+
+   The tokens do most of this on their own, because the v56 discipline routes
+   every "accent used as text" through --accent-ink and every brand fill
+   through --ess-orange. Setting those two back re-colours eyebrows, kickers,
+   arrow links, list markers and dots in one move. Filled buttons are set
+   explicitly, since v76 pinned them to blue with !important.
+
+   Contrast, continuing the ledger: --accent-ink #B4530A is 5.02:1 on white,
+   so orange used as text passes AA. White on the filled orange #ef6c17 is
+   3.08:1 — the long-standing, deliberate brand exception, and the only one on
+   the site again now that the blue button is gone.
+   ========================================================================== */
+
+:root {
+  --accent-ink: #B4530A;
+  --accent-ink-deep: #97430A;
+}
+.ess-glass-site {
+  --ess-orange: #ef6c17;
+  --ess-orange-deep: #d85a08;
+}
+
+/* Filled controls: flat orange, as they were before the blue pass. */
+.ess-glass-site .btn-primary,
+.ess-glass-site .btn-header,
+.ess-glass-site .btn-next,
+.ess-glass-site .tab[aria-selected="true"] {
+  background: var(--ess-orange) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 20px -6px rgba(239,108,23,.50);
+}
+.ess-glass-site .btn-primary:hover,
+.ess-glass-site .btn-header:hover,
+.ess-glass-site .btn-next:hover,
+.ess-glass-site .tab[aria-selected="true"]:hover {
+  background: var(--ess-orange-deep) !important;
+  background-image: none !important;
+  color: #fff !important;
+}
+.ess-glass-site .btn-primary:disabled,
+.ess-glass-site .btn-next:disabled {
+  background: var(--slate-200) !important;
+  color: var(--slate-500) !important;
+  box-shadow: none;
+  transform: none;
+}
+
+/* An outline button warms on hover instead of going blue. */
+.ess-glass-site .btn-ghost:hover,
+.ess-glass-site .btn-quiet:hover {
+  border-color: var(--ess-orange) !important;
+  color: var(--accent-ink) !important;
+}
+
+/* Accent on dark surfaces: the warm tint that clears 4.5:1 on navy. */
+.ess-glass-site :is(.chain-panel, .callout-strip, .pricing-cta,
+                    .pricing-card.featured, .story, .pull-quote, .resource-band,
+                    .outcome-band, .story-panel, .cta-band)
+  :is(.eyebrow, .eyebrow-sm, .page-card-kicker, .chain-step, time) {
+  color: #ffad73 !important;
+}
+
+/* Small accents the earlier sweep had turned blue. */
+.ess-glass-site .news-list article { border-top-color: var(--ess-orange) !important; }
+.ess-glass-site .step-card > span { background: #fff3eb !important; color: var(--accent-ink) !important; }
+.ess-glass-site .tick-list li::before { background: #fff1e6 !important; color: var(--accent-ink) !important; }
+.ess-glass-site .mini-dot { background: var(--ess-orange) !important; }
+.ess-glass-site .brand-line::before {
+  background: var(--ess-orange);
+  box-shadow: 0 0 0 4px rgba(239,108,23,.14);
+}
+.ess-glass-site .op-status.is-disp { background: var(--blue-100); color: #1c5a78; }
+
+/* The blue keeps structure: links, the headline accent, bars, the big figures
+   and the live chip all stay as they are. */
+.ess-glass-site .glass-kicker { color: var(--accent-ink) !important; }
+.ess-glass-site .glass-kicker-dot { background: var(--ess-orange) !important; }
+
+/* ==========================================================================
+   v81 — flat shell: straight section edges, no floating card
+
+   The page had been a tinted ground with every band floating on it as a
+   rounded card, so the hero showed a visible curved edge the client's own
+   design does not have. The shell is flat now:
+
+   - the page is white, so a white band has no edge to show;
+   - the hero, the contact hero, the product hero and the footer run the full
+     width with square corners, and their content stays on the shell column;
+   - section boundaries are straight 1px rules, not curves;
+   - buttons stay pills, and cards keep the upload's 22px radius — the client
+     asked for straight lines between sections and round buttons, not for
+     square cards.
+   ========================================================================== */
+
+html,
+body.ess-glass-site,
+body.modern-site {
+  background: #FFFFFF !important;
+  background-image: none !important;
+}
+
+/* --- the heroes and the footer stop being cards ------------------------ */
+
+.ess-glass-site main > .glass-hero,
+.ess-glass-home main > .glass-hero,
+.ess-glass-site main > .subhero,
+.ess-glass-site main > .contact-hero,
+.ess-glass-site main > .product-hero,
+.option-air main > .hero {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  border-bottom: 1px solid var(--slate-200) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The upload's hero ground: white into blue-50, with two soft blue blooms. */
+.ess-glass-site main > .glass-hero,
+.ess-glass-home main > .glass-hero,
+.ess-glass-site main > .subhero {
+  background:
+    radial-gradient(900px 500px at 88% -100px, rgba(91,189,228,.16), transparent 60%),
+    radial-gradient(700px 420px at -10% 110%, rgba(91,189,228,.09), transparent 60%),
+    linear-gradient(180deg, #FFFFFF 0%, var(--blue-50) 100%) !important;
+}
+
+/* Content stays on the shared column inside the full-width band. */
+.ess-glass-site :is(.glass-hero-inner, .subhero-inner, .contact-hero-inner,
+                    .product-hero-inner) {
+  width: 100% !important;
+  max-width: var(--shell) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: var(--gutter) !important;
+  padding-right: var(--gutter) !important;
+}
+
+/* The floating header no longer needs the whole main pushed down — the first
+   band carries the clearance itself, so its background reaches the top. */
+.ess-glass-site main,
+.ess-glass-site .subpage-main {
+  padding-top: 0 !important;
+}
+.ess-glass-site main > :first-child {
+  padding-top: var(--header-clearance) !important;
+}
+.ess-glass-site main > :is(.glass-hero, .subhero, .contact-hero, .product-hero):first-child {
+  padding-top: 0 !important;
+}
+.ess-glass-site :is(.glass-hero, .subhero, .contact-hero):first-child
+  :is(.glass-hero-inner, .subhero-inner, .contact-hero-inner) {
+  padding-top: calc(var(--header-clearance) - 18px) !important;
+}
+.ess-glass-site main > .product-hero:first-child .product-hero-inner {
+  padding-top: calc(var(--header-clearance) - 18px) !important;
+}
+
+/* The orbs were decoration for a rounded card; the band gradient replaces them. */
+.ess-glass-home .glass-hero-orb { display: none; }
+
+/* --- footer ------------------------------------------------------------- */
+
+.ess-glass-site .site-footer,
+.option-air .site-footer {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* --- straight section rules -------------------------------------------- */
+
+/* The logo strip keeps a single hairline under it so the first band below the
+   hero reads as its own section without a box around it. */
+.ess-glass-site main > .trust {
+  width: 100% !important;
+  max-width: none !important;
+  margin-top: 0 !important;
+  border-bottom: 1px solid var(--slate-200) !important;
+}
+.ess-glass-site .trust-inner {
+  width: 100% !important;
+  max-width: var(--shell) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: var(--gutter) !important;
+  padding-right: var(--gutter) !important;
+}
+
+/* Large panels inside a section stay rounded — they are cards, not the page. */
+.ess-glass-site :is(.chain-panel, .callout-strip, .pricing-cta, .cta-band,
+                    .outcome-band, .story-panel, .resource-band) {
+  border-radius: var(--radius-lg) !important;
+}
+
+/* The v54 sheet zeroes a `.wrap` that is a direct child of a section, so a
+   section padding its own edges cannot inset its content twice. The bands
+   above no longer pad themselves, so their `.wrap` has to carry the column
+   again — and at a specificity that clears that rule. */
+.ess-glass-site main > .glass-hero > .wrap,
+.ess-glass-home main > .glass-hero > .wrap,
+.ess-glass-site main > .subhero > .wrap,
+.ess-glass-site main > .contact-hero > .wrap,
+.ess-glass-site main > .trust > .wrap,
+.option-air main > .hero > .wrap {
+  width: 100% !important;
+  max-width: var(--shell) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: var(--gutter) !important;
+  padding-right: var(--gutter) !important;
+}
+.ess-glass-site main > .product-hero .product-hero-inner {
+  width: 100% !important;
+  max-width: var(--shell) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: var(--gutter) !important;
+  padding-right: var(--gutter) !important;
+}
+
+/* ==========================================================================
+   v82 — full-width sticky header, orange scroll progress
+
+   The header was a floating pill inset by --page-edge. The client's own
+   design has it flush to the top, the full width of the viewport, with a
+   single hairline under it — and it stays sticky.
+
+   Because a sticky element still occupies its space in flow, the bar now
+   pushes the first band down on its own, so the --header-clearance padding
+   v81 put on the first band is replaced by ordinary hero padding.
+   ========================================================================== */
+
+/* The v41 "accents stay single-color" rule was swept to blue along with
+   everything else; the progress bar is an accent, so it goes back to orange. */
+.ess-glass-site .scroll-progress,
+.ess-glass-home .scroll-progress {
+  background: var(--ess-orange) !important;
+  background-image: none !important;
+}
+
+/* ------------------------------------------------------------- the bar --- */
+
+.ess-glass-site .site-header,
+.ess-glass-home .site-header,
+.option-air .site-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: rgba(255, 255, 255, .85) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--slate-200) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+}
+
+.ess-glass-site .header-inner,
+.option-air .header-inner {
+  width: 100% !important;
+  max-width: var(--shell) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  min-height: 68px !important;
+  padding: 0 var(--gutter) !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  flex-wrap: nowrap;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.ess-glass-site .logo img { height: 42px !important; }
+
+/* Scrolled state: the bar keeps its height and picks up a shadow, rather than
+   shrinking the way the floating pill did. */
+.ess-glass-site .site-header.is-small,
+.ess-glass-home .site-header.is-small {
+  box-shadow: 0 6px 20px rgba(18,63,85, .07) !important;
+}
+.ess-glass-site .site-header.is-small .header-inner {
+  min-height: 68px !important;
+  padding: 0 var(--gutter) !important;
+}
+.ess-glass-site .site-header.is-small .logo img { height: 42px !important; }
+
+/* ----------------------------------------------- first band clearance --- */
+
+/* A sticky header occupies its own height in flow, so nothing has to be
+   pushed past it any more. The hero takes the upload's own top padding. */
+:root { --hero-pad-top: clamp(44px, 4.6vw, 76px); }
+
+.ess-glass-site main > :first-child { padding-top: 0 !important; }
+.ess-glass-site :is(.glass-hero, .subhero, .contact-hero):first-child
+  :is(.glass-hero-inner, .subhero-inner, .contact-hero-inner) {
+  padding-top: var(--hero-pad-top) !important;
+}
+.ess-glass-site main > .product-hero:first-child .product-hero-inner {
+  padding-top: var(--hero-pad-top) !important;
+}
+.ess-glass-site main > .section:first-child,
+.ess-glass-site main > .compact-section:first-child {
+  padding-top: var(--section-pad) !important;
+}
+
+/* Anchor targets sit clear of the bar rather than the old pill. */
+.ess-glass-site [id] { scroll-margin-top: 84px; }
+
+/* --------------------------------------------------- the mobile menu --- */
+
+@media (max-width: 900px) {
+  .ess-glass-site .site-header.menu-open .header-menu-content,
+  .ess-glass-site .header-menu-content {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--slate-200) !important;
+  }
+}
+
+/* ==========================================================================
+   v83 — outer rhythm for a CTA that is its own section
+
+   On most pages the closing CTA carries .callout-strip on the <section> itself,
+   so the card and the section are the same box. The v54 vertical rhythm then
+   put the section's padding inside the card: measured on products.html, the
+   card had 49px of padding at the top and 80px at the bottom, and the gap
+   between its bottom edge and the footer was 0.
+
+   A card cannot pad its way to an outer gap, so the section padding becomes
+   even card padding and the rhythm moves to margin.
+
+   Where the CTA is a .cta-band div inside a plain section (index.html), the
+   section's padding already is the outer gap and nothing changes.
+   ========================================================================== */
+
+/* `main > section:last-child` is (0,2,2); matching it here so the even card
+   padding actually lands. */
+.ess-glass-site main > section:is(.callout-strip, .pricing-cta),
+.ess-glass-site main > section:is(.callout-strip, .pricing-cta):last-child {
+  padding-top: var(--surface-pad) !important;
+  padding-bottom: var(--surface-pad) !important;
+  margin-top: var(--section-pad) !important;
+  margin-bottom: var(--section-pad) !important;
+}
+
+/* A plain section closing a page still needs its bottom rhythm. */
+.ess-glass-site main > section:last-child:not(.callout-strip):not(.pricing-cta) {
+  padding-bottom: var(--section-pad) !important;
+}
+
+/* ==========================================================================
+   v84 — one gap per section boundary
+
+   `.section` pads only its top, so the space between two of them is one
+   --section-pad. `.compact-section` pads top AND bottom, so two of them in a
+   row produce two — 160px against 80px everywhere else. That is why the ESS-U
+   training band on resources.html sat further from its neighbours than any
+   other section on the site: it is one of three consecutive compact sections.
+
+   Every boundary is one gap now: a section contributes its top padding, and
+   only the last one on the page adds a bottom.
+   ========================================================================== */
+
+.ess-glass-site main > .compact-section:not(:last-child),
+.ess-glass-site main > .split-section:not(:last-child),
+.ess-glass-site main > .login-section:not(:last-child) {
+  padding-bottom: 0 !important;
+}
+
+/* ==========================================================================
+   v85 — one section rhythm, measured
+
+   Two boundaries were still off after v84. On the home page every top-level
+   band was getting 54px of top padding, not the 80px --section-pad, because
+   a v45-era rule on `.section` was landing ahead of the v54 column rule for
+   that markup. And a CTA that is its own section needed its outer gap as a
+   margin, which v83 sets — but at a specificity the v54 `:last-child` rule
+   was beating.
+
+   Result, measured at 1440px: every section boundary on every page is one
+   --section-pad, and the last band clears the footer by the same amount.
+   ========================================================================== */
+
+/* A CTA that is its own section keeps the even card padding v83 gives it —
+   its outer gap is a margin, not padding. */
+.ess-glass-site main > section:not(.subhero):not(.glass-hero):not(.contact-hero):not(.product-hero):not(.trust):not(.callout-strip):not(.pricing-cta) {
+  padding-top: var(--section-pad) !important;
+}
+.ess-glass-site main > section:not(.compact-section):not(.split-section):not(.login-section):not(.legal-layout):not(.callout-strip):not(.pricing-cta):not(:last-child) {
+  padding-bottom: 0 !important;
+}
+
+/* A band that is nothing but its own heading — the About line on the home page
+   — was adding the head's 44px bottom margin on top of the section gap, so
+   that one boundary measured 124px against 80px everywhere else. */
+.ess-glass-site main > section > .section-head:only-child,
+.ess-glass-site main > section > .wrap > .section-head:only-child {
+  margin-bottom: 0 !important;
+}
+
+/* ==========================================================================
+   v86 — subpage heroes take the product-hero image treatment
+
+   The client pointed at features.html's "Every capability, across all three
+   products." band as the example: the photograph is bled across the whole
+   hero and scrimmed, the copy sits on the dark side of that scrim, and the
+   eyebrow is a light chip. Every other hero was still presenting its photo as
+   a rounded, feathered card in the right-hand column.
+
+   This is a presentation change only — the scrim is the same rgba(8,32,46)
+   ramp the product hero already uses, and each hero keeps its own background
+   declaration underneath (the photo simply covers it).
+
+   Scoped with :has() so the heroes without a photograph — the contact hero,
+   the two legal pages and coming-soon — are untouched and stay light.
+   ========================================================================== */
+
+.ess-glass-site main > .subhero:has(.subhero-media img) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 0 !important;
+}
+
+/* The media block becomes the band's background rather than a grid column. */
+.ess-glass-site main > .subhero:has(.subhero-media img) .subhero-media {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  justify-self: auto !important;
+  align-self: auto !important;
+  overflow: hidden;
+  /* .rv is the reveal-on-scroll hook; a background cannot wait for it. */
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.ess-glass-site main > .subhero:has(.subhero-media img) .subhero-media img {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+  object-position: 70% 50% !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  transform: none !important;
+  /* the feather used on the card would fight the scrim — this photo is a fill */
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+.ess-glass-site main > .subhero:has(.subhero-media img) .subhero-media::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  opacity: 1 !important;
+  background:
+    linear-gradient(90deg, rgba(8,32,46,.97) 0%, rgba(8,32,46,.93) 38%, rgba(8,32,46,.58) 66%, rgba(8,32,46,.2) 100%),
+    linear-gradient(0deg, rgba(8,32,46,.55) 0%, transparent 45%) !important;
+}
+
+/* One column, copy above the scrim. */
+.ess-glass-site main > .subhero:has(.subhero-media img) .subhero-inner {
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: center !important;
+  min-height: clamp(360px, 32vw, 460px);
+}
+.ess-glass-site main > .subhero:has(.subhero-media img) .subhero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 54ch;
+}
+
+/* --------------------------------------------------- copy on the scrim --- */
+
+.ess-glass-site main > .subhero:has(.subhero-media img) :is(h1, .h1) { color: #fff !important; }
+.ess-glass-site main > .subhero:has(.subhero-media img) :is(p, .lede, .small) {
+  color: rgba(255, 255, 255, .85) !important;
+}
+.ess-glass-site main > .subhero:has(.subhero-media img) a:not(.btn) { color: #C1E3F3 !important; }
+
+/* The example's eyebrow is a light chip, not coloured text. */
+.ess-glass-site main > .subhero:has(.subhero-media img) :is(.eyebrow, .brand-line) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px !important;
+  padding: 6px 12px;
+  border: 0 !important;
+  border-radius: 999px;
+  background: #9CD8F0 !important;
+  box-shadow: none !important;
+  color: #123F55 !important;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.ess-glass-site main > .subhero:has(.subhero-media img) .brand-line::before { display: none; }
+
+/* An outline button on the scrim inverts, as it does on every dark panel. */
+.ess-glass-site main > .subhero:has(.subhero-media img) .btn-ghost {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, .35) !important;
+  color: #fff !important;
+}
+.ess-glass-site main > .subhero:has(.subhero-media img) .btn-ghost:hover {
+  background: rgba(255, 255, 255, .12) !important;
+  border-color: rgba(255, 255, 255, .55) !important;
+  color: #fff !important;
+}
+
+/* Below tablet the scrim runs bottom-to-top, the way the product hero's does. */
+@media (max-width: 900px) {
+  .ess-glass-site main > .subhero:has(.subhero-media img) .subhero-media::after {
+    background: linear-gradient(0deg, rgba(8,32,46,.95) 34%, rgba(8,32,46,.74) 100%) !important;
+  }
+  .ess-glass-site main > .subhero:has(.subhero-media img) .subhero-inner {
+    min-height: clamp(300px, 60vw, 380px);
+  }
+}
+
+/* The absolute media was resolving against .subhero-inner, which an earlier
+   layer positions for its own decoration — so the photo stopped at the 1240px
+   column instead of bleeding across the band. The inner row goes static for
+   these heroes; the copy keeps its own stacking via position:relative. */
+.ess-glass-site main > .subhero:has(.subhero-media img) .subhero-inner {
+  position: static !important;
+}
+
+/* ==========================================================================
+   v87 — a CTA that is its own section needs a side inset below the column
+
+   .callout-strip and .pricing-cta sit on the <section>, so the dark card and
+   the section are one box. Above 1240px the section is capped at --shell and
+   centred, which leaves page margin either side of the card. Below that the
+   section is 100% wide, so the card ran edge to edge and the copy sat against
+   the screen — most visible on the "Book time with us" band on a phone.
+
+   Side margins now, so the card is inset by the same gutter every other
+   section's text uses. Its own padding is unchanged.
+   ========================================================================== */
+
+@media (max-width: 1239px) {
+  .ess-glass-site main > section:is(.callout-strip, .pricing-cta) {
+    width: auto !important;
+    margin-left: var(--gutter) !important;
+    margin-right: var(--gutter) !important;
+  }
+}
+
+/* ==========================================================================
+   v88 — mobile header: panel flush to the edges, CTA stays in the bar
+
+   The dropdown was an inset rounded card floating 10px below the bar. It drops
+   flush now, edge to edge, with one hairline at its bottom — the same flat
+   treatment the bar itself took in v82.
+
+   The Book a demo CTA is visible in the bar beside the toggle. That needed the
+   markup change in tools/render-header.mjs: the panel animates with opacity,
+   and a child cannot escape an ancestor's opacity, so the CTA had to move out
+   of the panel. Log in and the phone number are in the panel instead, where
+   there is room for them.
+   ========================================================================== */
+
+.ess-glass-site .header-panel-actions { display: none; }
+
+@media (max-width: 900px) {
+  .ess-glass-site .header-menu-content,
+  .ess-glass-site .site-header.menu-open .header-menu-content {
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 8px 0 14px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--slate-200) !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    max-height: calc(100vh - 69px) !important;
+    box-shadow: 0 18px 40px rgba(18,63,85,.14) !important;
+  }
+  .ess-glass-site .header-menu-content .main-nav {
+    padding-left: var(--gutter) !important;
+    padding-right: var(--gutter) !important;
+  }
+
+  /* The bar: logo, CTA, toggle. */
+  .ess-glass-site .header-actions {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    flex: none;
+  }
+  .ess-glass-site .header-actions .header-login,
+  .ess-glass-site .header-actions .header-phone { display: none !important; }
+  .ess-glass-site .header-actions .btn-header {
+    display: inline-flex !important;
+    min-height: 40px !important;
+    padding: 0 16px !important;
+    font-size: 14px;
+  }
+  .ess-glass-site .menu-toggle { margin-left: 2px; flex: none; }
+
+  /* Log in and the phone live in the panel at this width. */
+  .ess-glass-site .header-panel-actions {
+    display: grid !important;
+    gap: 2px;
+    margin: 8px var(--gutter) 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--slate-200);
+  }
+  .ess-glass-site .header-panel-actions a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .ess-glass-site .header-panel-actions .header-login { color: var(--navy) !important; }
+  .ess-glass-site .header-panel-actions .header-phone { color: var(--accent-ink) !important; }
+  .ess-glass-site .header-panel-actions a:hover { background: var(--tint) !important; }
+}
+
+@media (max-width: 400px) {
+  .ess-glass-site .header-actions .btn-header { padding: 0 13px !important; font-size: 13.5px; }
+  .ess-glass-site .logo img { height: 36px !important; }
+}
+
+/* The base sheet gives .btn-header width:100% below 430px, from when the CTA
+   was a full-width row inside the open menu. Now that it lives in the bar that
+   stretched it to the whole content width and pushed the menu toggle off
+   screen entirely. In the bar it is content-width. */
+@media (max-width: 900px) {
+  .ess-glass-site .header-inner,
+  .option-air .header-inner {
+    flex-wrap: nowrap !important;
+    gap: 8px;
+  }
+  .ess-glass-site .header-actions .btn-header,
+  .option-air .header-actions .btn-header {
+    width: auto !important;
+    max-width: none !important;
+    flex: 0 0 auto !important;
+  }
+  .ess-glass-site .logo { flex: 0 1 auto; min-width: 0; }
+  .ess-glass-site .menu-toggle,
+  .option-air .menu-toggle { flex: 0 0 auto !important; }
+}
+
+/* .header-actions still carried the full-width grid it needed back when it was
+   a stacked block inside the open menu: 358px on a 390px screen, which
+   collapsed the logo to zero and pushed the toggle off the right edge. In the
+   bar it is content-width, pinned right, with the CTA and the toggle together. */
+@media (max-width: 900px) {
+  .ess-glass-site .header-actions,
+  .option-air .header-actions,
+  .ess-glass-site .site-header.menu-open .header-actions,
+  .option-air .site-header.menu-open .header-actions {
+    display: flex !important;
+    width: auto !important;
+    max-width: none !important;
+    flex: 0 0 auto !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    grid-template-columns: none !important;
+    gap: 8px;
+    align-items: center;
+  }
+  /* The logo keeps its size — it was the only shrinkable item in the row. */
+  .ess-glass-site .logo,
+  .option-air .logo { flex: 0 0 auto !important; }
+}
+
+/* With the menu open, a .menu-open rule gives .header-actions order:4, which
+   put it after the toggle — so the CTA jumped to the far right and the
+   hamburger sat next to the logo. The bar's order is fixed explicitly instead,
+   in both states: logo, then the CTA and the toggle together on the right. */
+@media (max-width: 900px) {
+  .ess-glass-site .header-inner > .logo,
+  .option-air .header-inner > .logo { order: 0 !important; }
+  .ess-glass-site .header-inner > .header-menu-content,
+  .option-air .header-inner > .header-menu-content { order: 1 !important; }
+  .ess-glass-site .header-inner > .header-actions,
+  .option-air .header-inner > .header-actions { order: 2 !important; }
+  .ess-glass-site .header-inner > .menu-toggle,
+  .option-air .header-inner > .menu-toggle { order: 3 !important; }
+}
+
+/* ==========================================================================
+   v89 — the bar keeps one height, and the scrollbars are hidden
+
+   Opening the menu shrank the bar from 68px to 62px, because a v37-era rule,
+   `.option-air .site-header.menu-open .header-inner`, is (0,4,0) and beat the
+   (0,2,0) rule v82 used to set the flat bar's height. The bar is pinned to one
+   height in both states, at a specificity that clears it.
+
+   Scrollbars are hidden site-wide at the client's request. Scrolling itself is
+   untouched — wheel, touch, keyboard and the scroll-anchored orange progress
+   bar at the top all still work; only the native track is not painted.
+   ========================================================================== */
+
+.ess-glass-site .site-header .header-inner,
+.ess-glass-site .site-header.menu-open .header-inner,
+.ess-glass-site .site-header.is-small .header-inner,
+.option-air .site-header .header-inner,
+.option-air .site-header.menu-open .header-inner,
+.option-air .site-header.is-small .header-inner {
+  min-height: 68px !important;
+  padding: 0 var(--gutter) !important;
+  flex-wrap: nowrap !important;
+}
+
+/* ------------------------------------------------------- scrollbars --- */
+
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar { width: 0; height: 0; }
+
+/* The panels that scroll inside the page hide theirs too. */
+.ess-glass-site :is(.header-menu-content, .legal-toc, .module-tabs, .mq-wrap,
+                    .module-panel, .board, .wizard) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.ess-glass-site :is(.header-menu-content, .legal-toc, .module-tabs, .mq-wrap,
+                    .module-panel, .board, .wizard)::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* ==========================================================================
+   v91 — one dark, orange for the accents, no stray blue text
+
+   Three things the client asked for, and a colour audit of the rendered pages
+   to find them. Every text and background colour actually painted on six
+   pages was collected and grouped; what follows is what that turned up.
+
+   1. ONE DARK. The footer is --navy-950 (#0B3046) but the dark panels were
+      four different navies: #0B3046 on the outcomes band, #123F55 on the CTA
+      strips and the story panel, #1A5772 as the CTA gradient's second stop,
+      and #0b2a3a on the product hero. They all take the footer's navy now.
+
+   2. THE VIVID BLUES GO ORANGE. #5BBDE4, #3D9BC7 and #9CD8F0 were still
+      carrying decoration — the footer phone, the industry tags and badges,
+      the quote mark, the hero pips, the big figures. Orange is the accent
+      colour, so those are orange.
+
+      Left blue on purpose: the op-card's progress bars and its "Dispatched"
+      chip. That card is a simulated product screen and those are data, not
+      decoration — orange there would read as a warning on every row.
+
+   3. STRAY BLUE TEXT. #5C7483, #5F7482, #516B7C and #0D3550 were blue-tinted
+      greys and near-navies left over from earlier passes, on about 55 nodes
+      of body copy. They join the grey ramp and the one navy.
+   ========================================================================== */
+
+/* ------------------------------------------------- 1. a single dark --- */
+
+.ess-glass-site :is(.callout-strip, .pricing-cta, .pricing-card.featured,
+                    .chain-panel, .story-panel, .outcome-band, .trade-card,
+                    .voice-avatar, .product-switch-mark) {
+  background: var(--navy-950) !important;
+  background-image: none !important;
+}
+.ess-glass-site .trade-card.is-primary {
+  background: var(--navy-950) !important;
+  border-color: rgba(91,189,228,.22) !important;
+}
+.ess-glass-site .cta-band {
+  background:
+    radial-gradient(800px 400px at 90% -50%, rgba(239,108,23,.20), transparent 60%),
+    var(--navy-950) !important;
+}
+.ess-glass-site main > .product-hero { background: var(--navy-950) !important; }
+.ess-glass-site .product-hero-photo::after {
+  background:
+    linear-gradient(90deg, rgba(11,48,70,.97) 0%, rgba(11,48,70,.93) 38%, rgba(11,48,70,.58) 66%, rgba(11,48,70,.2) 100%),
+    linear-gradient(0deg, rgba(11,48,70,.55) 0%, transparent 45%) !important;
+}
+.ess-glass-site main > .subhero:has(.subhero-media img) .subhero-media::after {
+  background:
+    linear-gradient(90deg, rgba(11,48,70,.97) 0%, rgba(11,48,70,.93) 38%, rgba(11,48,70,.58) 66%, rgba(11,48,70,.2) 100%),
+    linear-gradient(0deg, rgba(11,48,70,.55) 0%, transparent 45%) !important;
+}
+@media (max-width: 900px) {
+  .ess-glass-site main > .subhero:has(.subhero-media img) .subhero-media::after {
+    background: linear-gradient(0deg, rgba(11,48,70,.95) 34%, rgba(11,48,70,.74) 100%) !important;
+  }
+}
+
+/* --------------------------------------- 2. the accents are orange --- */
+
+.ess-glass-site .site-footer .footer-phone { color: #FFAD73 !important; }
+.ess-glass-site .site-footer .footer-phone:hover { color: #FFFFFF !important; }
+
+.ess-glass-site .trade-tag { color: #FFAD73 !important; }
+.ess-glass-site .trade-badge {
+  background: rgba(239,108,23,.18) !important;
+  border-color: rgba(239,108,23,.42) !important;
+  color: #FFC79B !important;
+}
+
+.ess-glass-site .voice-mark { color: var(--ess-orange) !important; }
+.ess-glass-home .glass-benefits .pip { background: var(--ess-orange) !important; }
+
+/* The big figures were a blue clipped gradient. */
+/* The !important on the `background` shorthand carries to its longhands, so it
+   reset background-clip to border-box and beat a plain `background-clip: text`
+   — the figures painted as solid orange blocks with invisible glyphs. The clip
+   and the fill have to be !important too. */
+.ess-glass-site :is(.outcome-n, .story-figure-n) {
+  background: linear-gradient(90deg, #FFB47A, var(--ess-orange)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+@supports not (background-clip: text) {
+  .ess-glass-site :is(.outcome-n, .story-figure-n) {
+    -webkit-text-fill-color: currentColor;
+    color: #FFAD73 !important;
+  }
+}
+
+/* The chip on a photo hero: an orange plate, dark enough ink to clear AA. */
+.ess-glass-site main > .subhero:has(.subhero-media img) :is(.eyebrow, .brand-line) {
+  background: #FFEBD9 !important;
+  color: #8F3F06 !important;
+}
+
+.ess-glass-home .glass-hero-orb { display: none; }
+
+/* --------------------------------------- 3. no stray blue-grey text --- */
+
+.ess-glass-site :is(.lede, .glass-lede) { color: var(--grey-600) !important; }
+.ess-glass-site :is(.chain-panel, .callout-strip, .pricing-cta, .cta-band,
+                    .outcome-band, .story-panel) .lede {
+  color: rgba(255,255,255,.82) !important;
+}
+.ess-glass-site :is(.glass-title, .h1, h1) { color: var(--navy-950) !important; }
+.ess-glass-site main > .subhero:has(.subhero-media img) :is(h1, .h1) { color: #fff !important; }
+.ess-glass-site .product-hero h1 { color: #fff !important; }
+.ess-glass-site .product-card .trade-mark { color: var(--accent-ink) !important; }
+.ess-glass-site .site-footer .aff-badge { color: #C3D0DC !important; }
+
+/* The last two blue-tinted leftovers the audit turned up: the Why-ESS card
+   copy at #5f7482, and --glass-navy (#0d3550) which the home hero's secondary
+   button still inherits. Plus the small navy chips, so the site really does
+   have one dark rather than two that differ by a shade. */
+.ess-glass-site .advantage p { color: var(--grey-600) !important; }
+.ess-glass-home { --glass-navy: #0B3046; --glass-navy-2: #123F55; }
+.ess-glass-site :is(.op-mark, .product-icon, .a-sm, .logo-mark, .route-loader-mark) {
+  background: var(--navy-950) !important;
+  background-image: none !important;
+}
+
+/* .flow-list paints its dividers by showing its own background through 2px
+   gaps, and it was using a one-off #CEE6F0 rather than the site's hairline. */
+.ess-glass-site :is(.flow-list, .principle-list) { background: var(--sky-50) !important; }
+
+/* ==========================================================================
+   v92 — the dark surface is main's footer colour
+
+   The client asked for the footer's colour from `main`, applied to every
+   section. The declaration that wins the cascade on main is
+
+       .ess-glass-site .site-footer { background: rgba(13,53,76,.94) }
+
+   which composites to #1B4157 over the page ground. That is the dark now, on
+   one token, so the footer and every dark panel are the same colour by
+   construction rather than by four rules agreeing.
+
+   It is held as a solid rather than as the original translucent value: a
+   translucent panel would shift with whatever sits behind it, and these
+   panels sit on white, on the tinted hero and over photographs. The
+   photo scrims keep an rgba ramp of the same colour, since a scrim has to
+   let the picture through.
+
+   Contrast on the new, lighter dark: white 10.8:1, the eyebrow tint 5.9:1,
+   the footer ink 5.0:1, the badge ink 6.9:1, body copy 7.7:1. Two values
+   land in AA-large rather than AA — the footer's meta line (3.45:1) and the
+   dark end of the figure gradient (3.52:1) — both of which are 13px+ or
+   40px+ display type.
+   ========================================================================== */
+
+:root { --surface-dark: #1B4157; }
+
+.ess-glass-site .site-footer,
+.option-air .site-footer {
+  background: var(--surface-dark) !important;
+  background-image: none !important;
+}
+
+.ess-glass-site :is(.callout-strip, .pricing-cta, .pricing-card.featured,
+                    .chain-panel, .story-panel, .outcome-band, .trade-card,
+                    .trade-card.is-primary, .voice-avatar, .product-switch-mark,
+                    .op-mark, .product-icon, .a-sm, .logo-mark,
+                    .route-loader-mark) {
+  background: var(--surface-dark) !important;
+  background-image: none !important;
+}
+.ess-glass-site .cta-band {
+  background:
+    radial-gradient(800px 400px at 90% -50%, rgba(239,108,23,.18), transparent 60%),
+    var(--surface-dark) !important;
+}
+.ess-glass-site main > .product-hero { background: var(--surface-dark) !important; }
+
+/* A scrim has to show the photograph through it, so it stays an rgba ramp —
+   of the same colour the solid panels use. */
+.ess-glass-site .product-hero-photo::after,
+.ess-glass-site main > .subhero:has(.subhero-media img) .subhero-media::after {
+  background:
+    linear-gradient(90deg, rgba(13,53,76,.96) 0%, rgba(13,53,76,.92) 38%, rgba(13,53,76,.56) 66%, rgba(13,53,76,.18) 100%),
+    linear-gradient(0deg, rgba(13,53,76,.55) 0%, transparent 45%) !important;
+}
+@media (max-width: 900px) {
+  .ess-glass-site main > .subhero:has(.subhero-media img) .subhero-media::after {
+    background: linear-gradient(0deg, rgba(13,53,76,.95) 34%, rgba(13,53,76,.74) 100%) !important;
+  }
+}
+
+/* The footer's meta line was tuned against a darker ground. */
+.ess-glass-site .site-footer .footer-bottom-inner,
+.ess-glass-site .site-footer .footer-bottom-inner :is(span, a),
+.ess-glass-site .site-footer .footer-flag { color: #96ACBF !important; }
+.ess-glass-site .site-footer .footer-bottom-inner a:hover { color: #FFFFFF !important; }
+
+/* ==========================================================================
+   v93 — the numbered list is one panel again
+
+   .flow-list and .principle-list are built as a panel whose own background
+   shows through narrow gaps to draw the dividers between rows. A glass-era
+   rule had made the rows 80% white and given them an 18px radius, and widened
+   the gap to 10px — so instead of a hairline the parent's pale blue showed
+   both in the gaps and straight through the rows, framing every line in blue.
+
+   The rows are opaque and square-edged again and the gap is a hairline, so it
+   reads as one white panel with dividers, which is what the markup is for.
+   ========================================================================== */
+
+.ess-glass-site :is(.flow-list, .principle-list) {
+  gap: 1px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: var(--radius-lg) !important;
+  background: var(--sky-50) !important;
+  background-image: none !important;
+  border: 1px solid var(--sky-50) !important;
+  box-shadow: var(--ess-soft-shadow);
+}
+.ess-glass-site :is(.flow-list, .principle-list) > div {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: 18px 22px !important;
+  align-items: start;
+}
+.ess-glass-site :is(.flow-list, .principle-list) > div > b {
+  color: var(--accent-ink) !important;
+  font-variant-numeric: tabular-nums;
+}
+.ess-glass-site :is(.flow-list, .principle-list) > div > span {
+  color: var(--grey-700) !important;
+}
+
+/* ==========================================================================
+   v94 — the header and the menu panel join the new scheme
+
+   The colour passes had covered the page but not the chrome. An audit of the
+   header in both states, desktop and with the panel open, found it still on
+   the old palette:
+
+     nav-link                 #315B6E / #31596D   blue-tinted ink
+     nav-link.is-active       rgba(91,189,228,.11) vivid blue highlight
+     nav-sub-badge            #7FD0F0 plate        vivid blue
+     nav-panel-blurb          #6C8494              blue-grey
+     header-login             #345A6B              blue-grey
+     menu-toggle              rgba(238,247,251,.88) blue-tinted chip
+
+   All of it now reads from the grey/navy ramp, with orange for the accent —
+   the same rule the rest of the site follows.
+   ========================================================================== */
+
+.ess-glass-site :is(.nav-link, .nav-parent, .nav-caret),
+.option-air :is(.nav-link, .nav-parent, .nav-caret) {
+  color: var(--grey-700) !important;
+}
+.ess-glass-site :is(.nav-link, .nav-parent):hover,
+.ess-glass-site .nav-link.is-active,
+.ess-glass-site .nav-link[aria-current="page"],
+.ess-glass-site .nav-link[aria-current="location"],
+.option-air .nav-link.is-active,
+.option-air .nav-link[aria-current="page"] {
+  color: var(--navy) !important;
+  background: rgba(239,108,23,.10) !important;
+}
+
+.ess-glass-site .nav-sub-badge {
+  background: #FFEBD9 !important;
+  color: #8F3F06 !important;
+}
+.ess-glass-site .nav-panel-blurb { color: var(--grey-500) !important; }
+.ess-glass-site .nav-sub-label { color: var(--navy) !important; }
+.ess-glass-site .nav-sub-desc { color: var(--grey-600) !important; }
+.ess-glass-site .nav-sub:hover { background: rgba(239,108,23,.08) !important; }
+
+.ess-glass-site .header-login,
+.option-air .header-login { color: var(--navy) !important; }
+.ess-glass-site .header-login:hover { color: var(--accent-ink) !important; }
+
+.ess-glass-site .menu-toggle,
+.option-air .menu-toggle {
+  background: rgba(243,245,247,.9) !important;
+  border-color: rgba(18,63,85,.10) !important;
+}
+.ess-glass-site .menu-toggle:hover { background: rgba(239,108,23,.10) !important; }
+.ess-glass-site .menu-toggle span { background: var(--surface-dark) !important; }
+
+/* The panel's own rows, at the width where the panel exists. */
+@media (max-width: 900px) {
+  .ess-glass-site .site-header.menu-open .header-menu-content .nav-link,
+  .option-air .site-header.menu-open .header-menu-content .nav-link {
+    color: var(--grey-700) !important;
+  }
+  .ess-glass-site .site-header.menu-open .header-menu-content .nav-link:hover,
+  .ess-glass-site .site-header.menu-open .header-menu-content .nav-link.is-active,
+  .option-air .site-header.menu-open .header-menu-content .nav-link:hover {
+    color: var(--navy) !important;
+    background: rgba(239,108,23,.10) !important;
+  }
+  .ess-glass-site .header-panel-actions .header-login { color: var(--navy) !important; }
+  .ess-glass-site .header-panel-actions a:hover { background: rgba(239,108,23,.08) !important; }
+}
+
+/* ==========================================================================
+   v95 — the accents the earlier passes missed
+
+   An HSL scan of the whole sheet turned up 109 vivid-blue declarations. Most
+   are already overridden by a later layer; these are the ones that were still
+   painting, found by checking each against what actually wins:
+
+     .product-pill                    #7fd0f0 plate      features hero
+     .product-switch-card.is-current  rgba(59,170,214,.5) border
+     .advantage::before               #62bade             the Why-ESS card rules
+     .nav-panel                       rgba(91,189,228,.28) mobile menu's left bar
+     .nav-sub.is-active               rgba(91,189,228,.16)
+     .chain-card / .chain-step        rgba(156,216,240,…) borders and the 01 chip
+     .footer-title                    rgba(156,216,240,.16) heading underline
+     .trade-card.is-primary           rgba(91,189,228,.22) border
+     focus rings, input focus         rgba(61,155,199,…)
+     .sweep                           rgba(156,216,240,.28) the ERP mock
+
+   Left blue on purpose: the pale hero wash (rgba(91,189,228,.09-.16)), which
+   is the page's light ground rather than an accent, and the op-card's
+   "Dispatched" chip, which is data.
+   ========================================================================== */
+
+.ess-glass-site .product-pill,
+.product-pill {
+  background: #FFEBD9 !important;
+  color: #8F3F06 !important;
+}
+.ess-glass-site .product-switch-card.is-current {
+  border-color: rgba(239,108,23,.45) !important;
+}
+
+.ess-glass-site .advantage::before,
+.option-air .advantage::before {
+  background: var(--ess-orange) !important;
+  background-image: none !important;
+}
+
+/* The chain panel: hairlines on navy, and the step chip. */
+.ess-glass-site .chain-card { border-color: rgba(255,255,255,.12) !important; }
+.ess-glass-site .chain-card.is-key { border-color: rgba(239,108,23,.42) !important; }
+.ess-glass-site .chain-step {
+  background: rgba(239,108,23,.16) !important;
+  color: #FFAD73 !important;
+}
+
+.ess-glass-site .site-footer .footer-title {
+  border-bottom-color: rgba(255,255,255,.14) !important;
+}
+.ess-glass-site .trade-card.is-primary { border-color: rgba(239,108,23,.28) !important; }
+.ess-glass-site .sweep { background: rgba(255,255,255,.26) !important; }
+
+/* Focus: the ring is the accent colour like everything else, and still the
+   3px offset ring the v58 pass settled on. */
+.ess-glass-site :is(a, button, .btn, .btn-header, .btn-next, .btn-quiet,
+                    input, select, textarea):focus-visible {
+  outline: 3px solid rgba(239,108,23,.55) !important;
+  outline-offset: 2px;
+}
+.ess-glass-site :is(.field input, .field select, .field textarea,
+                    .simple-form input, .simple-form select):focus {
+  border-color: rgba(239,108,23,.62) !important;
+  box-shadow: 0 0 0 3px rgba(239,108,23,.12) !important;
+}
+
+/* The mobile panel's left accent bar and the active sub-row. */
+@media (max-width: 900px) {
+  .ess-glass-site .nav-panel,
+  .option-air .nav-panel { border-left-color: rgba(239,108,23,.30) !important; }
+}
+.ess-glass-site .nav-sub.is-active,
+.option-air .nav-sub.is-active { background: rgba(239,108,23,.12) !important; }
+
+/* The "Explore …" link is the card's closing action, so it belongs on the
+   bottom edge, level across the row, rather than wherever its own list
+   happens to end. The sheet already does this for .feature-page-card and
+   .story-full; .product-card needs to be a column for it to work. */
+.ess-glass-site .product-card {
+  display: flex;
+  flex-direction: column;
+}
+.ess-glass-site .product-card .arrow-link {
+  margin-top: auto;
+  padding-top: 22px;
+}
+.ess-glass-site .product-card .tick-list { margin-bottom: 0; }
+
+/* ==========================================================================
+   v97 — the last accents, from a 24-page render audit
+
+   The audit's own filter flags #1B4157 as a blue, which it technically is —
+   that is the unified dark surface, so most of its 45 hits were correct. What
+   was genuinely still on the old palette:
+
+     body links                 --teal-600 #2A7CA3   legal, login, features, demo
+     .resource-band             #164E66              a dark panel not in the set
+     the booking wizard         --teal-500/-700      rail, slot, chip, timeline
+     .channel-label             #2A7CA3
+
+   Still blue by decision, so the audit will keep reporting them:
+     - the pale hero wash, rgba(91,189,228,.16) — the page's light ground
+     - .op-status.is-disp and the .mock-window chart bars — simulated product
+       screens, where those are data rather than decoration
+   ========================================================================== */
+
+.ess-glass-site :is(.legal-content, .legal-layout, .login-card, .login-option,
+                    .channel-card, .faq-body, .section-foot, .small,
+                    .chain-note, .story-attrib) a:not(.btn),
+.ess-glass-site main :is(p, li, dd) a:not(.btn) {
+  color: var(--accent-ink) !important;
+  font-weight: 600;
+}
+.ess-glass-site :is(.legal-content, .legal-layout, .login-card, .channel-card,
+                    .faq-body) a:not(.btn):hover {
+  color: var(--accent-ink-deep) !important;
+}
+/* Links on a dark panel stay light — they were already handled, keep them. */
+.ess-glass-site :is(.chain-panel, .callout-strip, .pricing-cta, .cta-band,
+                    .outcome-band, .story-panel, .resource-band) a:not(.btn) {
+  color: #FFC79B !important;
+}
+
+.ess-glass-site .resource-band {
+  background: var(--surface-dark) !important;
+  background-image: none !important;
+}
+
+/* The booking wizard on contact-demo.html. */
+.ess-glass-site:not(.demo-page) :is(.timeline-n, .slot, .channel-label) { color: var(--accent-ink) !important; }
+.ess-glass-site:not(.demo-page) .chip { border-color: rgba(239,108,23,.40) !important; color: var(--accent-ink) !important; }
+.ess-glass-site:not(.demo-page) .rail-dot { border-color: rgba(239,108,23,.45) !important; }
+.ess-glass-site:not(.demo-page) .rail-fill {
+  background: linear-gradient(90deg, #FFB47A, var(--ess-orange)) !important;
+}
+.ess-glass-site:not(.demo-page) .dot-live { background: var(--ess-orange) !important; }
+
+/* The last three the audit pinned down by element path:
+   .badge span on the demo page, the booking wizard's own .progress bar (the
+   sibling of .rail-fill, which v97 caught), and the .mock-row placeholder
+   bars — those stand in for text rather than data, so they go neutral. The
+   .mock-chart bars stay in the ESS blue: that window is a simulated product
+   screen and a chart drawn entirely in the CTA colour reads as an alert.
+   Also pin .logo's inherited link colour, which an <img> never paints but
+   which kept showing up in the audit. */
+.ess-glass-site:not(.demo-page) .badge,
+.ess-glass-site:not(.demo-page) .badge span { color: var(--accent-ink) !important; }
+.ess-glass-site:not(.demo-page) .progress > span {
+  background: linear-gradient(90deg, #FFB47A, var(--ess-orange)) !important;
+}
+.ess-glass-site .mock-row :is(.k, .v, .p) { background: var(--grey-200) !important; }
+.ess-glass-site .logo { color: inherit; }
+
+/* ==========================================================================
+   v98 — the booking page keeps its original colours
+
+   The client asked for the demo page's own palette back. Rather than re-type
+   the old values from memory, contact-demo.html carries a `demo-page` body
+   class and the v97 accent overrides are scoped `:not(.demo-page)` — so the
+   rules that were already in the sheet apply again and the page is exactly
+   what it was: the step badge, the progress rail, the timeline numbers, the
+   slot times, the chips and the live dot all back in the ESS blue.
+
+   The brand CTA is unaffected: Continue / Book a demo were orange before this
+   pass and still are.
+
+   Two things on that page are deliberately NOT reverted, since they belong to
+   the sitewide system rather than to this section: the focus ring on its form
+   fields, and body links inside its FAQ answers. Say the word if those should
+   go back too.
+   ========================================================================== */
+
+/* ==========================================================================
+   v99 — the client's new hero photographs
+
+   The new set is 16:9 (1672x941) where the retired set was 4:3 (1000x750),
+   and the people in them stand high in the frame. v86 bleeds every hero photo
+   across its band with object-fit:cover and a focal point of 70% 50%, which
+   on a 3:1 band crops ~21% off the top — enough to take the hard hats and
+   heads off every one of the new photos.
+
+   Raising the focal point to 30% keeps the faces and leaves the floor, desks
+   and tools to be cropped instead. The horizontal 70% was there to push the
+   subject out from under the scrim; with the wider source the whole width is
+   visible at desktop, so it only reads below 900px, where 50% frames these
+   photos' centre subject better than 70% did.
+
+   Keyed on [width="1672"] — the new set's intrinsic width — so the seven
+   heroes still on the old 4:3 photographs keep exactly the framing they have
+   today. When those are replaced, this selector picks them up on its own.
+   ========================================================================== */
+
+.ess-glass-site main > .subhero:has(.subhero-media img) .subhero-media img[width="1672"],
+.ess-glass-site .product-hero-photo img[width="1672"] {
+  object-position: 50% 30% !important;
+}
+
+/* ==========================================================================
+   v100 — the header's frosted glass belongs to the bar, not to the column
+
+   The bar read as three vertical strips: a 1240px white middle with a greyer
+   band either side of it, the seam landing exactly on the shell edges. Two
+   rules that both predate v82 were splitting the treatment in two:
+
+     L1537  .modern-site .site-header       backdrop-filter: none !important
+     L3450  .ess-glass-site .site-header .header-inner
+                                            backdrop-filter: blur(18px) saturate(118%)
+
+   v82 already asks for the opposite — blur on the full-width `.site-header`,
+   none on `.header-inner` — but loses both ways: L1537 carries `!important`,
+   and L3450 is (0,3,0) against v82's (0,2,0), so it wins on specificity
+   despite coming first in the sheet. The result is that the glass is painted
+   on `.header-inner`, which is a `.wrap` and therefore 1240px wide, while the
+   bar that spans the viewport has no filter at all. Below the shell edges the
+   85%-white bar shows the scrolled content through unfiltered; inside them it
+   shows it blurred and saturated. At the top of a page nothing is behind the
+   header and both halves are plain white, which is why this only appears once
+   the page is scrolled.
+
+   To be precise about what was wrong: `.header-inner` never carried a
+   background. L7335 already set it `transparent !important` and beat the
+   pill-era `rgba(255,255,255,.80)` and `.76` on source order at equal
+   specificity. The seam was the *filter alone*, acting on a transparent
+   1240px box sitting over the bar's own 85% white — which is why the middle
+   read lighter and more saturated rather than differently coloured. The
+   `background: transparent !important` below is therefore defensive, not
+   corrective: it keeps any future background off the column.
+
+   After this, only the full-width element paints, so a seam is no longer
+   expressible. The sheet already does exactly this one band further down —
+   L6966 puts the logo bar's white and hairlines on `main > .trust` and L6971
+   strips them off `.trust-inner`. The header was the one place that drifted.
+
+   L1537's block was titled "header scroll stability" and dropped the filter
+   to stop repaint flicker on what was then a floating pill; its stabilisers —
+   transform: translateZ(0), backface-visibility: hidden — are still in force
+   on the same element.
+
+   Only `.is-small` actually needs the second selector: the `!important` rule
+   it has to beat, L1541, is `.modern-site .site-header.is-small` and names no
+   other state, so the first selector's (0,2,0) already wins for `.menu-open`.
+   `.menu-open` is listed with it to keep the two states reading as one pair.
+   ========================================================================== */
+
+:is(.ess-glass-site, .ess-glass-home, .option-air) .site-header,
+:is(.ess-glass-site, .ess-glass-home, .option-air) .site-header:is(.is-small, .menu-open) {
+  -webkit-backdrop-filter: saturate(180%) blur(14px) !important;
+  backdrop-filter: saturate(180%) blur(14px) !important;
+}
+
+:is(.ess-glass-site, .ess-glass-home, .option-air) .site-header .header-inner,
+:is(.ess-glass-site, .ess-glass-home, .option-air) .site-header:is(.is-small, .menu-open) .header-inner {
+  background: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ==========================================================================
+   v101 — affiliations: an AEMA badge that is also a link
+
+   The client's review of the live site's Affiliations row crossed out three
+   of the five marks — Elevator Conference of New York, Capterra and
+   TransNational — kept NAEC, and asked for AEMA (https://aema.com/) to be
+   added. The rebuild carried no logo row; it carried the claim as text badges
+   in the footer of every page, and two of those badges, NAESA and IDA, appear
+   nowhere in the client's own materials. They are gone.
+
+   One badge is now an <a>. `.aff-badge` is a class selector, so the chip
+   styling applies to the anchor unchanged; what an anchor adds is an
+   underline and a hover, which the chip has to answer for itself.
+   ========================================================================== */
+
+.ess-glass-site a.aff-badge {
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+.ess-glass-site .site-footer a.aff-badge:hover,
+.ess-glass-site .site-footer a.aff-badge:focus-visible {
+  border-color: rgba(255, 255, 255, .42) !important;
+  color: #FFBF8F !important;
+}
+
+/* ==========================================================================
+   v102 — the Affiliations row is back, and it is three wide
+
+   The client asked for the section on the home page, the way the live site
+   carries it. The grid classes survive from the pre-rebuild sheet but were
+   written for the live site's five marks; the reviewed list is three, so the
+   track count and the card proportions are restated here.
+
+   All three cards carry a real mark. The AEMA logo could not be fetched —
+   Cloudflare answers every path on aema.com with 403, favicon included, to
+   curl and to a headless browser alike — so the client supplied it directly.
+   Its card is the only one that links out, since https://aema.com/ is the one
+   URL they gave.
+   ========================================================================== */
+
+.ess-glass-site .affil-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.ess-glass-site .affil-logo-card {
+  min-height: 170px;
+  gap: 8px;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius);
+  background: #FFFFFF;
+  text-decoration: none;
+  text-align: center;
+  align-content: center;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.ess-glass-site a.affil-logo-card:hover,
+.ess-glass-site a.affil-logo-card:focus-visible {
+  border-color: var(--ess-orange);
+  box-shadow: 0 10px 28px rgba(18, 63, 85, .08);
+}
+.ess-glass-site .affil-logo-card img {
+  max-width: 150px;
+  max-height: 120px;
+  width: auto;
+  height: auto;
+  mix-blend-mode: multiply;   /* the live site's marks are JPEGs on white */
+}
+@media (max-width: 760px) {
+  .ess-glass-site .affil-grid { grid-template-columns: 1fr; }
+  .ess-glass-site .affil-logo-card { min-height: 140px; }
+}
+
+/* ==========================================================================
+   v103 — a tall logo at the top of the page, a compact bar once you scroll
+
+   The client asked for the header logo to match their current site, which
+   renders it at 111px (style="height: 111px" on logo-final-210x104.jpg), and
+   for the whole bar to collapse on scroll the way that site's does. The
+   rebuild had neither: `.logo img` resolved to 42px in a bar pinned to 68px,
+   and js/site.js's initHeader did nothing but strip `is-small`, so no scroll
+   state existed at all. The handler now sets `is-small` past 28px of scroll.
+
+   v89 pinned `.header-inner` to one height across the plain, `.menu-open` and
+   `.is-small` states at (0,4,0) with `!important`, because opening the mobile
+   menu used to resize the bar. That still has to hold — the bar must not move
+   when the menu opens — but it can no longer be one height for all three, so
+   the rule is restated per scroll state: `.menu-open` follows whichever scroll
+   state is current, which keeps the menu from changing the height while
+   letting the scroll do so.
+
+   The SVG is a 154.8 x 78.33 lockup, very close to 2:1, so 111px tall puts it
+   at ~219px wide against the live site's ~224px.
+
+   Below 1100px the logo steps down rather than holding 111px: the nav and the
+   CTA need the width, and a bar a seventh of a phone screen tall is not worth
+   the mark. The proportion — tall at rest, compact scrolled — is kept at every
+   width.
+   ========================================================================== */
+
+/* -------------------------------------------------------------- at rest --- */
+.ess-glass-site .site-header .logo img,
+.option-air .site-header .logo img { height: 79px !important; }
+
+.ess-glass-site .site-header .header-inner,
+.ess-glass-site .site-header.menu-open .header-inner,
+.option-air .site-header .header-inner,
+.option-air .site-header.menu-open .header-inner { min-height: 100px !important; }
+
+/* ------------------------------------------------------------- scrolled --- */
+.ess-glass-site .site-header.is-small .logo img,
+.option-air .site-header.is-small .logo img { height: 42px !important; }
+
+.ess-glass-site .site-header.is-small .header-inner,
+.ess-glass-site .site-header.is-small.menu-open .header-inner,
+.option-air .site-header.is-small .header-inner,
+.option-air .site-header.is-small.menu-open .header-inner { min-height: 69px !important; }
+
+/* ----------------------------------------------------------- the change --- */
+.ess-glass-site .site-header .logo img,
+.option-air .site-header .logo img { transition: height 240ms ease !important; }
+.ess-glass-site .site-header .header-inner,
+.option-air .site-header .header-inner { transition: min-height 240ms ease !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ess-glass-site .site-header .logo img,
+  .option-air .site-header .logo img,
+  .ess-glass-site .site-header .header-inner,
+  .option-air .site-header .header-inner { transition: none !important; }
+}
+
+/* ---------------------------------------------------------- narrower --- */
+@media (max-width: 1100px) {
+  .ess-glass-site .site-header .logo img,
+  .option-air .site-header .logo img { height: 68px !important; }
+  .ess-glass-site .site-header .header-inner,
+  .ess-glass-site .site-header.menu-open .header-inner,
+  .option-air .site-header .header-inner,
+  .option-air .site-header.menu-open .header-inner { min-height: 90px !important; }
+}
+
+@media (max-width: 900px) {
+  .ess-glass-site .site-header .logo img,
+  .option-air .site-header .logo img { height: 58px !important; }
+  .ess-glass-site .site-header .header-inner,
+  .ess-glass-site .site-header.menu-open .header-inner,
+  .option-air .site-header .header-inner,
+  .option-air .site-header.menu-open .header-inner { min-height: 84px !important; }
+
+  .ess-glass-site .site-header.is-small .logo img,
+  .option-air .site-header.is-small .logo img { height: 38px !important; }
+  .ess-glass-site .site-header.is-small .header-inner,
+  .ess-glass-site .site-header.is-small.menu-open .header-inner,
+  .option-air .site-header.is-small .header-inner,
+  .option-air .site-header.is-small.menu-open .header-inner { min-height: 62px !important; }
+}
+
+/* --- v103 fix: the scrolled logo was being painted white ------------------
+   L1264 carries `.modern-site .logo img, .modern-site .site-header.is-small
+   .logo img { filter: brightness(0) invert(1) }` — a white-out from when the
+   scrolled bar was navy (L1255, background: rgba(18,63,85,.97)). L1564's
+   `.option-air .logo img { filter: none }` undid it, but only at (0,2,1): the
+   `.is-small` arm is (0,4,1) and kept winning. Nothing ever set `is-small`,
+   because initHeader only stripped it, so the white logo was never seen. The
+   moment v103 gave the bar a scroll state the logo turned white on a white
+   bar and disappeared. This closes the arm L1564 missed. */
+
+.ess-glass-site .site-header.is-small .logo img,
+.option-air .site-header.is-small .logo img { filter: none !important; }
+
+/* ==========================================================================
+   v104 — the all-features page
+
+   The client gave a list of nineteen features and asked for a page that lists
+   them with a rail down the left, the way the policy pages read, but with
+   short titles in the rail.
+
+   So the page reuses the site's existing "long document with a sticky
+   contents rail" pattern rather than inventing a second one: .legal-layout,
+   .legal-toc and .legal-content, which js/site.js already builds a table of
+   contents for. The names say "legal" because the two policy pages were the
+   first to need it; the pattern is not legal-specific. Each section carries a
+   short data-toc-label, which the generator now prefers over the heading, so
+   the rail reads "Projects & job costing" while the heading keeps the
+   client's own "Project Management and Job Costing".
+
+   Most of that pattern is declared unscoped and already applies here. What
+   follows is only the handful of rules the sheet scopes to `.legal-page`,
+   restated for this page so it does not have to borrow that body class and
+   the rest of what rides on it.
+   ========================================================================== */
+
+.ess-glass-site.all-features-page .legal-subhero .subhero-inner {
+  grid-template-columns: 1fr !important;
+  min-height: 300px !important;
+}
+.ess-glass-site.all-features-page .legal-layout {
+  grid-template-columns: minmax(180px, 230px) minmax(0, 760px);
+  gap: 38px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* The rail is a jump list, so every target has to clear the sticky bar. 100px
+   is the bar at rest; it is 69px once you have scrolled, which is the state
+   any in-page jump actually lands in, so this leaves a little air. */
+.ess-glass-site.all-features-page .legal-content section { scroll-margin-top: 92px; }
+
+/* Nineteen entries is long enough that the rail needs to scroll on its own
+   rather than run past the bottom of a laptop screen. */
+.ess-glass-site.all-features-page .legal-toc {
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.ess-glass-site.all-features-page .legal-toc::-webkit-scrollbar { width: 0; height: 0; }
+
+.ess-glass-site.all-features-page .legal-content h2 {
+  font-size: 21px;
+  letter-spacing: -.01em;
+}
+.ess-glass-site.all-features-page .legal-content section { margin-bottom: 12px; }
+
+@media (max-width: 900px) {
+  .ess-glass-site.all-features-page .legal-layout { grid-template-columns: 1fr; gap: 24px; }
+  .ess-glass-site.all-features-page .legal-toc { max-height: none; overflow: visible; }
+  .ess-glass-site.all-features-page .legal-content section { scroll-margin-top: 78px; }
+}
+
+/* ==========================================================================
+   v105 — the Features panel: one standout entry, and a rail that fits
+
+   Two things the client saw in one look.
+
+   1. The panel read as "everything is selected". Only one entry actually
+      carried `is-active` — "View all features", the one whose href is the page
+      you are on — but `.nav-sub.is-active` is a pale blue wash that is hard to
+      tell from the plain state, and the other five are anchors into that same
+      page. render-header now leaves the panel unmarked whenever the group's own
+      landing page is open: the parent nav link already carries that state, so
+      the panel just lists.
+
+   2. "View all features" looked like a sixth feature. It is the way out of the
+      list, so it gets the accent colour and an arrow rather than the same navy
+      as its neighbours. --accent-ink is the AA-safe orange from the v56 ledger
+      (#B4530A, 5.02:1 on white), so this stays readable as text.
+
+   3. The contents rail was stuck at `top: 132px`, a figure from when the header
+      was a floating pill inset from the top of the window. The bar is 69px once
+      you have scrolled, which is the state you are in while reading, so 132px
+      threw away 63px before the list even started — and with `max-height:
+      calc(100vh - 140px)` a nineteen-item rail lost 147px off the bottom on a
+      700px viewport. Since v89 hides scrollbars site-wide there was nothing to
+      show it had been clipped. Top and max-height are now derived from the bar
+      that is actually there, and this page's rail is tightened so nineteen
+      entries fit a laptop without scrolling at all.
+   ========================================================================== */
+
+/* ------------------------------------------------------------- the rail --- */
+/* 69px is the scrolled bar; 16px is the gap it reads with. */
+.ess-glass-site .legal-toc { top: 85px; }
+
+.ess-glass-site.all-features-page .legal-toc {
+  max-height: calc(100vh - 104px);
+  padding: 12px;
+}
+.ess-glass-site.all-features-page .legal-toc nav { gap: 1px; }
+.ess-glass-site.all-features-page .legal-toc a {
+  padding: 4px 9px;
+  font-size: 12.5px;
+}
+.ess-glass-site.all-features-page .legal-toc-title { margin-bottom: 8px; }
+
+@media (max-width: 900px) {
+  .ess-glass-site .legal-toc { top: 78px; }
+}
+
+/* ==========================================================================
+   v106 — one vertical column, and the way out on the right edge
+
+   The client asked for the panel to read as a single column rather than the
+   two-up grid, and for "View all features" to sit at the right edge of the
+   popup instead of being a seventh tile in the list.
+
+   So render-header lifts any child marked `standout` out of the list into a
+   head row: the panel's blurb on the left, the exit link on the right. That
+   row is the only place a standout child can appear now, which is why v105's
+   `.nav-sub.is-standout` styling has gone with it — nothing could reach it.
+
+   The `wide` two-column variant is no longer emitted. Its rule is left in the
+   sheet at .nav-panel.wide so a panel can have it back by adding the class.
+   ========================================================================== */
+
+.nav-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 0 10px;
+  padding: 0 6px 10px;
+  border-bottom: 1px solid var(--slate-200);
+}
+.nav-panel-head .nav-panel-blurb { margin: 0; }
+
+.nav-panel-exit {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--accent-ink);
+  transition: color 160ms ease;
+}
+.ess-glass-site .nav-panel-exit { color: var(--accent-ink) !important; }
+.nav-panel-exit:hover,
+.nav-panel-exit:focus-visible { color: var(--accent-ink-deep); }
+.ess-glass-site .nav-panel-exit:hover,
+.ess-glass-site .nav-panel-exit:focus-visible { color: var(--accent-ink-deep) !important; }
+
+/* One column needs a little more width than a two-up cell had. */
+.nav-panel { min-width: 320px; }
+
+@media (max-width: 900px) {
+  /* The blurb is hidden in the mobile menu, so the row is just the exit link. */
+  .nav-panel-head {
+    justify-content: flex-end;
+    margin-bottom: 6px;
+    padding: 0 4px 8px;
+  }
+  .nav-panel { min-width: 0; }
+}
+
+/* ==========================================================================
+   v107 — half the top padding on the home hero
+
+   The home hero's inner column sat on --hero-pad-top, clamp(44px, 4.6vw,
+   76px), which v82 gave to every first-band inner at (0,4,0) with
+   !important. The client asked for half of it on .glass-hero-inner only, so
+   this matches that specificity, comes later, and divides the token rather
+   than restating numbers — the clamp stays the single source, and the
+   subhero, contact hero and product hero keep the full value.
+   ========================================================================== */
+
+.ess-glass-site :is(.glass-hero, .subhero, .contact-hero):first-child .glass-hero-inner,
+.ess-glass-home :is(.glass-hero, .subhero, .contact-hero):first-child .glass-hero-inner {
+  padding-top: calc(var(--hero-pad-top) / 2) !important;
+}
+
+/* ==========================================================================
+   v108 — the three marked phrases in the home hero lede
+
+   The client asked for "Next Level ERP", "Cora" and "We Solve, You Succeed"
+   to read bold and in another colour inside the hero paragraph.
+
+   The client asked for the ESS blue rather than the orange. "Next Level" has
+   no identity in this repo, so the blue has to come from the sheet's own ramp,
+   and the choice is constrained by contrast — this is body copy, so it needs
+   4.5:1, measured against the hero band's palest point (--blue-50, #F2F9FD)
+   rather than against white:
+
+     --blue-500  #3D9BC7   3.13:1   the logo blue — fails
+     --blue-600  #2A7CA3   4.38:1   fails on blue-50, passes only on white
+     --navy-700  #1C5A78   7.09:1   clears AA with room
+     --navy-900  #123F55  10.57:1   clears, but it is the heading colour
+
+   So --navy-700. It still reads as ESS blue, and being two steps off the
+   heading navy the marks read as an accent rather than as stray headings. The
+   brand orange (#EF6C17) is 3.08:1 and is only ever a surface behind white,
+   never text, so it was never an option either.
+
+   Weight is set on the token rather than left to the browser's <b>, because
+   the lede runs at 600 on the variable font and the default bold would be
+   heavier than the rest of the page's emphasis.
+   ========================================================================== */
+
+.ess-glass-site .glass-lede .lede-mark,
+.ess-glass-home .glass-lede .lede-mark {
+  color: var(--navy-700) !important;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   v109 — the booking form is one step
+
+   The three-step wizard — who you are, how the week runs, pick a slot — is now
+   a single form: the identity fields plus one free-text box, submitted once.
+   The chips, the slot picker, the progress bar and the Back button are gone
+   from the markup, and initWizard reads the step count off the DOM instead of
+   assuming three, so the same handler still drives the confirmation pane.
+
+   Two classes are new. `.wizard-alt` is the "or call sales instead" link
+   sitting beside the submit button, and `.field-opt` is the lighter
+   "(optional)" inside a field label. This page keeps its own colours (v98), so
+   the link takes the blue the rest of its chrome uses rather than the sitewide
+   orange.
+   ========================================================================== */
+
+.wizard-alt {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--navy-700);
+  transition: color 160ms ease;
+}
+.wizard-alt:hover,
+.wizard-alt:focus-visible { color: var(--navy-900); }
+.ess-glass-site .wizard-alt { color: var(--navy-700) !important; }
+.ess-glass-site .wizard-alt:hover,
+.ess-glass-site .wizard-alt:focus-visible { color: var(--navy-900) !important; }
+
+/* .field is a grid, so a bare text node and a sibling <span> become separate
+   rows. The question and its "(optional)" are wrapped in one .field-label —
+   the class already carries this label's type — and the qualifier is inline
+   inside it. */
+.field-opt {
+  font-weight: 500;
+  color: var(--grey-500);
+}
+
+/* The foot was a Back/Continue pair pushed apart; it is now a button and a
+   link that belong together. */
+.ess-glass-site.demo-page .wizard-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+/* One step, so the head row carries no progress bar under it. */
+.ess-glass-site.demo-page .wizard-head { margin-bottom: 18px; }
+
+/* ==========================================================================
+   v110 — the booking hero, tightened
+
+   The client asked for the first band to be more compact and explicitly not
+   to copy the spacing from the mockup they sent. The step label and the
+   "takes about 30 seconds" line are gone from the markup with the rest of the
+   wizard chrome, so the form card now opens on its own question.
+
+   The top padding is halved the same way v107 halves the home hero: by
+   dividing --hero-pad-top rather than restating a number, so the clamp stays
+   the one source. The column gaps come down with it — 28px between the three
+   blocks and 14px inside the numbered list were set when the band carried a
+   three-step form beside it and had height to spare.
+   ========================================================================== */
+
+/* v82 sets the top padding at (0,4,0) with !important via
+   `.ess-glass-site :is(.glass-hero,.subhero,.contact-hero):first-child
+   :is(...-inner)`, so this has to carry :first-child too or it loses. */
+.ess-glass-site.demo-page .contact-hero:first-child .contact-hero-inner {
+  padding-top: calc(var(--hero-pad-top) / 2) !important;
+  padding-bottom: 34px !important;
+}
+
+.ess-glass-site.demo-page .contact-intro { gap: 20px; }
+.ess-glass-site.demo-page .timeline { gap: 10px; }
+.ess-glass-site.demo-page .hero-copy { margin-top: 14px; }
+.ess-glass-site.demo-page .contact-hero h1 { margin-bottom: 12px; }
+.ess-glass-site.demo-page .seed-card { padding: 18px 20px; }
+
+@media (max-width: 900px) {
+  .ess-glass-site.demo-page .contact-hero-inner { padding-bottom: 26px !important; }
+  .ess-glass-site.demo-page .contact-intro { gap: 16px; }
+}
+
+/* ==========================================================================
+   v111 — the booking fields: paler placeholders, smaller type, centred card
+
+   Placeholders were the browser default, roughly #757575 at 4.61:1 on the
+   white field. The client asked for paler. #828F9C is 3.30:1 — under the 4.5
+   that body text needs, which is a deliberate trade here: every field carries
+   a persistent visible <label>, so the placeholder is an example rather than
+   the only label, and nothing is conveyed by it alone. It stays above 3:1
+   rather than going to the pale greys that read as an empty box.
+
+   Field type drops 15px -> 14px and the label 13px -> 12.5px, with the input
+   padding brought in to match so the boxes do not keep their old height
+   around smaller text.
+
+   The card is centred against the left column rather than pinned to the top:
+   .contact-hero-inner is a grid at align-items:start, and the two columns
+   differ by about 66px, so the card hung high.
+   ========================================================================== */
+
+.ess-glass-site.demo-page .field input::placeholder,
+.ess-glass-site.demo-page .field textarea::placeholder {
+  color: #828F9C;
+  opacity: 1;               /* Firefox dims placeholders again on top of the colour */
+}
+
+.ess-glass-site.demo-page .field input,
+.ess-glass-site.demo-page .field textarea {
+  font-size: 14px;
+  padding: 10px 13px;
+}
+.ess-glass-site.demo-page .field,
+.ess-glass-site.demo-page .field-label { font-size: 12.5px; }
+
+.ess-glass-site.demo-page .contact-hero:first-child .contact-hero-inner {
+  align-items: center;
+}
+/* .wizard sets align-self:start on itself (L519), which an align-items on the
+   container cannot override — the item's own alignment wins. */
+.ess-glass-site.demo-page .wizard { align-self: center; }

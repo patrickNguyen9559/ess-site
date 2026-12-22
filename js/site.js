@@ -42,11 +42,38 @@
 
   /* ----------------------------------------------- stable floating header --- */
 
+  var headerScrollBound = false;
+
   function initHeader() {
     var header = document.querySelector('[data-header]');
     if (!header) return;
-    // Keep the floating header visually stable while scrolling.
-    header.classList.remove('is-small');
+
+    // The client's current site carries a tall logo at the top of the page and
+    // collapses the whole bar once you start scrolling. `is-small` is the class
+    // the sheet sizes both states from; this is what drives it.
+    //
+    // initHeader runs again on every router content swap, but the <header> is
+    // never replaced — only <main> is — so the listener is bound once and the
+    // state is simply re-applied on each swap.
+    var SHRINK_AT = 28;
+    var ticking = false;
+
+    function apply() {
+      ticking = false;
+      var small = (window.pageYOffset || document.documentElement.scrollTop) > SHRINK_AT;
+      header.classList.toggle('is-small', small);
+    }
+
+    apply();
+
+    if (!headerScrollBound) {
+      headerScrollBound = true;
+      window.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(apply);
+      }, { passive: true });
+    }
   }
 
 
@@ -152,48 +179,75 @@
 
   /* -------------------------------------------------- module tabs --- */
 
+  /* The nine connected modules of Mobile Office Manager, in the order the
+     platform page lists them. Keep this array and the tab buttons on
+     mobile-office-manager.html in step — the buttons carry the index. */
   var MODULES = [
-    {
-      name: 'Scheduling & Dispatching',
-      benefit: 'Send the right tech, not the next name on the list.',
-      pain: 'Dispatch from memory and the truck you send is rarely the closest one. Repeat calls on the same unit get logged as if they were new.',
-      bullets: ['Dispatch on technician location', 'Two-way messaging between office and field', 'Repeat-call recognition on the same unit', 'Drag-and-drop tickets on a colour-coded board']
-    },
-    {
-      name: 'Projects & Contracts',
-      benefit: 'Find out a job is losing money while you can still fix it.',
-      pain: 'On most modernisation jobs the overrun surfaces at close-out, weeks after anything could be done about it.',
-      bullets: ['Live job costing against budget', 'Material, labour and other cost tracking', 'Audit trail and timestamps on every change', 'Templates for work you repeat']
-    },
-    {
-      name: 'Customers',
-      benefit: 'Every unit, every visit, in one record.',
-      pain: 'Service history lives in a filing cabinet, three inboxes and one long-serving dispatcher.',
-      bullets: ['Maintenance history per unit', 'Financial transactions by account', 'Multi-site customers handled properly']
-    },
     {
       name: 'Sales & CRM',
       benefit: 'Quotes stop going cold because nobody followed up.',
-      pain: 'The proposal goes out, the follow-up lands on a sticky note, and the bid is gone.',
-      bullets: ['Opportunity tracking', 'Assigned follow-up tasks', 'Quote and proposal generation', 'Won bids convert straight into projects']
+      pain: 'The proposal goes out, the follow-up lands on a sticky note, and the bid is gone to the OEM.',
+      bullets: ['Opportunity tracking by building and portfolio', 'Assigned follow-up tasks with owners', 'Quote and proposal generation', 'Won bids convert straight into a contract or project'],
+      shot: ['mom-sales', 'Estimate #1997 in Mobile Office Manager: the bid price, the cost build-up and the bill of materials for a new unit']
     },
     {
-      name: 'Inventory & Purchasing',
-      benefit: 'Know what is on the truck before the tech is on site.',
-      pain: 'Parts get bought twice, or a second trip happens because the first one was short a controller board.',
-      bullets: ['Assets across warehouses and locations', 'Full transaction history', 'Purchase orders tied to a project', 'Receive into stock or straight to the job']
+      name: 'Contracts',
+      benefit: 'The MCP book is a record, not a spreadsheet.',
+      pain: 'Coverage, escalators and renewal dates live in three places, so nobody is certain what a customer is actually owed.',
+      bullets: ['Contracts built around unit-level equipment', 'Coverage, exclusions and billing cycle on the record', 'Escalation and renewal dates tracked', 'Contract-level profitability, not just revenue'],
+      shot: ['mom-customer', 'A customer record in Mobile Office Manager: each location with its contract plan and equipment count, and the recurring contracts a tab away']
+    },
+    {
+      name: 'Projects',
+      benefit: 'Find out a modernization is losing money while you can still fix it.',
+      pain: 'On most modernization jobs the overrun surfaces at close-out, weeks after anything could be done about it.',
+      bullets: ['Live job costing against budget', 'Material, labour and other cost tracking', 'Audit trail and timestamps on every change', 'Templates for the installs you repeat'],
+      shot: ['mom-projects', 'The Project Calendar in Mobile Office Manager: a month of projects, filtered by project manager and template']
     },
     {
       name: 'Finance',
-      benefit: 'Bill on the day the work happened.',
+      benefit: 'Close the month, not the office.',
       pain: 'Invoices wait on paperwork that is still in a van, and the cash waits with it.',
-      bullets: ['Automated recurring billing cycles', 'AP and AR accounts', 'Ledger entries and reports', 'Invoice generation and collection']
+      bullets: ['Automated recurring billing for maintenance contracts', 'AP and AR accounts', 'Ledger entries and reports', 'Invoice the same day the work is done'],
+      shot: ['mom-finance', 'Invoice #1997 in Mobile Office Manager: terms, dates and the billing items for labor, equipment and materials']
     },
     {
-      name: 'Reporting',
+      name: 'Inventory',
+      benefit: 'Know what is on the truck before the tech is on site.',
+      pain: 'Parts get bought twice, or a second trip happens because the first one was short a controller board.',
+      bullets: ['Stock across warehouses, trucks and job sites', 'Full transaction history', 'Purchase orders tied to a project', 'Receive into stock or straight to the job'],
+      phone: ['ms7-parts', 'A ticket in Mobile Service with its parts and purchasing and the inventory used on the job']
+    },
+    {
+      name: 'Equipment',
+      benefit: 'Every unit, every visit, in one record.',
+      pain: 'Service history lives in a filing cabinet, three inboxes and one long-serving dispatcher.',
+      bullets: ['Unit-level records by building and car number', 'Maintenance control programme per unit', 'Category test results and due dates', 'Certificates and sign-offs attached to the unit'],
+      phone: ['ms7-ticket', 'A ticket in Mobile Service asking the technician to select the equipment worked on']
+    },
+    {
+      name: 'Scheduling',
+      benefit: 'The inspection calendar stops being a wall chart.',
+      pain: 'Category tests and quarterly MCP visits get planned by memory, and the ones that slip are the ones nobody sees.',
+      bullets: ['Inspection and MCP calendar by unit', 'Recurring visits generated from the contract', 'Due-soon and overdue surfaced before they bite', 'Crew capacity visible while you plan'],
+      shot: ['mom-scheduling', 'The Schedule Board in Mobile Office Manager: four technicians across the day, unassigned tickets and the field map'],
+      phone: ['ms7-rescheduled', 'Mobile Service telling the technician that ticket #2236 was moved to a new time']
+    },
+    {
+      name: 'Dispatch',
+      benefit: 'Send the right tech, not the next name on the list.',
+      pain: 'Dispatch from memory and the truck you send is rarely the closest one. Repeat callbacks on the same unit get logged as if they were new.',
+      bullets: ['Dispatch on real technician location', 'Two-way messaging between office and field', 'Repeat-callback recognition on the same unit', 'Drag-and-drop tickets on a colour-coded board'],
+      shot: ['mom-dispatch', 'The dispatch map in Mobile Office Manager: ticket #2236 with the technician’s route and arrival time'],
+      phone: ['ms7-enroute', 'The same ticket in Mobile Service, with the technician en route']
+    },
+    {
+      name: 'Analytics',
       benefit: 'The numbers you actually check, on one screen.',
       pain: 'The answer is in the system somewhere; getting it out takes someone half a day.',
-      bullets: ['Custom reports', 'Saved dashboards for the figures you watch', 'Internal news for the team', 'Bookmarked sites, documents and reports']
+      bullets: ['Custom reports across contracts, units and crews', 'Saved dashboards for the figures you watch', 'Branch and crew performance', 'Bookmarked sites, documents and reports'],
+      shot: ['mom-dashboard', 'The Mobile Office Manager dashboard: receivables, average deal size, recurring work, incidents, projects by status and new opportunities'],
+      phone: ['ms7-stats', 'Mobile Service totals for the technician: tickets by status and open and completed recurring work for the week']
     }
   ];
 
@@ -207,6 +261,13 @@
     var painEl = document.querySelector('[data-module-pain]');
     var bulletsEl = document.querySelector('[data-module-bullets]');
     var mockEl = document.querySelector('[data-module-mock]');
+    // The screens: Mobile Office Manager (assets/modules/mom-*) and Mobile Service (ms7-*); a module with neither keeps the sketch.
+    var stage = document.querySelector('[data-module-stage]');
+    var appEl = document.querySelector('[data-module-app]');
+    var shotEl = document.querySelector('[data-module-shot]');
+    var sketchEl = document.querySelector('[data-module-sketch]');
+    var phoneEl = document.querySelector('[data-module-phone]');
+    var current = 0;
 
     function show(index) {
       var m = MODULES[index];
@@ -220,6 +281,21 @@
       benefitEl.textContent = m.benefit;
       painEl.textContent = m.pain;
       if (mockEl) mockEl.textContent = m.name;
+      if (stage) {
+        shotEl.hidden = !m.shot;
+        sketchEl.hidden = !!m.shot; // a phone alone still needs the window's height under it
+        if (m.shot) { shotEl.src = 'assets/modules/' + m.shot[0] + '.webp'; shotEl.alt = m.shot[1]; }
+        phoneEl.hidden = !m.phone;
+        if (m.phone) { phoneEl.firstChild.src = 'assets/modules/' + m.phone[0] + '.webp'; phoneEl.firstChild.alt = m.phone[1]; }
+        stage.classList.toggle('is-phone', !m.shot && !!m.phone);
+        appEl.textContent = !m.shot && m.phone ? 'Mobile Service' : 'Mobile Office Manager';
+        if (current !== index && stage.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          stage.animate([{ opacity: 0.35, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
+        }
+      }
+      current = index;
+      var on = tabs[index];
+      tabBar.scrollTo({ left: on.offsetLeft - (tabBar.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
 
       bulletsEl.textContent = '';
       m.bullets.forEach(function (text) {
@@ -232,6 +308,12 @@
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         show(Number(tab.dataset.module));
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-module-step]'), function (b) {
+      b.addEventListener('click', function () {
+        show((current + Number(b.dataset.moduleStep) + MODULES.length) % MODULES.length);
       });
     });
 
@@ -346,6 +428,12 @@
 
     var step = 0;
     var slot = null;
+    // The booking form went from three steps to one. Everything below reads the
+    // step count off the DOM and treats the progress bar, the back button, the
+    // hint and the slot picker as optional, so the same handler drives either
+    // shape without a second code path.
+    var stepCount = steps.length || 1;
+    var last = stepCount - 1;
 
     var HINTS = [
       'We never sell this list.',
@@ -354,22 +442,26 @@
     ];
 
     function canContinue() {
-      return step < 2 || slot !== null;
+      // A slot only gates the final step when there is a slot picker at all.
+      return step < last || !slotGroup || slot !== null;
     }
 
     function render() {
       steps.forEach(function (el) {
         el.hidden = Number(el.dataset.step) !== step;
       });
-      stepLabel.textContent = 'Step ' + (step + 1) + ' of 3';
-      progress.style.width = ((step + 1) / 3 * 100) + '%';
-      backBtn.hidden = step === 0;
-      nextBtn.textContent = step === 2 ? 'Confirm the demo' : 'Continue';
+      if (stepLabel) stepLabel.textContent = 'Step ' + (step + 1) + ' of ' + stepCount;
+      if (progress) progress.style.width = ((step + 1) / stepCount * 100) + '%';
+      if (backBtn) backBtn.hidden = step === 0;
+      // With one step the button keeps whatever the markup called it.
+      if (stepCount > 1) {
+        nextBtn.textContent = step === last ? 'Confirm the demo' : 'Continue';
+      }
       nextBtn.disabled = !canContinue();
       if (hint) {
-        hint.textContent = (step === 2 && slot)
+        hint.textContent = (step === last && slot)
           ? 'Calendar invite sent on confirm.'
-          : HINTS[step];
+          : (HINTS[step] || '');
       }
     }
 
@@ -419,12 +511,15 @@
       var company = form.elements.company.value.trim() || 'Southern Elevator';
       var stack = pickedValues(stackGroup);
 
-      var rows = [
-        ['Who', name + ' · ' + company],
-        ['When', slot ? slot.day + ' · ' + slot.time + ' ET' : 'To be confirmed'],
-        ['Portfolio', pickedValue(fleetGroup) || 'Not specified'],
-        ['Running today', stack.length ? stack.join(', ') : 'Not specified']
-      ];
+      var notes = form.elements.notes ? form.elements.notes.value.trim() : '';
+
+      // Only rows that have something to say — the one-step form collects far
+      // less than the three-step one did, and blank rows read as broken.
+      var rows = [['Who', name + ' · ' + company]];
+      if (slot) rows.push(['When', slot.day + ' · ' + slot.time + ' ET']);
+      if (pickedValue(fleetGroup)) rows.push(['Portfolio', pickedValue(fleetGroup)]);
+      if (stack.length) rows.push(['Running today', stack.join(', ')]);
+      if (notes) rows.push(['To cover', notes]);
 
       summaryEl.textContent = '';
       rows.forEach(function (row) {
@@ -461,7 +556,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!canContinue()) return;
-      if (step === 2) {
+      if (step === last) {
         submit();
       } else {
         step += 1;
@@ -469,10 +564,12 @@
       }
     });
 
-    backBtn.addEventListener('click', function () {
-      step = Math.max(0, step - 1);
-      render();
-    });
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        step = Math.max(0, step - 1);
+        render();
+      });
+    }
 
     resetBtn.addEventListener('click', function () {
       step = 0;
@@ -483,6 +580,153 @@
     });
 
     render();
+  }
+
+  /* --------------------------------------------------- phone formatting --- */
+
+  /* Groups a phone number as it is typed, using the browser's own region.
+
+     National formats are genuinely inconsistent, and a mask applied to the
+     wrong country mangles a valid number. So this carries only the formats it
+     can state confidently, and any region outside that table is left
+     unmasked — the field still accepts the number, it simply is not grouped.
+     A value beginning with "+" is never masked either: the caller has said
+     what country they are in and it may not be this one.
+
+     `groups` are digit counts; `wrap` puts the first group in brackets. */
+  var PHONE_FORMATS = {
+    US: { groups: [3, 3, 4], wrap: true, sep: '-', example: '(704) 555-0148' },
+    CA: { groups: [3, 3, 4], wrap: true, sep: '-', example: '(604) 555-0148' },
+    VN: { groups: [4, 3, 3], sep: ' ', example: '0912 345 678' },
+    GB: { groups: [5, 6], sep: ' ', example: '07700 900123' },
+    AU: { groups: [4, 3, 3], sep: ' ', example: '0412 345 678' },
+    FR: { groups: [2, 2, 2, 2, 2], sep: ' ', example: '06 12 34 56 78' },
+    SG: { groups: [4, 4], sep: ' ', example: '8123 4567' },
+    IN: { groups: [5, 5], sep: ' ', example: '98765 43210' }
+  };
+
+  /* Only for regions the table covers — a timezone map for the whole world
+     would be a liability, and the language tag carries the region already in
+     almost every case. */
+  var ZONE_REGION = {
+    'Asia/Ho_Chi_Minh': 'VN',
+    'Asia/Saigon': 'VN',
+    'Europe/London': 'GB',
+    'Europe/Paris': 'FR',
+    'Asia/Singapore': 'SG',
+    'Asia/Kolkata': 'IN',
+    'Asia/Calcutta': 'IN'
+  };
+
+  function browserRegion() {
+    var tags = (navigator.languages && navigator.languages.length)
+      ? navigator.languages
+      : [navigator.language || ''];
+
+    for (var i = 0; i < tags.length; i++) {
+      var hit = /[-_]([A-Za-z]{2})(?:[-_]|$)/.exec(tags[i] || '');
+      if (hit) {
+        var code = hit[1].toUpperCase();
+        if (PHONE_FORMATS[code]) return code;
+      }
+    }
+
+    // A tag like plain "en" carries no region; the timezone may still say.
+    try {
+      var zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (ZONE_REGION[zone]) return ZONE_REGION[zone];
+    } catch (err) { /* Intl unavailable */ }
+
+    return null;
+  }
+
+  function initPhoneMask() {
+    var fields = document.querySelectorAll('[data-phone-mask]');
+    if (!fields.length) return;
+
+    var region = browserRegion();
+    var fmt = region ? PHONE_FORMATS[region] : null;
+
+    function format(digits) {
+      if (!digits || !fmt) return digits;
+      var out = '';
+      var at = 0;
+      for (var g = 0; g < fmt.groups.length && at < digits.length; g++) {
+        var part = digits.slice(at, at + fmt.groups[g]);
+        if (g === 0) {
+          out += fmt.wrap ? '(' + part : part;
+          if (fmt.wrap && part.length === fmt.groups[0]) out += ')';
+        } else {
+          out += (g === 1 ? (fmt.wrap ? ' ' : fmt.sep) : fmt.sep) + part;
+        }
+        at += fmt.groups[g];
+      }
+      return out;
+    }
+
+    var maxDigits = fmt
+      ? fmt.groups.reduce(function (a, b) { return a + b; }, 0)
+      : 0;
+
+    function digitsBefore(value, pos) {
+      var n = 0;
+      for (var i = 0; i < pos && i < value.length; i++) {
+        if (value.charAt(i) >= '0' && value.charAt(i) <= '9') n += 1;
+      }
+      return n;
+    }
+
+    function caretAfter(value, count) {
+      if (count <= 0) return 0;
+      var seen = 0;
+      for (var i = 0; i < value.length; i++) {
+        if (value.charAt(i) >= '0' && value.charAt(i) <= '9') {
+          seen += 1;
+          if (seen === count) return i + 1;
+        }
+      }
+      return value.length;
+    }
+
+    Array.prototype.forEach.call(fields, function (el) {
+      /* The markup's placeholder is a US example, which is the right no-JS
+         fallback for the audience but wrong for anyone else. Show the local
+         shape where there is one, and a neutral label where there is not —
+         leaving a US number in front of a visitor whose number this code is
+         deliberately not formatting would be worse than no example. */
+      if (el.placeholder) el.placeholder = fmt ? fmt.example : 'Phone number';
+
+      var lastCount = el.value.replace(/\D/g, '').length;
+
+      el.addEventListener('input', function (e) {
+        var raw = el.value;
+
+        // "+" means the caller stated their own country. Leave it be.
+        if (raw.charAt(0) === '+' || !fmt) {
+          var kept = raw.replace(/[^\d+\s().-]/g, '');
+          if (kept !== raw) el.value = kept;
+          lastCount = kept.replace(/\D/g, '').length;
+          return;
+        }
+
+        var caret = typeof el.selectionStart === 'number' ? el.selectionStart : raw.length;
+        var before = digitsBefore(raw, caret);
+        var digits = raw.replace(/\D/g, '').slice(0, maxDigits);
+
+        /* Backspacing onto a bracket, space or dash removes only that
+           character, so the digits are unchanged and the caret would bounce
+           straight back. Take the digit in front of it instead. */
+        if (e.inputType === 'deleteContentBackward' && digits.length === lastCount && before > 0) {
+          digits = digits.slice(0, before - 1) + digits.slice(before);
+          before -= 1;
+        }
+
+        el.value = format(digits);
+        lastCount = digits.length;
+        var pos = caretAfter(el.value, before);
+        try { el.setSelectionRange(pos, pos); } catch (err) { /* not a text input */ }
+      });
+    });
   }
 
   /* ------------------------------------------- coming soon page label --- */
@@ -511,9 +755,53 @@
       if (!heading) return;
       var a = document.createElement('a');
       a.href = '#' + section.id;
-      a.textContent = heading.textContent.replace(/^\d+\.\s*/, '');
+      // A long heading makes a poor rail entry. data-toc-label lets a section
+      // keep the client's full wording in the <h2> and a short one in the rail.
+      a.textContent = section.getAttribute('data-toc-label')
+        || heading.textContent.replace(/^\d+\.\s*/, '');
       toc.appendChild(a);
     });
+  }
+
+  /* ------------------------------------------- all-features side rail --- */
+
+  /* Marks the feature in view, and its area, in the rail on all-features.html,
+     and keeps that entry inside the rail when the rail scrolls on its own. */
+  function initFeatureRail() {
+    var nav = document.querySelector('[data-feature-rail]');
+    if (!nav) return;
+    var items = Array.prototype.map.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+      return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)) };
+    }).filter(function (x) { return x.el; });
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      if (!nav.isConnected) return window.removeEventListener('scroll', onScroll);
+      var probe = window.innerHeight * 0.3;
+      var on = null;
+      items.forEach(function (x) { if (x.el.getBoundingClientRect().top <= probe) on = x; });
+      var group = (on || items[0]).a.closest('.fg-rail-group');
+      var area = on && group.querySelector('.fg-rail-area');
+      Array.prototype.forEach.call(nav.children, function (g) { g.classList.toggle('is-on', g === group); });
+      items.forEach(function (x) {
+        if (on && (x === on || x.a === area)) x.a.setAttribute('aria-current', 'location');
+        else x.a.removeAttribute('aria-current');
+      });
+      if (on && nav.scrollHeight > nav.clientHeight) {
+        var top = on.a.offsetTop - nav.offsetTop;
+        if (top < nav.scrollTop || top + on.a.offsetHeight > nav.scrollTop + nav.clientHeight) {
+          nav.scrollTop = top - nav.clientHeight / 2;
+        }
+      }
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
   }
 
   /* --------------------------------------------------------------- go --- */
@@ -530,6 +818,8 @@
     initWizard();
     initComingSoon();
     initLegalToc();
+    initFeatureRail();
+    initPhoneMask();
   }
 
   /* Behaviour attached to the header, body or window. The router keeps those

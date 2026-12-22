@@ -1,0 +1,41 @@
+[data-theme=c][data-palette=sky]{
+ --fast:180ms;--ease:var(--ess-ease);
+ dialog::backdrop{background:rgb(60 60 60/.28);backdrop-filter:blur(var(--ess-blur));-webkit-backdrop-filter:blur(var(--ess-blur))}
+ :is(nav>a,nav>button,.flyout>summary,.trades button,footer button,footer a:not(.logo),.call,.link,.ds-index button,#roles button,.ess-line){position:relative;text-decoration:none!important}
+ :is(nav>a,nav>button,.flyout>summary,.trades button,footer button,footer a:not(.logo),.call,.link,.ds-index button,#roles button,.ess-line)::before{
+  content:'';pointer-events:none;position:absolute;inset:auto 0 -4px;height:2px;background:linear-gradient(to left,#60C0E4,#9CD8F0);border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform 220ms var(--ess-ease)}
+ :is(nav>a,nav>button,.flyout>summary,.trades button,footer button,footer a:not(.logo),.call,.link,.ds-index button,#roles button,.ess-line):is(:hover,:focus-visible,[aria-pressed=true])::before,
+ .flyout[open]>summary::before{transform:scaleX(1)}
+ #roles button[aria-pressed=true]::after{display:none}
+ #roles button::before{bottom:-7px}
+ .feature-list button{padding-inline:10px}
+ .feature-list button svg.nl-glyph{stroke-width:1.75}
+ .answers summary:after{content:'+';display:inline-grid;place-items:center;min-width:26px;transition:transform 200ms var(--ess-ease)}
+ .answers details[open]:not(.closing) summary:after{content:'+';transform:rotate(45deg)}
+ .answers summary:focus-visible{outline-offset:-1px}
+ .flyout[open] .pop{animation:ess-reveal 180ms var(--ess-ease) both}
+ .modal-body :is(input,select):not(.ess-input,[type=checkbox],[type=radio],[type=range]){border-radius:12px;border-color:#82888A}
+ .btn.primary:not(:disabled),.ds-action{letter-spacing:-.018em}
+ .hero-controls [data-role-step] i{pointer-events:none}
+ .btn.primary:not(:disabled){transition:box-shadow 180ms,transform 180ms}
+}
+@keyframes ess-reveal{from{opacity:0;translate:0 -6px}to{opacity:1;translate:none}}
+@media(prefers-reduced-motion:reduce){[data-theme=c][data-palette=sky] *,[data-theme=c][data-palette=sky] *::before,[data-theme=c][data-palette=sky] *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Progress follows scroll position directly, including keyboard and touch input. */
+html[data-theme=c][data-palette=sky]{
+ --ess-scroll-height:3px;
+ --ess-scroll-color:var(--ess-cta);
+ scrollbar-width:none;
+ :is(#popup,#wide,#palette-list){scrollbar-width:none}
+ &::-webkit-scrollbar,:is(#popup,#wide,#palette-list)::-webkit-scrollbar{display:none}
+ .scroll-meter,dialog::before{
+  content:"";display:block;pointer-events:none;background:var(--ess-scroll-color);
+  height:var(--ess-scroll-height);top:0;z-index:100;transform-origin:left center;
+  transform:scaleX(var(--ess-scroll,0));
+ }
+ .scroll-meter{position:fixed;inset-inline:0}
+ body:has(dialog[open])>.scroll-meter{display:none}
+ dialog::before{position:sticky;margin-bottom:calc(-1 * var(--ess-scroll-height))}
+}
+@media(forced-colors:active){html[data-theme=c][data-palette=sky]{--ess-scroll-color:Highlight}}
