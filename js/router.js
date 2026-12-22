@@ -26,10 +26,11 @@
 
   /* ------------------------------------------------------------- utils --- */
 
-  /** Last path segment, e.g. "/site/about.html" -> "about.html". "" -> "index.html" */
+  /** The page a path shows: "/site/about.html" and "/about" -> "about"; "/" -> "index".
+      Netlify serves every page at a URL without .html as well, and rewrites the site's links to that form. */
   function pageOf(pathname) {
-    var file = pathname.split('/').pop();
-    return file === '' ? 'index.html' : file;
+    var file = pathname.split('/').pop().replace(/\.html?$/i, '');
+    return file === '' ? 'index' : file;
   }
 
   function samePage(a, b) {
@@ -395,7 +396,9 @@
 
     var url = new URL(link.href, location.href);
     if (url.origin !== location.origin) return null;
-    if (!/\.html?$/i.test(url.pathname) && !url.pathname.endsWith('/')) return null;
+    // A page is about.html here and /about on Netlify (see pageOf); a file such as a PDF is left to the browser.
+    var file = url.pathname.split('/').pop();
+    if (file.indexOf('.') !== -1 && !/\.html?$/i.test(file)) return null;
 
     // Same page: let the browser handle the anchor, or scroll to top.
     if (samePage(url.pathname, location.pathname) && url.search === location.search) {
