@@ -378,6 +378,150 @@
     };
   }
 
+  /* ----------------------------------------------------------- testimonials --- */
+
+  /* One card in the middle and the next on either side. The cards share one spot and each moves by its place
+     from the middle, the shortest way round, so there is always one on either side; Bethanie's opens in the
+     middle (data-start). It moves on by itself every 5s (the dot's fill in css/sky.css runs the same 5s),
+     unless the pointer rests on it, the keyboard is in it, it is paused, or the system asks for less motion;
+     it waits while off the screen or in a hidden tab, and any move starts the 5s again. */
+  var VOICE_MS = 5000;
+
+  function voices(host) {
+    var cards = Array.prototype.slice.call(host.querySelectorAll('.voice-card'));
+    var n = cards.length;
+    if (n < 2) return function () {};
+    var box = host.querySelector('.voice-dots');
+    var play = host.querySelector('.voice-play');
+    var at = Math.max(0, cards.findIndex(function (c) { return c.hasAttribute('data-start'); }));
+    var paused = reduce.matches, hover = false, keys = false, seen = false, timer = 0, x0 = null, y0 = 0, swiped = false;
+    var wheelX = 0, wheelLock = false, wheelEnd = 0;
+
+    box.textContent = '';
+    var dots = cards.map(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'voice-dot';
+      b.setAttribute('aria-label', c.querySelector('.voice-id b').textContent + ', ' + c.querySelector('.voice-co').textContent);
+      b.addEventListener('click', function () { go(i); });
+      box.append(b);
+      return b;
+    });
+
+    function go(i) {
+      at = (i % n + n) % n;
+      cards.forEach(function (c, k) {
+        var o = k - at;
+        if (o > n / 2) o -= n; else if (o < -n / 2) o += n;
+        c.style.setProperty('--o', o);
+        c.style.setProperty('--d', Math.abs(o));
+        c.classList.toggle('is-on', o === 0);
+      });
+      dots.forEach(function (d, k) { d.setAttribute('aria-current', k === at ? 'true' : 'false'); });
+      arm();
+    }
+
+    // Restarts the 5s and the dot's fill together, or holds both.
+    function arm() {
+      clearTimeout(timer);
+      var run = !paused && !hover && !keys && seen && !document.hidden;
+      host.classList.remove('is-running');
+      if (!run) return;
+      void host.offsetWidth; // let the fill start again from empty
+      host.classList.add('is-running');
+      timer = setTimeout(function () { go(at + 1); }, VOICE_MS);
+    }
+
+    function setPaused(p) {
+      paused = p;
+      host.classList.toggle('is-paused', p);
+      play.setAttribute('aria-label', p ? 'Play testimonials' : 'Pause testimonials');
+      arm();
+    }
+
+    function onStep(e) { go(at + Number(e.currentTarget.dataset.step)); }
+    function onPlay() { setPaused(!paused); }
+    function onKey(e) {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(at + (e.key === 'ArrowLeft' ? -1 : 1)); }
+    }
+    function onEnter(e) { if (e.pointerType === 'mouse') { hover = true; arm(); } }
+    function onLeave(e) { if (e.pointerType === 'mouse') { hover = false; arm(); } }
+    // Only keyboard focus holds it: a mouse click leaves focus on the button, and the 5s should still run.
+    function onFocusIn(e) { keys = e.target.matches(':focus-visible'); arm(); }
+    function onFocusOut(e) { if (!host.contains(e.relatedTarget)) { keys = false; arm(); } }
+    function onDown(e) { if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } }
+    function onUp(e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0, dy = e.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; go(at + (dx < 0 ? 1 : -1)); }
+    }
+    function onCancel() { x0 = null; }
+    // A sideways two-finger swipe on a touchpad moves one card. The swipe and its momentum arrive as many wheel
+    // events, so one move per gesture: the lock lifts once they stop for a moment. Up-and-down scrolling passes by.
+    function onWheel(e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); // or the browser takes the swipe as back / forward
+      clearTimeout(wheelEnd);
+      wheelEnd = setTimeout(function () { wheelX = 0; wheelLock = false; }, 220);
+      if (wheelLock) return;
+      wheelX += e.deltaX * (e.deltaMode === 1 ? 16 : 1);
+      if (Math.abs(wheelX) > 40) { wheelLock = true; go(at + (wheelX > 0 ? 1 : -1)); }
+    }
+    // A side card comes to the middle when clicked (not when a swipe ends on it).
+    function onCard(e) {
+      if (swiped) { swiped = false; return; }
+      var k = cards.indexOf(e.currentTarget);
+      if (k !== at) go(k);
+    }
+    function onVis() { arm(); }
+    function onReduce() { setPaused(reduce.matches); }
+
+    var arrows = Array.prototype.slice.call(host.querySelectorAll('.voice-arrow'));
+    arrows.forEach(function (a) { a.addEventListener('click', onStep); });
+    cards.forEach(function (c) { c.addEventListener('click', onCard); });
+    play.addEventListener('click', onPlay);
+    host.addEventListener('keydown', onKey);
+    host.addEventListener('pointerenter', onEnter);
+    host.addEventListener('pointerleave', onLeave);
+    host.addEventListener('focusin', onFocusIn);
+    host.addEventListener('focusout', onFocusOut);
+    host.addEventListener('pointerdown', onDown);
+    host.addEventListener('pointerup', onUp);
+    host.addEventListener('pointercancel', onCancel);
+    host.addEventListener('wheel', onWheel, { passive: false });
+    document.addEventListener('visibilitychange', onVis);
+    reduce.addEventListener('change', onReduce);
+    var sight = new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; arm(); }, { threshold: 0.4 });
+    sight.observe(host);
+
+    host.classList.add('is-on');
+    setPaused(paused);
+    go(at);
+
+    return function () {
+      clearTimeout(timer);
+      clearTimeout(wheelEnd);
+      sight.disconnect();
+      host.removeEventListener('wheel', onWheel);
+      arrows.forEach(function (a) { a.removeEventListener('click', onStep); });
+      cards.forEach(function (c) { c.removeEventListener('click', onCard); c.classList.remove('is-on'); c.style.removeProperty('--o'); c.style.removeProperty('--d'); });
+      play.removeEventListener('click', onPlay);
+      host.removeEventListener('keydown', onKey);
+      host.removeEventListener('pointerenter', onEnter);
+      host.removeEventListener('pointerleave', onLeave);
+      host.removeEventListener('focusin', onFocusIn);
+      host.removeEventListener('focusout', onFocusOut);
+      host.removeEventListener('pointerdown', onDown);
+      host.removeEventListener('pointerup', onUp);
+      host.removeEventListener('pointercancel', onCancel);
+      document.removeEventListener('visibilitychange', onVis);
+      reduce.removeEventListener('change', onReduce);
+      host.classList.remove('is-on', 'is-running', 'is-paused');
+      box.textContent = '';
+    };
+  }
+
   /* --------------------------------------------------------------- mounting --- */
 
   function init() {
@@ -385,6 +529,8 @@
     stops = [];
     var host = document.querySelector('[data-tour]');
     if (host) stops.push(tour(host));
+    var said = document.querySelector('[data-voices]');
+    if (said) stops.push(voices(said));
   }
 
   document.addEventListener('ess:contentswap', init);

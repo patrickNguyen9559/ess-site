@@ -52,7 +52,7 @@ no build step — every page is a complete HTML document.
 ### Nav structure
 
     Home
-    Products ▾    Mobile Office Manager · Mobile Service ·
+    Products ▾    Next Level · Mobile Service ·
                   GPS Tracker & Route Builder · Customer Portal
     Industries
     Why ESS ▾     About ESS · Customer stories · Implementation
@@ -1252,3 +1252,122 @@ Region comes from `navigator.languages`; a tag with no region falls back to a
 timezone map covering only those same countries. Verified by overriding
 `navigator.languages` ahead of `site.js` across eight locales — Chrome's
 `--lang` flag does not move `navigator.language` in headless.
+
+## v112 — sales review: Next Level, 25+ years, CECA, one price
+
+Feedback from the sales team, applied across the site.
+
+- **Mobile Office Manager is now Next Level** wherever a visitor reads it:
+  copy, page titles, meta descriptions, alt text, the nav and the footer (via
+  `tools/nav-config.mjs` and `tools/partials/footer.html`) and the module
+  mock's app label in `js/site.js`. "Explore MOM" became "Explore Next Level".
+  The ™ stays where it was attached; ESS confirmed the mark is theirs. URLs
+  and file names keep the old name —
+  `mobile-office-manager.html`, `assets/modules/mom-*` — so links and bookmarks
+  still work, and screenshots that print the old name inside the image are
+  unchanged. This supersedes the v64 note that Next Level is not on the
+  public site.
+- **25+ years in business**, replacing every "15+ years" and "over 15 years":
+  the nav's About entry, the footer, the home hero, About and the booking page.
+- **Members of NAEC, AEMA and CECA**, named together wherever the associations
+  appear: the home hero's eyebrow and proof row, About's Affiliations paragraph,
+  and the footer badges, which gain CECA. The red-arc-and-triangle mark left
+  unnamed in v101 is CECA's, the Canadian Elevator Contractors Association: it
+  matches the logo on https://ceca-acea.org/. Its card now carries that name as
+  alt text and links there, like AEMA's. The file keeps its name,
+  `affiliation-unnamed-clear.png`.
+- **One price for every module.** Next Level ERP is modular, but customers are
+  not charged by module usage: they pay one price and use permissions to decide
+  who reaches which module. `pricing.html` (hero, the pricing-model lede, the
+  Next Level card and the meta description) and two lines of `contact-demo.html`
+  said the opposite and now say this. The other inputs the pricing page names —
+  products, office users, field technicians, implementation — are unchanged;
+  the feedback did not touch them.
+- **Customers and testimonials from sales.** The home page's "Trusted by
+  elevator contractors across North America" strip now names the five
+  customers sales sent: Adams Elevator Services, Vertical Ride Solutions, Alcor
+  Elevator, Ohio Elevator and Summit Elevator. They replace Elevator One,
+  Quality Elevator, Southern Elevator and Hamburg Overhead Door. The email's
+  "Alcore" is Alcor Elevator of Hamilton, Ontario, as the customer's own form
+  spells it. Sales said to pick the most relevant lines, so the testimonials
+  section now leads with Bethanie Petterner (President, Alcor Elevator) and
+  adds Joyce Oughourlian (Adams Elevator Services). Each quote is whole
+  sentences in the customer's own words, unedited, and neither names the
+  software they left. Their quotes replace two older ones: Linda Witzke's, which
+  repeated the featured story's payroll claim (her story stays), and Hamburg
+  Overhead Door's, the only door company under *Real elevator companies*
+  (Hamburg still anchors the Industries card). Alcor's form promises the
+  customer an approved, trimmed version before anything is published, so this
+  waits for her OK before it reaches `main`.
+- **Pending:** testimonials from Vertical Ride Solutions, Ohio Elevator and
+  Summit Elevator (the email gives only their names), and a headshot from
+  Alcor, who agreed to one.
+
+## v113 — customer logos, and seven testimonials of equal weight
+
+- **Logos in the trust strip.** The five customer names became their logos, in
+  one ink (`#22384A`) so no brand colour pulls ahead. The colour originals sit
+  beside them as `assets/home/logo-*-color.webp`. Each logo's height comes from
+  its proportions (`80/√aspect`), so a stacked mark and a long wordmark weigh
+  the same. The order, Alcor · Adams · Ohio · VRS · Summit, puts the heaviest in
+  the middle and balances the two sides. On wide screens the row spans exactly
+  what the industry links above it span. On phones it wraps into balanced
+  lines. "+ hundreds more" sits on a line of its own. Files are lossless WebP
+  at 2× their display size.
+- **Where the logos came from.** Adams, Ohio, Summit, Alcor, Quality Elevator
+  and Southeastern Elevator come from files the client supplied. VRS comes from
+  Vertical Ride Solutions' own site and matches the client's file. Summit
+  Elevator is the company in the client's file, not the summit-elevator.com
+  company in Atlanta, which is a different business. The Quality and
+  Southeastern files lose their taglines ("An Axxiom Elevator Company",
+  "powered by wurtec"), which cannot be read at the size they are shown.
+- **Testimonials on the home page: a carousel.** One card stands in the middle
+  with the next one faded on each side. Every card is the same size, so no
+  customer reads as more important than another. Bethanie's card opens in the
+  middle. The carousel moves on every 5 seconds, and the current dot fills over
+  those 5 seconds. It holds while the pointer rests on it, while the keyboard
+  is in it, when paused, and when the system asks for less motion; it waits
+  while off screen or in a hidden tab. The arrows, dots, keyboard arrows, a
+  click on a side card, a touch swipe and a sideways touchpad swipe each move
+  one card. The stage runs the full width of the screen, so a wide screen shows
+  more cards, each fainter. The arrows sit under the cards beside the dots, so
+  they never cover one; on screens 1900 px and wider they sit outside the side
+  cards.
+- **Each card.** The quote is on top. Below it, a frosted plate carries the
+  face, name, title and company, and the company's logo at the far end in the
+  trust strip's ink (phones leave the logo out for room). The words of praise
+  in each quote are bold, in the brand orange deepened to `#B4530A` so they
+  read at 4.5:1 on the card. The quotes are whole sentences in the customer's
+  words, unedited, and none names the software they left. The voices are
+  Joyce Oughourlian (Adams Elevator Services), Bethanie Petterner (Alcor
+  Elevator), Eric Rohde (Ohio Elevator & Lift), Jim Snider (Quality Elevator),
+  Chris Short (Southern Elevator), Rodney Pearcy (Summit Elevator) and Niki
+  Slack (Vertical Ride Solutions).
+- **Faces.** A real photo appears only where the customer agreed to one or the
+  client supplied it: Joyce, Bethanie, Eric, Jim, Chris and Rodney. Niki's form
+  says no to a headshot, so her card shows initials.
+- **Customer stories.** "In their words" is now the same seven cards as a list,
+  one column, read in turn. On a screen at least 760px wide and 600px tall the
+  list becomes a deck. Each card stops under the header and the next slides up
+  over it. The earlier ones ease back: 4% smaller, a shade darker, their shadow
+  fading. Each keeps an 18px edge showing, so the stack builds as the visitor
+  reads. After the last card the whole deck scrolls away together. The cards
+  share one height, so each covers the last exactly, and they keep the list's
+  own gap. Phones, short windows (a phone on its side) and visitors who ask for
+  less motion get the plain list. Browsers without scroll-driven animation
+  still stack the cards, without the easing back. The deck was picked in the
+  plugin's live preview from four concepts. As on the home page, Linda
+  Witzke's quote (her story leads the page) and Hamburg Overhead Door's leave
+  the list. The heading reads "Seven customers, seven quotes.", the lede loses
+  its count of roles, and the page description names seven companies.
+- **Story panels without a photo** (customer stories, the elevator industry
+  page) keep the copy on the left and the figure on the right, with no empty
+  corner.
+- **Pending before `main`:**
+  - Sales should get each customer's OK on their trimmed quote, photo and logo,
+    as the forms promise.
+  - Ohio's form has no consent box ticked, though the client sent Eric's photo.
+  - Chris Short's photo was labelled "Christopher Short". Confirm which name
+    he wants shown.
+  - The logo sent for Chris's company reads "Southeastern Elevator"; the card
+    says "Southern Elevator". Confirm which is right.

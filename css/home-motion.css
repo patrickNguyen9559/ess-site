@@ -4,27 +4,32 @@
    still. Browsers without scroll timelines skip the rise-ins and keep the pins. */
 
 /* --------------------------------------------------- rise in, per block --- */
-/* A block waits until it has come a third of the way up the screen, where the
-   eye already is, then moves and settles once its top is about a third of the
-   way down. It is fully opaque from halfway, so the words read while it still
-   moves. Cards further along a row start lower, which turns a row into a cascade. */
+/* A block starts as it comes up into the lower part of the screen and has
+   settled by the time its top reaches the middle, so whatever sits in the middle
+   of the screen is always whole. It is fully opaque from halfway, so the words
+   read while it still moves. Cards further along a row start lower, which turns
+   a row into a cascade. */
 @supports (animation-timeline:view()){
  @media (prefers-reduced-motion:no-preference){
   /* :where keeps this at no weight, so each section below can swap the movement */
   html.m-ready :where(.m-head,.m-item,#numbers .outcome-band,#story .story-panel,#affiliations .affil-logo-card img){
-   animation:m-flow linear both;animation-timeline:view();animation-range:cover 33vh cover 70vh}
+   animation:m-flow linear both;animation-timeline:view();animation-range:cover 15vh cover 50vh}
   html.m-ready .m-head{--m-y:44px}
   html.m-ready .m-item{--m-y:calc(96px + var(--i,0) * 40px)}
   /* one column on a phone: no row to cascade, and less ground to cover */
   @media (max-width:899px){html.m-ready .m-item{--m-y:72px;--m-x:56px}}
+  /* A heading block or a grid that fits on the screen moves as one (js marks it m-fits). Its parts run on its own
+     timeline, one after another, and the last is in place once its top reaches the middle. Each on its own would
+     leave the lowest still moving while the block sits centred. A taller block keeps each part on its own. */
+  html.m-ready .m-fits{view-timeline:--group block}
+  html.m-ready .m-fits :is(.m-head,.m-item){animation-timeline:--group;animation-range:cover calc(15vh + var(--i,0) * 4vh) cover calc(38vh + var(--i,0) * 4vh)}
+  html.m-ready .m-fits .affil-logo-card::after,html.m-ready .m-fits .affil-logo-card img{animation-timeline:--group}
 
   /* numbers: the band grows into place as one piece while its figures run */
   html.m-ready #numbers .outcome-band{animation-name:m-focus}
   /* story: the panel grows to full size */
   html.m-ready #story .story-panel{animation-name:m-zoom}
-  /* voices: the lead quote comes from the left, the short ones from the right */
-  html.m-ready #voices .voice-lead{animation-name:m-left}
-  html.m-ready #voices .voice-mini{animation-name:m-right}
+  /* voices: the carousel rises in as one piece; its cards move by js/home.js, so they take no rise of their own */
   /* people, pinned: the heading stays put and the roles come in from the right */
   html.m-ready .m-split .m-head{animation:none}
   html.m-ready .m-split .m-item{animation-name:m-right}
@@ -34,18 +39,18 @@
      covering it, and the rise-in's end scale would hold each panel up instead of letting js sink it */
   html.m-ready .m-stack .m-item{animation:none}
   /* affiliations: one after another, each card stands up off the page, a light runs
-     across it as it settles, and its mark grows into colour. Each waits for the
-     card to come a third of the way up; every range ends by 64vh so the last card
-     still finishes at the foot of a tall screen. */
+     across it as it settles, and its mark grows into colour. Each starts as the
+     card comes up into the lower part of the screen; every range ends by 50vh, so
+     the last card is whole by the time its top reaches the middle. */
   html.m-ready #affiliations .affil-grid{perspective:1100px}
   /* clip, not hidden: hidden would make the card a scroller and tie the mark and the light to it */
   html.m-ready #affiliations .affil-logo-card{position:relative;overflow:clip;transform-origin:50% 100%;animation-name:m-stand;
-   animation-range:cover calc(30vh + var(--i,0) * 4vh) cover calc(56vh + var(--i,0) * 4vh)}
+   animation-range:cover calc(16vh + var(--i,0) * 4vh) cover calc(42vh + var(--i,0) * 4vh)}
   html.m-ready #affiliations .affil-logo-card::after{content:"";position:absolute;inset:0;pointer-events:none;
    background:linear-gradient(105deg,transparent 30%,#60c0e42e 43%,#ffffffe6 50%,#60c0e42e 57%,transparent 70%);
-   animation:m-shine linear both;animation-timeline:view();animation-range:cover calc(42vh + var(--i,0) * 4vh) cover calc(56vh + var(--i,0) * 4vh)}
+   animation:m-shine linear both;animation-timeline:view();animation-range:cover calc(28vh + var(--i,0) * 4vh) cover calc(42vh + var(--i,0) * 4vh)}
   html.m-ready #affiliations .affil-logo-card img{animation-name:m-seal;
-   animation-range:cover calc(34vh + var(--i,0) * 4vh) cover calc(56vh + var(--i,0) * 4vh)}
+   animation-range:cover calc(20vh + var(--i,0) * 4vh) cover calc(42vh + var(--i,0) * 4vh)}
   /* closing CTA: js widens the band and brings its words up, so they skip the rise-in */
 
   /* about: a statement, read in three steps on its own timeline. The rule under the
@@ -85,7 +90,12 @@
 @keyframes m-read{from{opacity:.16}to{opacity:1}}
 @keyframes m-settle{from{scale:1.14}to{scale:1}}
 @keyframes m-seal{from{opacity:.15;scale:.6;filter:grayscale(1)}60%{opacity:1}to{opacity:1;scale:1;filter:none}}
-.m-num{font-variant-numeric:tabular-nums}
+/* The counting copy lies over the real figure, which screen readers read and which holds the final width,
+   so the words beside it never re-wrap as the digits grow (a re-wrap moved the story panel mid-count). */
+:is(.outcome-n,.story-figure-n){position:relative}
+.m-num,.m-real{font-variant-numeric:tabular-nums;white-space:nowrap}
+.m-num{position:absolute;inset:0}
+.m-real{opacity:0}
 
 /* ---------------------- closing CTA: the band widens, its words come up --- */
 /* The band's colour sits on a layer of its own and widens with a scale, which

@@ -38,7 +38,7 @@ export const NAV = [
         desc: 'A tour of every screen.',
       },
       {
-        label: 'Mobile Office Manager',
+        label: 'Next Level',
         icon: 'dashboard',
         href: 'mobile-office-manager.html',
         desc: 'The back-office ERP.',
@@ -158,7 +158,7 @@ export const NAV = [
         label: 'About ESS',
         icon: 'customer',
         href: 'about.html',
-        desc: '15+ years in elevator.',
+        desc: '25+ years in elevator.',
       },
       {
         label: 'Customer stories',

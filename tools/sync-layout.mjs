@@ -7,7 +7,8 @@
 
    Replaces the <header> and <footer> of every *.html in the site root with
    the generated header (tools/nav-config.mjs) and the shared footer partial
-   (tools/partials/footer.html), and makes sure js/router.js is loaded.
+   (tools/partials/footer.html), and makes sure js/router.js and Home's
+   motion files are loaded.
 
    Pages keep their own <main>, <title>, meta and body classes — only the
    shared chrome is rewritten, plus the ?v= stamp on the favicon hrefs.
@@ -45,6 +46,8 @@ const iconVersion = new Map(
 );
 const ROUTER_TAG = '<script src="js/router.js" defer></script>';
 const SITE_TAG_RE = /<script\s+src="js\/site\.js"[^>]*><\/script>/i;
+const MOTION_CSS_TAG = '<link rel="stylesheet" href="css/home-motion.css">';
+const MOTION_JS_TAG = '<script src="js/home-motion.js" defer></script>';
 
 const pages = readdirSync(ROOT)
   .filter((f) => f.endsWith('.html'))
@@ -82,6 +85,12 @@ for (const page of pages) {
       after = after.replace(/<\/body>/i, `${ROUTER_TAG}</body>`);
     }
   }
+
+  // --- Home's motion ------------------------------------------------------
+  // On every page, not only Home: the router brings Home in without its <head>. js/home-motion.js
+  // starts only while Home is shown, and css/home-motion.css waits for it (html.m-ready).
+  if (!after.includes('css/home-motion.css')) after = after.replace(/<\/head>/i, `${MOTION_CSS_TAG}</head>`);
+  if (!after.includes('js/home-motion.js')) after = after.replace(/<\/body>/i, `${MOTION_JS_TAG}</body>`);
 
   // --- icon cache-busting -------------------------------------------------
   for (const [file, hash] of iconVersion) {

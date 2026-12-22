@@ -89,9 +89,51 @@
     var groups = Array.prototype.slice.call(doc.querySelectorAll('[data-nav-group]'));
     if (!groups.length) return;
 
-    // Desktop pointer devices open on hover/focus via CSS. These handlers cover
-    // touch and keyboard, where hover does not exist.
+    // Touch opens a panel on the first tap and keyboard on focus. A mouse opens it by hover intent (below), which
+    // css/sky.css follows through .is-open once [data-hover-intent] is set; without this file, hover opens it in CSS.
     var coarse = window.matchMedia && window.matchMedia('(hover: none)');
+    var nav = doc.querySelector('.main-nav');
+    if (nav) nav.setAttribute('data-hover-intent', '');
+    var BEAT = 120;   // the pointer rests this long on a menu's name before its panel opens...
+    var REST = 6;     // ...staying within this many px of one spot; passing over the name, however slowly, does not
+    var LINGER = 300; // a panel the pointer has left stays open this long, so a slip off its edge is forgiven
+    var px = null, py = null; // where the pointer last was; null when it comes in from outside the window
+    doc.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; }, { passive: true });
+    doc.addEventListener('pointerout', function (e) { if (!e.relatedTarget) px = py = null; }, { passive: true });
+
+    function hovering(e) {
+      return e.pointerType !== 'touch' && window.innerWidth > 900 && !(coarse && coarse.matches);
+    }
+
+    function lingerClose(group) {
+      clearTimeout(group.essLinger);
+      group.essLinger = setTimeout(function () { close(group); }, LINGER);
+    }
+
+    // Waits for the pointer to rest by (x, y); each move further than REST from there starts the wait again.
+    function aim(group, x, y) {
+      group.essAim = [x, y];
+      clearTimeout(group.essBeat);
+      group.essBeat = setTimeout(function () { open(group); }, BEAT);
+    }
+
+    function unaim(group) {
+      group.essAim = null;
+      clearTimeout(group.essBeat);
+    }
+
+    // Whether the pointer is over the group now. A boundary event reports the hit test made before its handlers ran,
+    // and one of them may have just swapped which panel fills the band under the bar.
+    function over(group, e) {
+      return group.contains(doc.elementFromPoint(e.clientX, e.clientY));
+    }
+
+    settleMenus = function () {
+      var under = px === null ? null : doc.elementFromPoint(px, py);
+      groups.forEach(function (g) {
+        if (g.classList.contains('is-open') && !(under && g.contains(under)) && !g.contains(doc.activeElement)) lingerClose(g);
+      });
+    };
 
     var PANEL_GAP = 10; // breathing room between the header pill and the panel
 
@@ -130,6 +172,7 @@
        Escape returns focus to the trigger. The mark is cleared as soon as the
        pointer or focus leaves the group. */
     function close(group, dismiss) {
+      unaim(group);
       group.classList.remove('is-open');
       if (dismiss) group.classList.add('is-dismissed');
       var parent = group.querySelector('.nav-parent');
@@ -162,6 +205,7 @@
     }
 
     function open(group) {
+      unaim(group);
       closeAll(group);
       clamp(group);
       group.classList.remove('is-dismissed');
@@ -174,13 +218,37 @@
       var parent = group.querySelector('.nav-parent');
       if (!parent) return;
 
-      // The panel is laid out even while hidden, so it can be measured before
-      // the CSS hover transition reveals it.
-      group.addEventListener('pointerenter', function () {
+      // The panel is laid out even while hidden, so it can be measured before it shows.
+      group.addEventListener('pointerenter', function (e) {
         clamp(group);
+        if (!hovering(e)) return;
+        clearTimeout(group.essLinger);
+        // Came in over the top, from outside the page: going on down from there is passing by, not choosing.
+        group.essFromAbove = py === null || py < parent.getBoundingClientRect().top;
+        // The panel this came in on may have just handed the band to another menu (see pointerleave below).
+        if (group.dataset.shut || group.classList.contains('is-open') || !over(group, e)) return;
+        aim(group, e.clientX, e.clientY);
       });
-      group.addEventListener('pointerleave', function () {
+      group.addEventListener('pointermove', function (e) {
+        var a = group.essAim;
+        if (a && Math.abs(e.clientX - a[0]) + Math.abs(e.clientY - a[1]) > REST) aim(group, e.clientX, e.clientY);
+      }, { passive: true });
+      // Pressing the name chooses its page: the beat that would have opened the panel under the press stops.
+      group.addEventListener('pointerdown', function (e) { if (e.target.closest('.nav-parent')) unaim(group); });
+      group.addEventListener('pointerleave', function (e) {
         if (!group.dataset.shut) group.classList.remove('is-dismissed');
+        if (!hovering(e)) return;
+        unaim(group);
+        // While a page dissolves every hit test lands on <html>; settleMenus() sorts it out afterwards.
+        if (doc.documentElement.classList.contains('is-swapping')) return;
+        // Leaving the name straight down, towards the panels, opens its panel at once rather than after the beat. The
+        // square item is measured, not the pill-shaped name in it, whose rounded corners let go before its bottom edge.
+        if (!group.classList.contains('is-open') && !group.dataset.shut && !group.essFromAbove && px !== null) {
+          // Only from the bar itself: leaving a closing panel through its foot is not reaching for it.
+          var dx = e.clientX - px, dy = e.clientY - py, foot = group.getBoundingClientRect().bottom;
+          if (dy > 0 && dy >= Math.abs(dx) && py <= foot && e.clientY >= foot - 1) open(group);
+        }
+        if (group.classList.contains('is-open') && !group.contains(doc.activeElement) && !over(group, e)) lingerClose(group);
       });
       group.addEventListener('focusin', function () {
         clamp(group);
@@ -198,14 +266,21 @@
         }
       });
 
-      // Keyboard: opening on focus keeps the panel reachable by Tab.
+      // Keyboard: opening on focus keeps the panel reachable by Tab. A mouse press focuses the name too; that is a
+      // click on its page, so it must not open the panel.
       parent.addEventListener('focus', function () {
-        if (group.classList.contains('is-dismissed')) return;
+        if (group.classList.contains('is-dismissed') || !parent.matches(':focus-visible')) return;
         if (window.innerWidth > 900) open(group);
       });
 
+      // Choosing a page with the pointer shuts the menu, whether from its panel or its own name (a first tap that only
+      // opens the panel on a touch screen is not a choice: the handler above prevents its default). A keyboard choice
+      // (Enter, detail 0) leaves it be: focus moves on with the page, and a shut menu waits for a pointer to move away,
+      // which a keyboard user never makes.
       group.addEventListener('click', function (e) {
-        if (window.innerWidth > 900 && e.target.closest('.nav-panel a')) shutUntilClear(group);
+        if (window.innerWidth > 900 && e.detail > 0 && !e.defaultPrevented && e.target.closest('.nav-panel a, .nav-parent')) {
+          shutUntilClear(group);
+        }
       });
 
       group.addEventListener('focusout', function (e) {
@@ -250,6 +325,8 @@
 
   var cache = new Map(); // url (no hash) -> Promise<Document>
   var token = 0; // guards against out-of-order responses
+  var swapping = null; // the view transition of the latest swap
+  var settleMenus = function () {}; // set by initDropdowns: closes a menu the pointer left while a page dissolved
 
   function load(url) {
     if (cache.has(url)) return cache.get(url);
@@ -284,6 +361,8 @@
     var oldMain = doc.querySelector('[data-page-main]') || doc.querySelector('main');
     var newMain = nextDoc.querySelector('[data-page-main]') || nextDoc.querySelector('main');
     if (!oldMain || !newMain) return false;
+    // A copy, so the fetched page stays whole in the cache and coming back to it is a swap as well, not a full load.
+    newMain = doc.importNode(newMain, true);
 
     // Body classes carry per-page styling (about-page, legal-page, …).
     var bodyClass = nextDoc.body.getAttribute('class') || '';
@@ -339,7 +418,16 @@
     if (!(doc.querySelector('[data-page-main]') || doc.querySelector('main')) ||
         !(nextDoc.querySelector('[data-page-main]') || nextDoc.querySelector('main'))) return false;
     if (doc.startViewTransition && !reduceMotion && !doc.hidden) {
-      doc.startViewTransition(function () { apply(nextDoc, hash, y, true); });
+      var root = doc.documentElement;
+      root.classList.add('is-swapping'); // js/site.js keeps the bar's size meanwhile, or the old and new bars both show
+      var vt = doc.startViewTransition(function () { apply(nextDoc, hash, y, true); });
+      swapping = vt;
+      vt.finished.finally(function () {
+        if (swapping !== vt) return; // a newer swap is still running
+        root.classList.remove('is-swapping');
+        window.dispatchEvent(new Event('scroll')); // the bar takes the new page's size now
+        settleMenus();
+      });
     } else {
       apply(nextDoc, hash, y, false);
     }
