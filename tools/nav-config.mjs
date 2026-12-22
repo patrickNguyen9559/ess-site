@@ -18,7 +18,9 @@ export const BRAND = {
 };
 
 /* Top-level nav. `children` renders a dropdown panel on desktop and an
-   indented group inside the mobile menu. A parent is still a real link. */
+   indented group inside the mobile menu. A parent is still a real link.
+   A child's `icon` is a glyph id from design-system/js/nl-icons.js; a
+   `standout` child becomes the panel's View all button. */
 export const NAV = [
   {
     label: 'Home',
@@ -31,26 +33,31 @@ export const NAV = [
     children: [
       {
         label: 'How the platform works',
+        icon: 'schedule',
         href: 'features.html',
         desc: 'A tour of every screen.',
       },
       {
         label: 'Mobile Office Manager',
+        icon: 'dashboard',
         href: 'mobile-office-manager.html',
         desc: 'The back-office ERP.',
       },
       {
         label: 'Mobile Service',
+        icon: 'mobile',
         href: 'mobile-service.html',
         desc: 'The field app, offline included.',
       },
       {
         label: 'GPS Tracker & Route Builder',
+        icon: 'route',
         href: 'gps-route-builder.html',
         desc: 'Live locations, shorter routes.',
       },
       {
         label: 'Customer Portal',
+        icon: 'portal',
         href: 'customer-portal.html',
         desc: 'Self-service for your customers.',
       },
@@ -63,32 +70,38 @@ export const NAV = [
     children: [
       {
         label: 'Multi Branch and Sites',
+        icon: 'industries',
         href: 'all-features.html#multi-branch',
         desc: 'Many branches, one database.',
       },
       {
         label: 'Cora AI Assistant',
+        icon: 'chat',
         href: 'all-features.html#cora-ai',
         badge: 'New',
         desc: 'The assistant built into ESS.',
       },
       {
         label: 'Mobile Service FMS',
+        icon: 'photo',
         href: 'all-features.html#mobile-service',
         desc: 'Capture the job at the unit.',
       },
       {
         label: 'Accounting',
+        icon: 'bank',
         href: 'all-features.html#accounting',
         desc: 'One set of books, not two.',
       },
       {
         label: 'Customer Portal',
+        icon: 'portal',
         href: 'all-features.html#customer-portal',
         desc: 'Self-service for your customers.',
       },
       {
         label: 'APIs',
+        icon: 'sync',
         href: 'all-features.html#apis',
         desc: 'Connect the rest of your stack.',
       },
@@ -106,29 +119,33 @@ export const NAV = [
     children: [
       {
         label: 'Elevator',
+        icon: 'elevator',
         href: 'industry-elevator.html',
         badge: 'Primary',
         desc: 'MCP, tests, callbacks, mods.',
       },
       {
         label: 'Escalator & moving walks',
+        icon: 'escalator',
         href: 'industry-escalator.html',
         desc: 'Same units, same cadence.',
       },
       {
         label: 'Overhead door & dock',
+        icon: 'door',
         href: 'industry-overhead-door.html',
         desc: 'Commercial door and dock.',
       },
       {
         label: 'Fire & life safety',
+        icon: 'fire',
         href: 'industry-fire-life-safety.html',
         desc: 'Inspection-driven contracts.',
       },
       {
         label: 'All industries',
         href: 'industries.html',
-        desc: 'Every trade ESS serves.',
+        standout: true,
       },
     ],
   },
@@ -139,16 +156,19 @@ export const NAV = [
     children: [
       {
         label: 'About ESS',
+        icon: 'customer',
         href: 'about.html',
         desc: '15+ years in elevator.',
       },
       {
         label: 'Customer stories',
+        icon: 'signature',
         href: 'customer-stories.html',
         desc: 'What changed for real teams.',
       },
       {
         label: 'Implementation',
+        icon: 'transfer',
         href: 'implementation.html',
         desc: 'Data, training, go-live.',
       },

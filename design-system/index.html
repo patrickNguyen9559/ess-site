@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="c" data-palette="sky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESS · Field service software for elevator contractors</title>
+<meta name="description" content="See how dispatchers and field technicians work on the same ticket in Next Level ERP and Mobile Service 7.">
+<link rel="icon" href="assets/ess-logo-2026.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/tour.css"><link rel="stylesheet" href="css/concepts.css">
+<link rel="stylesheet" href="css/option-c.css">
+<link rel="stylesheet" href="css/ess-sky.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/system.css">
+<link rel="preload" as="font" type="font/woff" crossorigin href="assets/poppins-400.woff">
+<script>document.documentElement.dataset.theme=({a:'a',b:'b',c:'c'})[new URLSearchParams(location.search).get('concept')]||'c';document.documentElement.dataset.palette=['sky','ocean','graphite','night'].find(key=>key===new URLSearchParams(location.search).get('palette'))||'sky'</script>
+<script src="js/icons.js" defer></script><script src="js/nl-icons.js" defer></script><script src="js/motion.js" defer></script><script src="js/mobile.js" defer></script><script src="js/tour.js" defer></script><script src="js/concepts.js" defer></script><script src="js/screens.js" defer></script><script src="js/gallery.js" defer></script><script src="js/pickers.js" defer></script><script src="js/fields.js" defer></script><script src="js/system.js" defer></script><script src="js/site.js" defer></script>
+</head>
+<body id="home">
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute"><defs>
+ <clipPath id="nl-cut-dispatch" clipPathUnits="objectBoundingBox"><path transform="scale(.005102040816)" d="M1 196Q4 162 16 160L50 150L63 135L66 127L69 126L66 99L55 91L48 86Q33 79 36 64Q38 47 49 44L58 30Q61 8 70 3L86 17Q123 9 142 37L160 29Q162 48 151 64L151 72Q166 97 142 108L112 113L111 126L120 130L123 137L139 144L177 143Q191 148 195 196Z"/></clipPath>
+ <clipPath id="nl-cut-accounting" clipPathUnits="objectBoundingBox"><path transform="scale(.005102040816)" d="M2 196Q4 158 18 155L54 150L71 136L74 126L79 125L79 109L61 102L46 96L51 95L41 87L47 87L40 78L45 80L39 67L53 69L55 63Q39 40 51 11L80 36L116 35L145 11Q157 42 144 62L145 69L158 67L153 79L158 77L148 88L154 87L144 95L150 94L122 109L117 111L117 126L123 128L128 138L144 151L180 155Q190 157 194 196Z"/></clipPath>
+ <clipPath id="nl-cut-field-service" clipPathUnits="objectBoundingBox"><path transform="scale(.005102040816)" d="M1 196L6 172Q12 158 55 150L59 134L68 127L68 113L65 105L59 100L52 94L47 92L53 83L50 83L62 69L60 63Q53 50 60 35L67 8L83 24L92 17L102 14L120 18L138 6Q154 33 148 58L145 65L148 69L143 69L152 84L147 83L154 96L144 95L145 100L139 99L134 110L131 117L131 129L136 130L140 135L139 149L157 150L164 132L167 133L162 152L175 156L176 161Q193 174 194 196Z"/></clipPath>
+ <clipPath id="nl-cut-sales" clipPathUnits="objectBoundingBox"><path transform="scale(.005102040816)" d="M1 196Q7 156 18 154L52 150L65 143L78 139L81 125L80 120L66 119Q48 125 51 113Q37 108 37 96Q20 80 36 64L46 56Q51 34 70 32Q77 20 96 16Q117 6 120 26Q137 30 140 57L156 64Q157 72 151 81L144 91Q156 114 129 122L124 124L121 136L131 141L131 149L172 160Q187 160 195 196Z"/></clipPath>
+ <clipPath id="nl-cut-purchasing" clipPathUnits="objectBoundingBox"><path transform="scale(.005102040816)" d="M24 196L39 155Q53 126 76 124L80 111L72 110L56 105Q42 101 41 116Q41 96 49 86L53 75L53 61Q56 41 73 29Q104 15 132 36L155 63Q176 94 146 110Q134 118 123 106L126 116L131 122Q164 117 175 153L161 144L170 180L148 163L151 196Z"/></clipPath>
+ <clipPath id="nl-cut-warehouse" clipPathUnits="objectBoundingBox"><path transform="scale(.005102040816)" d="M40 196Q39 147 71 142L73 125Q80 112 67 101L59 90L48 83L43 74L57 64L65 58Q28 47 41 33Q46 26 84 30Q100 8 125 14L140 9Q153 30 144 60L146 68L142 76L146 80L140 81L139 84L128 95L121 105L119 121L135 127L142 141L158 140L172 151Q191 158 195 196Z"/></clipPath>
+</defs></svg>
+<div class="scroll-meter" aria-hidden="true"></div>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="wrap nav-wrap">
+    <a class="logo" href="#home" aria-label="ESS homepage"><img src="assets/ess-logo-2026.svg" alt="Expert Service Solutions" width="155" height="78"></a>
+    <nav id="mainNav" aria-label="Main">
+      <details class="flyout"><summary>Products <i data-icon="down"></i></summary>
+        <div class="pop"><button data-tour="0" class="entry"><i data-icon="monitor"></i><span>Next Level ERP<small>Dispatch, sales and billing</small></span></button>
+        <button data-tour="7" class="entry"><i data-icon="phone"></i><span>Mobile Service 7<small>Tickets, photos and signatures</small></span></button>
+        <button data-tour="2" class="entry"><i data-icon="route"></i><span>GPS &amp; routing<small>See your crew on the map</small></span></button>
+        <button data-tour="1" class="entry"><i data-icon="user"></i><span>Customer self-service<small>Book a visit online</small></span></button></div>
+      </details>
+      <details class="flyout"><summary>Industries <i data-icon="down"></i></summary><div class="pop" id="industriesNav"></div></details>
+      <a href="#why">Why ESS</a>
+      <details class="flyout"><summary>Resources <i data-icon="down"></i></summary><div class="pop">
+        <a class="entry" href="#tour"><i data-icon="play"></i>Interactive product tour</a>
+        <a class="entry" href="#questions"><i data-icon="book"></i>Common questions</a>
+        <a class="entry" href="https://newmom-wbranch.nextlevelerp.ai/help" target="_blank" rel="noopener"><i data-icon="monitor"></i>Next Level Help Center</a>
+        <a class="entry" href="https://newmom-wbranch.nextlevelerp.ai/help/mobile" target="_blank" rel="noopener"><i data-icon="phone"></i>MS7 Help Center</a>
+        <a class="entry" href="https://esssoft.atlassian.net/servicedesk/customer/portals" target="_blank" rel="noopener"><i data-icon="headset"></i>Customer support</a>
+      </div></details>
+      <button data-price>Pricing</button>
+    </nav>
+    <div class="nav-actions"><a class="call" href="tel:+18885969481"><i data-icon="call"></i> 1 (888) 596-9481</a>
+    <button class="btn primary" data-book>Book a demo</button>
+    <button id="navTrigger" class="circle" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu"><i data-icon="menu"></i></button></div>
+  </div>
+</header>
+<main id="main" data-page-main>
+<div class="ess-intro-surface">
+<section class="hero" aria-label="Field service platform">
+  <div class="art city" aria-hidden="true"></div>
+  <div class="art field" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="overline" id="heroTag"></div>
+      <h1 id="title">One ticket from<br>dispatch to payment.</h1>
+      <p id="intro">Connect your office and field crews with Next Level ERP and Mobile Service 7, from the first call to the final invoice.</p>
+      <div class="actions"><button class="btn primary" data-book>Book a demo</button><button class="btn secondary" data-tour="0"><i data-icon="play"></i>See it in action</button></div>
+    </div>
+    <div class="city-notes">
+      <button class="note assign" data-tour="0" aria-label="See how to assign a ticket"><i data-icon="calendar"></i><span>Ticket assigned<small>Anna Lee · 9:00 AM</small></span></button>
+      <button class="note paid" data-tour="3" aria-label="See how to collect a payment"><i data-icon="check"></i><span>Invoice paid<small>$1,240.00</small></span></button>
+    </div>
+    <button class="note onsite" data-tour="9"><i data-icon="cloud"></i><span>Work order synced<small>Ticket #2236 · 3 photos</small></span></button>
+    <div id="product-hero"></div>
+  </div>
+</section>
+<section class="industry-strip" aria-label="Explore industries"><div class="wrap trades" id="trades"></div></section>
+</div>
+<section id="tour" class="wrap block">
+  <div class="section-head">
+   <div><span class="eyebrow">Product tour</span><h2 id="tourTitle">One ticket, two perspectives.</h2></div>
+   <div class="switcher" role="group" aria-label="Product"><button data-product="nl"><i data-icon="monitor"></i> Next Level ERP</button><button data-product="ms"><i data-icon="phone"></i> Mobile Service 7</button></div>
+  </div>
+  <div id="roles" role="group" aria-label="Explore by role"></div>
+  <div class="showcase">
+    <div class="feature-list" id="features" role="group" aria-label="Key features"></div>
+    <div id="player">
+      <div id="screen" aria-label="Animated product demonstration"></div>
+      <div class="player-tools"><button id="playing" class="circle" aria-label="Pause"></button><button class="circle" id="replay" aria-label="Replay animation" title="Replay"><i data-icon="replay"></i></button><div class="progress" id="progress"></div><button class="try" id="try">Try dispatch</button><button class="circle" id="expand" aria-label="Expand demo"><i data-icon="expand"></i></button></div>
+      <p id="caption"></p>
+    </div>
+  </div>
+</section>
+<section class="why" id="why">
+  <div class="wrap block why-grid">
+    <div class="why-photo"><div class="photo-overlay"><i data-icon="offline"></i><span>Working offline<small>Changes saved on this device</small></span></div></div>
+    <div class="why-copy"><span class="eyebrow">Why ESS</span><h2>The signal drops.<br>The job keeps going.</h2>
+     <p>In a basement machine room, a technician can still record time, add parts and collect a signature. When the phone reconnects, the office gets the work order.</p>
+     <button class="btn secondary" data-tour="11">Explore offline mode</button>
+    </div>
+  </div>
+</section>
+<section id="questions" class="wrap block faq">
+  <div><span class="eyebrow">Working with ESS</span><h2>Before your demo.</h2><p>Talk through a real service call with our team.</p><a class="call" href="tel:+18885969481"><i data-icon="call"></i>1 (888) 596-9481</a></div>
+  <div class="answers">
+   <details open><summary>What can we cover in 30 minutes?</summary><p>Bring one work order. Walk through the schedule, see what your technician receives, then review the completed job and invoice in the office.</p></details>
+   <details><summary>Can our field crew use MS7 on its own?</summary><p>Mobile Service 7 connects to your company’s ESS system. Technicians sign in with their company credentials. Ask for a sample account if you want to try the app first.</p></details>
+   <details><summary>How does pricing work?</summary><p>Pricing depends on the modules you need and how many people use them. Tell us how many dispatchers, office staff and technicians will use ESS so we can prepare a quote.</p><button class="link" data-price>Plan my quote</button></details>
+   <details><summary>Who helps us get started?</summary><p>ESS offers onboarding and training for the office and field. During your demo, discuss the records you want to bring over, your current tools and who needs training.</p></details>
+  </div>
+</section>
+<section class="closer"><div class="wrap"><h2>Bring a work order.<br>See it through to payment.</h2><button class="btn primary" data-book>Book a demo</button></div></section>
+</main>
+<footer>
+ <div class="wrap">
+   <a class="logo" href="#home"><img src="assets/ess-logo-2026.svg" alt="Expert Service Solutions" width="155" height="78"></a>
+   <div><b>Products</b><button data-tour="0">Next Level ERP</button><button data-tour="7">Mobile Service 7</button><button data-tour="2">GPS &amp; routing</button><button data-tour="1">Customer appointments</button></div>
+   <div><b>Company</b><a href="#why">Why ESS</a><button data-price>Pricing</button><button data-book>Book a demo</button><a href="https://expertservicesolutions.com/" target="_blank" rel="noopener">ESS corporate site</a></div>
+   <div><b>Resources</b><a href="#tour">Product tours</a><a href="#questions">FAQs</a><a href="https://esssoft.atlassian.net/servicedesk/customer/portals" target="_blank" rel="noopener">Support center</a><a href="tel:+18885969481">1 (888) 596-9481</a></div>
+   <small>© 2026 Expert Service Solutions, Inc.</small>
+ </div>
+</footer>
+<aside id="studio" aria-label="Concept selector">
+  <span class="studio-title">Concept</span>
+  <div class="choices" role="group" aria-label="Choose a design">
+    <button data-theme-choice="a">A<span> City</span></button><button data-theme-choice="b">B<span> Field</span></button><button data-theme-choice="c">C<span> Product</span></button>
+  </div>
+  <button id="colors" aria-expanded="false" aria-controls="palette-list" aria-label="Palette"><span class="color-mark"></span>Palette</button>
+  <button data-system aria-label="Design system"><i data-icon="swatch"></i><span>Design system</span></button>
+  <button id="fold" title="Collapse selector" aria-label="Collapse selector"><i data-icon="close"></i></button>
+</aside>
+<aside id="palette-list" lang="vi" aria-label="Chọn bảng màu" hidden></aside>
+<dialog id="popup" aria-labelledby="dialog-title"></dialog>
+<dialog id="wide" aria-label="Product tour"></dialog>
+<noscript>Enable JavaScript for the interactive tours and concept selector.</noscript>
+</body></html>

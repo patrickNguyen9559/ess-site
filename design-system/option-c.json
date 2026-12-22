@@ -1,0 +1,246 @@
+{
+  "name": "ESS Sky",
+  "title": "ESS Sky · Neon Orange",
+  "primary": "#EF6C17",
+  "onPrimary": "#FFFFFF",
+  "hover": "#D85A08",
+  "pressed": "#C95008",
+  "secondary": "#3C3C3C",
+  "headline": "#3C3C3C",
+  "background": "#FFFFFF",
+  "accent": "#3C3C3C",
+  "surface": "#EFFAFF",
+  "ratio": "3.08",
+  "secondaryRatio": "11.03",
+  "brand": "#60C0E4",
+  "orange": "#EF6C17",
+  "text": "#3C3C3C",
+  "border": "#DDE8EB",
+  "disabled": "#E9EFF1",
+  "onDisabled": "#596366",
+  "focus": "#60C0E4",
+  "selected": "#CDF0FD",
+  "type": {
+    "heading": {
+      "family": "Poppins",
+      "weight": 400,
+      "size": "clamp(2.25rem, 3.95vw, 3.5rem)",
+      "tracking": "-0.048em",
+      "leading": 1.15
+    },
+    "h2": {
+      "family": "Poppins",
+      "weight": 400,
+      "size": "clamp(2rem, 3.2vw, 3rem)",
+      "leading": 1.16
+    },
+    "body": {
+      "family": "Poppins",
+      "weight": 400,
+      "size": "18px",
+      "leading": 1.55
+    },
+    "button": {
+      "family": "Inter",
+      "weight": 700,
+      "size": "19px"
+    },
+    "h3": {
+      "family": "Poppins",
+      "weight": 700,
+      "size": "24px",
+      "leading": 1.2
+    },
+    "label": {
+      "family": "Inter",
+      "size": "14px",
+      "weight": 400,
+      "leading": 1.4
+    },
+    "mobile": {
+      "heading": "clamp(1.5rem, 8.4vw, 3.12rem)",
+      "body": "16px",
+      "leading": 1.5
+    },
+    "secondaryButton": {
+      "family": "Inter",
+      "weight": 700,
+      "size": "16px"
+    },
+    "tab": {
+      "family": "Poppins",
+      "weight": 400,
+      "size": "14px"
+    }
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "radius": {
+    "button": 999,
+    "card": 20,
+    "control": 12
+  },
+  "buttonHeight": {
+    "header": 44,
+    "hero": 52,
+    "mobile": 48
+  },
+  "breakpoints": {
+    "stack": 940,
+    "mobile": 700
+  },
+  "motion": {
+    "feedbackMs": 180,
+    "swapMs": 480,
+    "dispatchMs": 5300,
+    "fieldMs": 4700,
+    "accountingMs": 5400,
+    "reduced": "static result",
+    "fadeMs": 340,
+    "pageMs": 320,
+    "pageDistancePx": 16,
+    "underlineMs": 220,
+    "expandMs": 260,
+    "collapseMs": 200,
+    "ease": "cubic-bezier(.22, 1, .36, 1)",
+    "pressScale": 0.98,
+    "scrollProgress": {
+      "color": "#EF6C17",
+      "heightPx": 3,
+      "edge": "top",
+      "nativeScrollbar": false,
+      "timing": "scroll"
+    }
+  },
+  "glass": {
+    "header": {
+      "white": 0.84,
+      "blurPx": 4
+    },
+    "menu": {
+      "white": 0.77,
+      "blurPx": 4,
+      "saturation": 1.55
+    },
+    "fallback": "#FFFFFF",
+    "button": {
+      "opacity": 0.82,
+      "blurPx": 4,
+      "saturation": 1.4,
+      "default": "#FF3900",
+      "hover": "#FF3000",
+      "pressed": "#F92800",
+      "base": "#FFFFFF"
+    },
+    "tab": {
+      "blurPx": 4,
+      "saturation": 1.4,
+      "default": "rgb(249 253 255 / .46)",
+      "selected": "rgb(96 207 249 / .39)",
+      "hover": "rgb(200 240 255 / .55)",
+      "onImage": "rgb(249 253 255 / .66)"
+    },
+    "card": {
+      "white": 0.54,
+      "blurPx": 4,
+      "saturation": 1.55,
+      "border": "rgb(255 255 255 / .88)",
+      "radiusPx": 20
+    },
+    "backdrop": {
+      "hero": "linear-gradient(to left,#95e0fb,#bbedff 58%,#e9faff)",
+      "panel": "linear-gradient(255deg,#b2ecff,#ddf6ff 47%,#f4fcff)",
+      "coverage": "hero and industry strip"
+    }
+  },
+  "icon": {
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.75,
+    "caps": "round",
+    "join": "round",
+    "sizes": [
+      16,
+      20,
+      24,
+      32,
+      48
+    ],
+    "variants": [
+      "duo",
+      "mono"
+    ]
+  },
+  "ratioByState": {
+    "primary": 3.08,
+    "hover": 3.19,
+    "pressed": 3.37
+  },
+  "focusRing": {
+    "default": "#35ADDD",
+    "action": "#EF6C17",
+    "error": "#EF6C17",
+    "widthPx": 2,
+    "haloPx": 5,
+    "shadowBlurPx": 16
+  },
+  "fields": {
+    "heightPx": 48,
+    "radiusPx": 12,
+    "fontSizePx": 16,
+    "blurPx": 4,
+    "controls": [
+      "text",
+      "email",
+      "search",
+      "tel",
+      "number",
+      "password",
+      "select",
+      "date",
+      "time",
+      "checkbox",
+      "radio",
+      "switch",
+      "textarea",
+      "file",
+      "range"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "invalid",
+      "readonly",
+      "disabled"
+    ],
+    "pickers": {
+      "surface": "frosted",
+      "blurPx": 4,
+      "dateDisplay": "DD/MM/YYYY",
+      "timeDisplay": "hh:mm A",
+      "weekStartsOn": "Monday",
+      "selectRadiusPx": 16,
+      "panelRadiusPx": 20,
+      "gapPx": 8
+    }
+  },
+  "avatar": {
+    "blurPx": 4,
+    "rimPx": 1,
+    "headAboveCircle": 0.2,
+    "stackOverlapPx": 10,
+    "sizesPx": [
+      32,
+      48,
+      64
+    ]
+  }
+}

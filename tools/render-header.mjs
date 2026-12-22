@@ -5,7 +5,18 @@
    Pure string building: no DOM, no dependencies.
    ========================================================================== */
 
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { BRAND, NAV, ACTIONS } from './nav-config.mjs';
+
+// The site's icon set (design-system/js/nl-icons.js), stamped in as static SVG so the header needs no script.
+const icons = {};
+runInNewContext(readFileSync(new URL('../design-system/js/nl-icons.js', import.meta.url), 'utf8') + ';this.nlIcon = nlIcon;', icons);
+const glyph = (id) => {
+  const svg = icons.nlIcon(id, 24);
+  if (!svg) throw new Error(`nav-config: no glyph "${id}" in nl-icons.js`);
+  return svg.replace('<svg ', '<svg focusable="false" ');
+};
 
 const esc = (s) =>
   String(s)
@@ -20,6 +31,10 @@ const slug = (s) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
+
+/* The design system's call glyph, ahead of every phone number. */
+const PHONE =
+  '<svg class="phone-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1.5 5-2.4 2.3q1.8 3.8 5.6 5.6l2.3-2.4 5 1.5v4q0 2-2 2C10 20 4 14 3 5q0-2 2-2Z"/></svg>';
 
 const CARET =
   '<svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false">' +
@@ -59,11 +74,11 @@ export function renderHeader(current) {
         <a class="header-login" href="${esc(ACTIONS.login.href)}"${
           current === ACTIONS.login.href ? ' aria-current="page"' : ''
         }>${esc(ACTIONS.login.label)}</a>
-        <a class="header-phone" href="${esc(ACTIONS.phone.href)}">${esc(ACTIONS.phone.label)}</a>
+        <a class="header-phone" href="${esc(ACTIONS.phone.href)}">${PHONE}<span class="header-phone-num">${esc(ACTIONS.phone.label)}</span></a>
       </div>
     </div>
     <div class="header-actions">
-      <a class="header-phone" href="${esc(ACTIONS.phone.href)}">${esc(ACTIONS.phone.label)}</a>
+      <a class="header-phone" href="${esc(ACTIONS.phone.href)}">${PHONE}<span class="header-phone-num">${esc(ACTIONS.phone.label)}</span></a>
       <a class="header-login" href="${esc(ACTIONS.login.href)}"${
         current === ACTIONS.login.href ? ' aria-current="page"' : ''
       }>${esc(ACTIONS.login.label)}</a>
@@ -114,6 +129,7 @@ function renderItem(item, current) {
       return (
         `<a class="nav-sub${flag}" href="${esc(k.href)}"` +
         `${on ? ' aria-current="page"' : ''}>` +
+        (k.icon ? `<span class="nav-sub-icon" aria-hidden="true">${glyph(k.icon)}</span>` : '') +
         `<span class="nav-sub-label">${esc(k.label)}` +
         (k.badge ? `<span class="nav-sub-badge">${esc(k.badge)}</span>` : '') +
         `</span>` +
@@ -127,6 +143,8 @@ function renderItem(item, current) {
   // is no longer used. Kept out of the markup rather than out of the sheet, so
   // the rule stays available if a panel ever needs it back.
   const wide = '';
+  // The head's View all: the standout child, else the group's own page unless an entry already goes there.
+  const all = exit ? exit.href : kids.some((k) => k.href === item.href) ? '' : item.href;
 
   return `<div class="nav-group" data-nav-group>
         <a class="nav-link nav-parent${within ? ' is-active' : ''}" href="${esc(item.href)}"
@@ -134,17 +152,10 @@ function renderItem(item, current) {
              owns ? ' aria-current="page"' : ''
            }>${esc(item.label)}${CARET}</a>
         <div class="nav-panel${wide}" id="${id}" role="group" aria-labelledby="${labelId}">
-          ${
-            item.blurb || exit
-              ? `<div class="nav-panel-head">` +
-                (item.blurb ? `<p class="nav-panel-blurb">${esc(item.blurb)}</p>` : '<span></span>') +
-                (exit
-                  ? `<a class="nav-panel-exit" href="${esc(exit.href)}">${esc(exit.label)}` +
-                    `<span aria-hidden="true">\u2192</span></a>`
-                  : '') +
-                `</div>\n          `
-              : ''
-          }<div class="nav-panel-list">
+          <div class="nav-panel-head"><span class="nav-panel-title">${esc(item.label)}</span>${
+            all ? `<a class="nav-panel-all" href="${esc(all)}">View all<span class="visually-hidden"> ${esc(item.label.toLowerCase())}</span></a>` : ''
+          }</div>
+          <div class="nav-panel-list">
             ${subs}
           </div>
         </div>

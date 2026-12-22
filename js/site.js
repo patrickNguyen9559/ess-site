@@ -187,55 +187,67 @@
       name: 'Sales & CRM',
       benefit: 'Quotes stop going cold because nobody followed up.',
       pain: 'The proposal goes out, the follow-up lands on a sticky note, and the bid is gone to the OEM.',
-      bullets: ['Opportunity tracking by building and portfolio', 'Assigned follow-up tasks with owners', 'Quote and proposal generation', 'Won bids convert straight into a contract or project']
+      bullets: ['Opportunity tracking by building and portfolio', 'Assigned follow-up tasks with owners', 'Quote and proposal generation', 'Won bids convert straight into a contract or project'],
+      shot: ['mom-sales', 'Estimate #1997 in Mobile Office Manager: the bid price, the cost build-up and the bill of materials for a new unit']
     },
     {
       name: 'Contracts',
       benefit: 'The MCP book is a record, not a spreadsheet.',
       pain: 'Coverage, escalators and renewal dates live in three places, so nobody is certain what a customer is actually owed.',
-      bullets: ['Contracts built around unit-level equipment', 'Coverage, exclusions and billing cycle on the record', 'Escalation and renewal dates tracked', 'Contract-level profitability, not just revenue']
+      bullets: ['Contracts built around unit-level equipment', 'Coverage, exclusions and billing cycle on the record', 'Escalation and renewal dates tracked', 'Contract-level profitability, not just revenue'],
+      shot: ['mom-customer', 'A customer record in Mobile Office Manager: each location with its contract plan and equipment count, and the recurring contracts a tab away']
     },
     {
       name: 'Projects',
       benefit: 'Find out a modernization is losing money while you can still fix it.',
       pain: 'On most modernization jobs the overrun surfaces at close-out, weeks after anything could be done about it.',
-      bullets: ['Live job costing against budget', 'Material, labour and other cost tracking', 'Audit trail and timestamps on every change', 'Templates for the installs you repeat']
+      bullets: ['Live job costing against budget', 'Material, labour and other cost tracking', 'Audit trail and timestamps on every change', 'Templates for the installs you repeat'],
+      shot: ['mom-projects', 'The Project Calendar in Mobile Office Manager: a month of projects, filtered by project manager and template']
     },
     {
       name: 'Finance',
       benefit: 'Close the month, not the office.',
       pain: 'Invoices wait on paperwork that is still in a van, and the cash waits with it.',
-      bullets: ['Automated recurring billing for maintenance contracts', 'AP and AR accounts', 'Ledger entries and reports', 'Invoice the same day the work is done']
+      bullets: ['Automated recurring billing for maintenance contracts', 'AP and AR accounts', 'Ledger entries and reports', 'Invoice the same day the work is done'],
+      shot: ['mom-finance', 'Invoice #1997 in Mobile Office Manager: terms, dates and the billing items for labor, equipment and materials']
     },
     {
       name: 'Inventory',
       benefit: 'Know what is on the truck before the tech is on site.',
       pain: 'Parts get bought twice, or a second trip happens because the first one was short a controller board.',
-      bullets: ['Stock across warehouses, trucks and job sites', 'Full transaction history', 'Purchase orders tied to a project', 'Receive into stock or straight to the job']
+      bullets: ['Stock across warehouses, trucks and job sites', 'Full transaction history', 'Purchase orders tied to a project', 'Receive into stock or straight to the job'],
+      phone: ['ms7-parts', 'A ticket in Mobile Service with its parts and purchasing and the inventory used on the job']
     },
     {
       name: 'Equipment',
       benefit: 'Every unit, every visit, in one record.',
       pain: 'Service history lives in a filing cabinet, three inboxes and one long-serving dispatcher.',
-      bullets: ['Unit-level records by building and car number', 'Maintenance control programme per unit', 'Category test results and due dates', 'Certificates and sign-offs attached to the unit']
+      bullets: ['Unit-level records by building and car number', 'Maintenance control programme per unit', 'Category test results and due dates', 'Certificates and sign-offs attached to the unit'],
+      phone: ['ms7-ticket', 'A ticket in Mobile Service asking the technician to select the equipment worked on']
     },
     {
       name: 'Scheduling',
       benefit: 'The inspection calendar stops being a wall chart.',
       pain: 'Category tests and quarterly MCP visits get planned by memory, and the ones that slip are the ones nobody sees.',
-      bullets: ['Inspection and MCP calendar by unit', 'Recurring visits generated from the contract', 'Due-soon and overdue surfaced before they bite', 'Crew capacity visible while you plan']
+      bullets: ['Inspection and MCP calendar by unit', 'Recurring visits generated from the contract', 'Due-soon and overdue surfaced before they bite', 'Crew capacity visible while you plan'],
+      shot: ['mom-scheduling', 'The Schedule Board in Mobile Office Manager: four technicians across the day, unassigned tickets and the field map'],
+      phone: ['ms7-rescheduled', 'Mobile Service telling the technician that ticket #2236 was moved to a new time']
     },
     {
       name: 'Dispatch',
       benefit: 'Send the right tech, not the next name on the list.',
       pain: 'Dispatch from memory and the truck you send is rarely the closest one. Repeat callbacks on the same unit get logged as if they were new.',
-      bullets: ['Dispatch on real technician location', 'Two-way messaging between office and field', 'Repeat-callback recognition on the same unit', 'Drag-and-drop tickets on a colour-coded board']
+      bullets: ['Dispatch on real technician location', 'Two-way messaging between office and field', 'Repeat-callback recognition on the same unit', 'Drag-and-drop tickets on a colour-coded board'],
+      shot: ['mom-dispatch', 'The dispatch map in Mobile Office Manager: ticket #2236 with the technician’s route and arrival time'],
+      phone: ['ms7-enroute', 'The same ticket in Mobile Service, with the technician en route']
     },
     {
       name: 'Analytics',
       benefit: 'The numbers you actually check, on one screen.',
       pain: 'The answer is in the system somewhere; getting it out takes someone half a day.',
-      bullets: ['Custom reports across contracts, units and crews', 'Saved dashboards for the figures you watch', 'Branch and crew performance', 'Bookmarked sites, documents and reports']
+      bullets: ['Custom reports across contracts, units and crews', 'Saved dashboards for the figures you watch', 'Branch and crew performance', 'Bookmarked sites, documents and reports'],
+      shot: ['mom-dashboard', 'The Mobile Office Manager dashboard: receivables, average deal size, recurring work, incidents, projects by status and new opportunities'],
+      phone: ['ms7-stats', 'Mobile Service totals for the technician: tickets by status and open and completed recurring work for the week']
     }
   ];
 
@@ -249,6 +261,13 @@
     var painEl = document.querySelector('[data-module-pain]');
     var bulletsEl = document.querySelector('[data-module-bullets]');
     var mockEl = document.querySelector('[data-module-mock]');
+    // The screens: Mobile Office Manager (assets/modules/mom-*) and Mobile Service (ms7-*); a module with neither keeps the sketch.
+    var stage = document.querySelector('[data-module-stage]');
+    var appEl = document.querySelector('[data-module-app]');
+    var shotEl = document.querySelector('[data-module-shot]');
+    var sketchEl = document.querySelector('[data-module-sketch]');
+    var phoneEl = document.querySelector('[data-module-phone]');
+    var current = 0;
 
     function show(index) {
       var m = MODULES[index];
@@ -262,6 +281,21 @@
       benefitEl.textContent = m.benefit;
       painEl.textContent = m.pain;
       if (mockEl) mockEl.textContent = m.name;
+      if (stage) {
+        shotEl.hidden = !m.shot;
+        sketchEl.hidden = !!m.shot; // a phone alone still needs the window's height under it
+        if (m.shot) { shotEl.src = 'assets/modules/' + m.shot[0] + '.webp'; shotEl.alt = m.shot[1]; }
+        phoneEl.hidden = !m.phone;
+        if (m.phone) { phoneEl.firstChild.src = 'assets/modules/' + m.phone[0] + '.webp'; phoneEl.firstChild.alt = m.phone[1]; }
+        stage.classList.toggle('is-phone', !m.shot && !!m.phone);
+        appEl.textContent = !m.shot && m.phone ? 'Mobile Service' : 'Mobile Office Manager';
+        if (current !== index && stage.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          stage.animate([{ opacity: 0.35, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
+        }
+      }
+      current = index;
+      var on = tabs[index];
+      tabBar.scrollTo({ left: on.offsetLeft - (tabBar.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
 
       bulletsEl.textContent = '';
       m.bullets.forEach(function (text) {
@@ -274,6 +308,12 @@
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         show(Number(tab.dataset.module));
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-module-step]'), function (b) {
+      b.addEventListener('click', function () {
+        show((current + Number(b.dataset.moduleStep) + MODULES.length) % MODULES.length);
       });
     });
 
@@ -723,6 +763,47 @@
     });
   }
 
+  /* ------------------------------------------- all-features side rail --- */
+
+  /* Marks the feature in view, and its area, in the rail on all-features.html,
+     and keeps that entry inside the rail when the rail scrolls on its own. */
+  function initFeatureRail() {
+    var nav = document.querySelector('[data-feature-rail]');
+    if (!nav) return;
+    var items = Array.prototype.map.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+      return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)) };
+    }).filter(function (x) { return x.el; });
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      if (!nav.isConnected) return window.removeEventListener('scroll', onScroll);
+      var probe = window.innerHeight * 0.3;
+      var on = null;
+      items.forEach(function (x) { if (x.el.getBoundingClientRect().top <= probe) on = x; });
+      var group = (on || items[0]).a.closest('.fg-rail-group');
+      var area = on && group.querySelector('.fg-rail-area');
+      Array.prototype.forEach.call(nav.children, function (g) { g.classList.toggle('is-on', g === group); });
+      items.forEach(function (x) {
+        if (on && (x === on || x.a === area)) x.a.setAttribute('aria-current', 'location');
+        else x.a.removeAttribute('aria-current');
+      });
+      if (on && nav.scrollHeight > nav.clientHeight) {
+        var top = on.a.offsetTop - nav.offsetTop;
+        if (top < nav.scrollTop || top + on.a.offsetHeight > nav.scrollTop + nav.clientHeight) {
+          nav.scrollTop = top - nav.clientHeight / 2;
+        }
+      }
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+  }
+
   /* --------------------------------------------------------------- go --- */
 
   /* Behaviour that lives inside <main>. js/router.js replaces that element on
@@ -737,6 +818,7 @@
     initWizard();
     initComingSoon();
     initLegalToc();
+    initFeatureRail();
     initPhoneMask();
   }
 

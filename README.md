@@ -411,8 +411,9 @@ they belong to, and the CTA band is one centred navy column.
 
 `index.html` follows the upload band for band: hero → logo strip → about →
 three products → outcomes → industries → customer story → personas →
-testimonials → CTA. The hero headline is the client's own — *Your back office.
-Your field team. Your customers. One system.* — over the upload's eyebrow.
+testimonials → CTA. The hero headline is *Your whole operation. Under control.*, chosen in
+review over the client's first one (*Your back office. Your field team. Your customers.
+One system.*), over the upload's eyebrow.
 
 The *We Solve, You Succeed!* tag line was added, then withdrawn at the client's
 request; it appears nowhere on the site now. Every CTA band across the site

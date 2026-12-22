@@ -1,0 +1,82 @@
+@font-face{font-family:dm-sans;font-style:normal;font-weight:400;font-display:swap;src:url('../assets/dm-sans-400.woff') format('woff')}
+@font-face{font-family:dm-sans;font-style:normal;font-weight:700;font-display:swap;src:url('../assets/dm-sans-700.woff') format('woff')}
+@font-face{font-family:inter;font-style:normal;font-weight:400;font-display:swap;src:url('../assets/inter-400.woff') format('woff')}
+@font-face{font-family:inter;font-style:normal;font-weight:700;font-display:swap;src:url('../assets/inter-700.woff') format('woff')}
+@font-face{font-family:barlow-condensed;font-style:normal;font-weight:400;font-display:swap;src:url('../assets/barlow-condensed-400.woff') format('woff')}
+@font-face{font-family:barlow-condensed;font-style:normal;font-weight:700;font-display:swap;src:url('../assets/barlow-condensed-700.woff') format('woff')}
+@font-face{font-family:space-grotesk;font-style:normal;font-weight:400;font-display:swap;src:url('../assets/space-grotesk-400.woff') format('woff')}
+@font-face{font-family:space-grotesk;font-style:normal;font-weight:700;font-display:swap;src:url('../assets/space-grotesk-700.woff') format('woff')}
+/* Theme the marketing site only. Demo controls and job statuses use consistent colors. */
+:root{
+ --font:dm-sans,Arial,sans-serif; --display:dm-sans,Arial,sans-serif;
+ --shell:1240px;--gutter:clamp(20px,5vw,84px);--section:clamp(64px,7vw,112px);
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+ /* Literal fills from assets/ess-logo-2026.svg */
+ --ess-blue:#54A8CC;--ess-sky:#60C0E4;--ess-ice:#9CD8F0;--ess-graphite:#3C3C3C;
+ --ess-deep:#08688B;--ess-night:#102D39;
+ --ink:var(--ess-night);--text:var(--ess-graphite);--accent:var(--ess-deep);
+ --action:var(--ess-sky);--on-action:var(--ess-night);--hover:var(--ess-blue);
+ --surface:#EDF9FE;--line:#D7E6EC;--paper:#FFFFFF;--hero-bg:#F1FBFF;--wash:#BCEBFD;--tint:var(--ess-ice);
+ --hero-ink:var(--ink);--hero-accent:var(--accent);--hero-copy:var(--text);
+ --warm:var(--ess-sky);--success:#067654;--demo:#0E2A4C;
+ --button-radius:999px;--radius:24px;--small-radius:12px;
+ --ease:cubic-bezier(.2,.75,.3,1);--fast:180ms;--swap:360ms;--focus:var(--ess-deep);
+ --h1:clamp(3.5rem,6.15vw,6.4rem);--h2:clamp(2.3rem,3.7vw,3.6rem);--body:1.125rem;
+ --shadow:0 18px 60px rgba(14,42,76,.12),0 3px 8px rgba(14,42,76,.07)
+}
+[data-theme="b"]{
+ --font:inter,Arial,sans-serif;--display:barlow-condensed,Arial,sans-serif;
+ --radius:8px;--button-radius:6px;--small-radius:6px;
+ --h1:clamp(4rem,7.1vw,7.75rem);--h2:clamp(2.75rem,4.4vw,4.125rem)
+}
+[data-theme="c"]{
+ --font:inter,Arial,sans-serif;--display:space-grotesk,Arial,sans-serif;
+ --radius:18px;--button-radius:12px;--small-radius:10px;
+ --h1:clamp(3.4rem,5.35vw,5.4rem)
+}
+
+/* Color choices are independent from layout. Sky is the default. */
+[data-palette="ocean"]{
+ --ink:#0D3549;--accent:var(--ess-deep);--action:var(--ess-deep);--on-action:#FFFFFF;--hover:#074F6B;
+ --surface:#E1F4FB;--hero-bg:#F8FDFF;--wash:#A8DFF3;--tint:var(--ess-blue)
+}
+[data-palette="graphite"]{
+ --ink:var(--ess-graphite);--accent:#186781;--action:var(--ess-graphite);--on-action:#FFFFFF;--hover:#25292B;
+ --surface:#F1F6F8;--hero-bg:#FFFFFF;--wash:#E5EEF1;--tint:var(--ess-ice)
+}
+[data-palette="night"]{
+ --action:var(--ess-ice);--on-action:var(--ess-night);--hover:var(--ess-sky);
+ --surface:#E9F6FA;--hero-bg:var(--ess-night);--wash:#1E5872;--tint:#3986A6;
+ --hero-ink:#FFFFFF;--hero-accent:var(--ess-sky);--hero-copy:#D6EBF3
+}
+
+/* Actions used on the Concept C hero. Use --secondary-light on white surfaces. */
+:root{
+ --primary:var(--action);--on-primary:var(--on-action);--primary-hover:var(--hover);
+ --secondary-light:var(--accent);--secondary-hover:var(--surface);
+ --warning:#A75100;--error:#BE3234;--info:var(--ess-deep);
+ --disabled:#E4E8EF;--on-disabled:#526172;
+}
+:root{--secondary:#08688B;--primary-pressed:#469FC5;--secondary-light:#08688B}
+[data-palette=ocean]{--secondary:#0D3549;--primary-pressed:#063F56;--secondary-light:#0D3549}
+[data-palette=graphite]{--secondary:#186781;--primary-pressed:#171A1C;--secondary-light:#186781}
+[data-palette=night]{--secondary:#60C0E4;--primary-pressed:#54A8CC;--secondary-light:#08688B}
+
+/* Product typography. Option C with the ESS Sky palette is the default. */
+@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url('../assets/poppins-400.woff') format('woff')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url('../assets/poppins-700.woff') format('woff')}
+[data-theme=c] {
+ --display:Poppins,dm-sans,Arial,sans-serif;
+ --font:Poppins,dm-sans,Arial,sans-serif;
+ --radius:20px;--small-radius:12px;--button-radius:999px;
+ --h1:clamp(2.25rem,3.95vw,3.5rem);--h2:clamp(2rem,3.2vw,3rem);
+}
+[data-theme=c][data-palette=sky]{
+ --ess-orange:#FF901F;--ink:var(--ess-graphite);--text:var(--ess-graphite);
+ --accent:var(--ess-graphite);--hero-bg:#FFFFFF;--wash:#CDF0FD;--tint:var(--ess-sky);
+ --surface:#EFFAFF;--line:#DDE8EB;--focus:var(--ess-sky);
+ --action:#EF6C17;--on-action:#FFFFFF;--hover:#D85A08;--primary-pressed:#C95008;
+ --secondary:var(--ink);--secondary-light:var(--ink);
+ --disabled:#E9EFF1;--on-disabled:#596366;
+ --shadow:0 18px 50px rgba(96,192,228,.16),0 3px 9px rgba(60,60,60,.07);
+}
