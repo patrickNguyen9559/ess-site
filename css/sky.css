@@ -34,6 +34,8 @@ html[data-theme=c][data-palette=sky] body.ess-glass-site{
  & :is(h1,.h1){font-weight:400!important;font-size:var(--ess-h1)!important;line-height:1.15!important;letter-spacing:-.048em!important}
  & :is(h2,.h2){font-weight:400!important;font-size:var(--ess-h2)!important;line-height:1.16!important;letter-spacing:-.044em!important;text-wrap:balance}
  & .h2-sm{font-size:clamp(1.75rem,2.5vw,2.4rem)!important}
+ /* policy headings stop growing at 2.05rem: the longest, "15. Other websites and changes to this policy", then fits the 689px column on one line */
+ & .legal-content h2{font-size:min(var(--ess-h2),2.05rem)!important}
  & :is(h3,h4){font-weight:700!important;letter-spacing:-.02em!important}
  & main :is(p,li,.lede,.small,figcaption){color:var(--sky-text)}
  & .lede{font-size:1.125rem!important;line-height:1.55!important;letter-spacing:-.015em}

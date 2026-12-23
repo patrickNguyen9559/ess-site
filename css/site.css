@@ -2504,6 +2504,14 @@ body::-webkit-scrollbar {
 .legal-content li+li { margin-top:8px; }
 .legal-content address { font-style:normal; padding:18px 20px; background:var(--tint); border-radius:14px; margin-top:14px; }
 .legal-content a { font-weight:700; }
+.legal-content ul + p { margin-top:15px; }
+/* The privacy policy's "Information we collect" table. On a phone three columns
+   squeeze to a word a line, so each row turns into a short labelled block. */
+.legal-content table { width:100%; margin:4px 0 18px; border-collapse:collapse; font-size:14.5px; line-height:1.6; color:var(--grey-700); }
+.legal-content th,.legal-content td { padding:12px 14px 12px 0; text-align:left; vertical-align:top; border-bottom:1px solid rgba(24,63,85,.1); }
+.legal-content thead th { padding-top:0; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--sky-text,var(--grey-500)); border-bottom-color:rgba(24,63,85,.2); }
+.legal-content tbody th { width:28%; font-weight:700; color:var(--navy); }
+@media(max-width:600px){.legal-content thead{display:none}.legal-content tbody tr{display:block;padding:12px 0;border-bottom:1px solid rgba(24,63,85,.1)}.legal-content tbody th,.legal-content tbody td{display:block;width:auto;padding:2px 0;border:0}.legal-content td::before{content:attr(data-label) ": ";font-weight:700;color:var(--navy)}}
 @media(max-width:860px){.legal-layout{grid-template-columns:1fr;gap:24px}.legal-toc{position:relative;top:auto;padding:0 0 8px}.legal-toc nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:none}.legal-toc nav::-webkit-scrollbar{display:none}.legal-toc a{white-space:nowrap;background:var(--tint)}.legal-content section{scroll-margin-top:120px}}
 @media(max-width:560px){.legal-layout{padding-top:44px;padding-bottom:52px}.legal-content h2{font-size:22px}.legal-content p,.legal-content li,.legal-content address{font-size:14.5px}.footer-legal{gap:7px}}
 

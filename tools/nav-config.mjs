@@ -195,7 +195,6 @@ export const UNLISTED = [
   'login.html', // reached via the header Log in action
   'coming-soon.html', // placeholder target
   'privacy-policy.html', // footer
-  'terms-of-use.html', // footer
   'resources.html', // footer, Company column
   'support.html', // footer, Company column
   'free-trial.html', // reached from the "Start a free trial" CTA on 13 pages
